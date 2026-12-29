@@ -114,7 +114,7 @@ Mọi test case chạy trên `map_small.json` (lưới 3×3) để đối chiế
 | | Lê Huy Phát (24110118) | Mai Viết Thành (24110129) | Nguyễn Huỳnh Minh Tuyết (24110144) |
 | --- | --- | --- | --- |
 | **Chủ đề** | Tìm đường | Đèn tín hiệu | Tình huống bất thường |
-| **Thuật toán** | Nhóm 1: BFS, UCS, IDS<br>Nhóm 2: Greedy, A\*, RBFS | Nhóm 3: Hill Climbing, SA, Local Beam<br>Nhóm 5: Backtracking + FC, AC-3, Min-conflicts | Nhóm 4: AND-OR, Sensorless, LRTA\*<br>Nhóm 6: Minimax, Alpha-Beta, Expectimax |
+| **Thuật toán** | Nhóm 1: BFS, UCS, IDS<br>Nhóm 6: Minimax, Alpha-Beta, Expectimax | Nhóm 3: Hill Climbing, SA, Local Beam<br>Nhóm 5: Backtracking + FC, AC-3, Min-conflicts | Nhóm 4: AND-OR, Sensorless, LRTA\*<br>Nhóm 1: Greedy, A\*, RBFS |
 | **Phần dùng chung** | `graph.py`, dữ liệu bản đồ, `app.py`, `web/index.html` | `traffic_model.py` (`waiting_time`, baseline đèn cố định) | `events.py`, `simulator.py`, `agent.py` |
 | **Báo cáo** | Tổng quan, kiến trúc hệ thống | Đạo đức AI, chương so sánh kết quả | PEAS và loại môi trường |
 
