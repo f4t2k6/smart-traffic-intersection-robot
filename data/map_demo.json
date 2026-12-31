@@ -1,6 +1,6 @@
 {
   "name": "map_demo",
-  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM, nắn thẳng từ ảnh Google Maps thành lưới vuông góc: chỉ giữ các trục chính, bỏ hẻm, đường cụt và đường nhỏ sát nhau, mọi nút có ít nhất 2 nhánh. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, max_speed và density là giá trị mặc định.",
+  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM, nắn thẳng từ ảnh Google Maps thành lưới vuông góc: chỉ giữ các trục chính, bỏ hẻm, đường cụt và đường nhỏ sát nhau, mọi nút bên trong (N...) có ít nhất 2 nhánh. Các nút G... (type = cửa ngõ) nằm ngoài rìa, là nơi xe đi vào hoặc ra khỏi bản đồ. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, max_speed và density là giá trị mặc định. landmarks là địa danh để hiển thị, near_node là nút giao kề bên, dùng làm điểm đến khi tìm đường. image cho biết ảnh nền phủ vùng nào trên bản đồ (m): x từ x0 đến x0+width, y từ y0 đến y0+height.",
   "don_vi": {
     "x_y": "m, gốc góc trên trái, y hướng xuống như màn hình",
     "length": "m",
@@ -12,524 +12,794 @@
       "id": "N001",
       "name": "Trần Quốc Toản x Trần Quốc Thảo",
       "type": "góc cua",
-      "x": 590,
-      "y": 0,
+      "x": 840,
+      "y": 250,
       "has_light": false
     },
     {
       "id": "N002",
       "name": "Trần Quốc Toản x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 0,
+      "type": "ngã 4",
+      "x": 1190,
+      "y": 250,
       "has_light": true
     },
     {
       "id": "N003",
       "name": "Trần Quốc Toản x Hai Bà Trưng",
-      "type": "góc cua",
-      "x": 1445,
-      "y": 0,
-      "has_light": false
+      "type": "ngã 3",
+      "x": 1695,
+      "y": 250,
+      "has_light": true
     },
     {
       "id": "N004",
       "name": "Võ Thị Sáu x Cách Mạng Tháng Tám",
-      "type": "góc cua",
-      "x": 0,
-      "y": 185,
-      "has_light": false
+      "type": "ngã 4",
+      "x": 250,
+      "y": 435,
+      "has_light": true
     },
     {
       "id": "N005",
       "name": "Võ Thị Sáu x Trương Định",
       "type": "ngã 3",
-      "x": 400,
-      "y": 185,
+      "x": 650,
+      "y": 435,
       "has_light": true
     },
     {
       "id": "N006",
       "name": "Võ Thị Sáu x Trần Quốc Thảo",
       "type": "ngã 4",
-      "x": 590,
-      "y": 185,
+      "x": 840,
+      "y": 435,
       "has_light": true
     },
     {
       "id": "N007",
       "name": "Võ Thị Sáu x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 185,
+      "x": 1190,
+      "y": 435,
       "has_light": true
     },
     {
       "id": "N008",
       "name": "Võ Thị Sáu x Phạm Ngọc Thạch",
       "type": "ngã 3",
-      "x": 1265,
-      "y": 185,
+      "x": 1515,
+      "y": 435,
       "has_light": true
     },
     {
       "id": "N009",
       "name": "Võ Thị Sáu x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 185,
+      "x": 1695,
+      "y": 435,
       "has_light": true
     },
     {
       "id": "N010",
       "name": "Võ Thị Sáu x Phan Liêm",
       "type": "góc cua",
-      "x": 1710,
-      "y": 185,
+      "x": 1960,
+      "y": 435,
       "has_light": false
     },
     {
       "id": "N011",
       "name": "Điện Biên Phủ x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
-      "x": 0,
-      "y": 425,
+      "type": "ngã 4",
+      "x": 250,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N012",
       "name": "Điện Biên Phủ x Trương Định",
       "type": "ngã 4",
-      "x": 400,
-      "y": 425,
+      "x": 650,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N013",
       "name": "Điện Biên Phủ x Trần Quốc Thảo",
       "type": "ngã 4",
-      "x": 590,
-      "y": 425,
+      "x": 840,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N014",
       "name": "Điện Biên Phủ x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 425,
+      "x": 1190,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N015",
       "name": "Điện Biên Phủ x Phạm Ngọc Thạch",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 425,
+      "x": 1515,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N016",
       "name": "Điện Biên Phủ x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 425,
+      "x": 1695,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N017",
       "name": "Điện Biên Phủ x Mạc Đĩnh Chi/Phan Liêm",
       "type": "ngã 4",
-      "x": 1710,
-      "y": 425,
+      "x": 1960,
+      "y": 675,
       "has_light": true
     },
     {
       "id": "N018",
       "name": "Điện Biên Phủ x Đinh Tiên Hoàng",
-      "type": "góc cua",
-      "x": 2020,
-      "y": 425,
-      "has_light": false
+      "type": "ngã 4",
+      "x": 2270,
+      "y": 675,
+      "has_light": true
     },
     {
       "id": "N019",
       "name": "Nguyễn Đình Chiểu x Cách Mạng Tháng Tám",
       "type": "ngã 3",
-      "x": 0,
-      "y": 765,
+      "x": 250,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N020",
       "name": "Nguyễn Đình Chiểu x Trương Định",
       "type": "ngã 4",
-      "x": 400,
-      "y": 765,
+      "x": 650,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N021",
       "name": "Nguyễn Đình Chiểu x Trần Quốc Thảo",
       "type": "ngã 3",
-      "x": 590,
-      "y": 765,
+      "x": 840,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N022",
       "name": "Nguyễn Đình Chiểu x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 765,
+      "x": 1190,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N023",
       "name": "Nguyễn Đình Chiểu x Phạm Ngọc Thạch",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 765,
+      "x": 1515,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N024",
       "name": "Nguyễn Đình Chiểu x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 765,
+      "x": 1695,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N025",
       "name": "Nguyễn Đình Chiểu x Mạc Đĩnh Chi",
       "type": "ngã 4",
-      "x": 1710,
-      "y": 765,
+      "x": 1960,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N026",
       "name": "Nguyễn Đình Chiểu x Đinh Tiên Hoàng",
       "type": "ngã 4",
-      "x": 2020,
-      "y": 765,
+      "x": 2270,
+      "y": 1015,
       "has_light": true
     },
     {
       "id": "N027",
       "name": "Nguyễn Đình Chiểu x Nguyễn Bỉnh Khiêm",
       "type": "góc cua",
-      "x": 2335,
-      "y": 765,
+      "x": 2585,
+      "y": 1015,
       "has_light": false
     },
     {
       "id": "N028",
       "name": "Nguyễn Thị Minh Khai x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
-      "x": 0,
-      "y": 1075,
+      "type": "ngã 4",
+      "x": 250,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N029",
       "name": "Nguyễn Thị Minh Khai x Trương Định",
       "type": "ngã 4",
-      "x": 400,
-      "y": 1075,
+      "x": 650,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N030",
       "name": "Nguyễn Thị Minh Khai x Huyền Trân Công Chúa",
       "type": "ngã 3",
-      "x": 590,
-      "y": 1075,
+      "x": 840,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N031",
       "name": "Nguyễn Thị Minh Khai x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 1075,
+      "x": 1190,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N032",
       "name": "Nguyễn Thị Minh Khai x Phạm Ngọc Thạch",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 1075,
+      "x": 1515,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N033",
       "name": "Nguyễn Thị Minh Khai x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 1075,
+      "x": 1695,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N034",
       "name": "Nguyễn Thị Minh Khai x Mạc Đĩnh Chi",
       "type": "ngã 4",
-      "x": 1710,
-      "y": 1075,
+      "x": 1960,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N035",
       "name": "Nguyễn Thị Minh Khai x Đinh Tiên Hoàng",
       "type": "ngã 4",
-      "x": 2020,
-      "y": 1075,
+      "x": 2270,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N036",
       "name": "Nguyễn Thị Minh Khai x Nguyễn Bỉnh Khiêm",
-      "type": "ngã 3",
-      "x": 2335,
-      "y": 1075,
+      "type": "ngã 4",
+      "x": 2585,
+      "y": 1325,
       "has_light": true
     },
     {
       "id": "N037",
       "name": "Lê Duẩn x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 3",
-      "x": 940,
-      "y": 1305,
+      "x": 1190,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N038",
       "name": "Lê Duẩn x Công xã Paris/Phạm Ngọc Thạch",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 1305,
+      "x": 1515,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N039",
       "name": "Lê Duẩn x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 1305,
+      "x": 1695,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N040",
       "name": "Lê Duẩn x Mạc Đĩnh Chi",
       "type": "ngã 4",
-      "x": 1710,
-      "y": 1305,
+      "x": 1960,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N041",
       "name": "Lê Duẩn x Tôn Đức Thắng/Đinh Tiên Hoàng",
       "type": "ngã 4",
-      "x": 2020,
-      "y": 1305,
+      "x": 2270,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N042",
       "name": "Lê Duẩn x Nguyễn Bỉnh Khiêm",
       "type": "ngã 3",
-      "x": 2335,
-      "y": 1305,
+      "x": 2585,
+      "y": 1555,
       "has_light": true
     },
     {
       "id": "N043",
       "name": "Nguyễn Du x Cách Mạng Tháng Tám",
-      "type": "góc cua",
-      "x": 0,
-      "y": 1505,
-      "has_light": false
+      "type": "ngã 3",
+      "x": 250,
+      "y": 1755,
+      "has_light": true
     },
     {
       "id": "N044",
       "name": "Nguyễn Du x Trương Định",
       "type": "ngã 4",
-      "x": 400,
-      "y": 1505,
+      "x": 650,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N045",
       "name": "Nguyễn Du x Huyền Trân Công Chúa/Thủ Khoa Huân",
       "type": "ngã 4",
-      "x": 590,
-      "y": 1505,
+      "x": 840,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N046",
       "name": "Nguyễn Du x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 1505,
+      "x": 1190,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N047",
       "name": "Nguyễn Du x Công xã Paris/Đồng Khởi",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 1505,
+      "x": 1515,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N048",
       "name": "Nguyễn Du x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 1505,
+      "x": 1695,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N049",
       "name": "Nguyễn Du x Mạc Đĩnh Chi",
       "type": "ngã 3",
-      "x": 1710,
-      "y": 1505,
+      "x": 1960,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N050",
       "name": "Nguyễn Du x Tôn Đức Thắng",
       "type": "ngã 3",
-      "x": 2020,
-      "y": 1505,
+      "x": 2270,
+      "y": 1755,
       "has_light": true
     },
     {
       "id": "N051",
       "name": "Lê Thánh Tôn x Trương Định",
       "type": "góc cua",
-      "x": 400,
-      "y": 1795,
+      "x": 650,
+      "y": 2045,
       "has_light": false
     },
     {
       "id": "N052",
       "name": "Lê Thánh Tôn x Thủ Khoa Huân",
       "type": "ngã 3",
-      "x": 590,
-      "y": 1795,
+      "x": 840,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N053",
       "name": "Lê Thánh Tôn x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
-      "x": 940,
-      "y": 1795,
+      "x": 1190,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N054",
       "name": "Lê Thánh Tôn x Đồng Khởi",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 1795,
+      "x": 1515,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N055",
       "name": "Lê Thánh Tôn x Hai Bà Trưng",
       "type": "ngã 4",
-      "x": 1445,
-      "y": 1795,
+      "x": 1695,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N056",
       "name": "Lê Thánh Tôn x Thái Văn Lung",
       "type": "ngã 3",
-      "x": 1655,
-      "y": 1795,
+      "x": 1905,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N057",
       "name": "Lê Thánh Tôn/Nguyễn Hữu Cảnh x Tôn Đức Thắng",
       "type": "ngã 4",
-      "x": 2020,
-      "y": 1795,
+      "x": 2270,
+      "y": 2045,
       "has_light": true
     },
     {
       "id": "N058",
       "name": "Nguyễn Hữu Cảnh x Nguyễn Bỉnh Khiêm",
-      "type": "góc cua",
-      "x": 2335,
-      "y": 1795,
-      "has_light": false
+      "type": "ngã 3",
+      "x": 2585,
+      "y": 2045,
+      "has_light": true
     },
     {
       "id": "N059",
       "name": "Lê Lợi x Nam Kỳ Khởi Nghĩa",
-      "type": "góc cua",
-      "x": 940,
-      "y": 1980,
-      "has_light": false
+      "type": "ngã 4",
+      "x": 1190,
+      "y": 2230,
+      "has_light": true
     },
     {
       "id": "N060",
       "name": "Công trường Lam Sơn/Lê Lợi x Đồng Khởi",
       "type": "ngã 4",
-      "x": 1265,
-      "y": 1980,
+      "x": 1515,
+      "y": 2230,
       "has_light": true
     },
     {
       "id": "N061",
       "name": "Công trường Lam Sơn x Hai Bà Trưng",
       "type": "ngã 3",
-      "x": 1445,
-      "y": 1980,
+      "x": 1695,
+      "y": 2230,
       "has_light": true
     },
     {
       "id": "N062",
       "name": "Mạc Thị Bưởi x Đồng Khởi",
       "type": "góc cua",
-      "x": 1265,
-      "y": 2195,
+      "x": 1515,
+      "y": 2445,
       "has_light": false
     },
     {
       "id": "N063",
       "name": "Mạc Thị Bưởi/Tôn Đức Thắng x Hai Bà Trưng",
-      "type": "ngã 3",
-      "x": 1445,
-      "y": 2195,
+      "type": "ngã 4",
+      "x": 1695,
+      "y": 2445,
       "has_light": true
     },
     {
       "id": "N064",
       "name": "Tôn Đức Thắng x Thái Văn Lung",
       "type": "ngã 3",
-      "x": 1655,
-      "y": 2195,
+      "x": 1905,
+      "y": 2445,
       "has_light": true
     },
     {
       "id": "N065",
       "name": "Tôn Đức Thắng (góc bờ sông)",
-      "type": "góc cua",
-      "x": 2020,
-      "y": 2195,
+      "type": "ngã 3",
+      "x": 2270,
+      "y": 2445,
+      "has_light": true
+    },
+    {
+      "id": "G01",
+      "name": "Cách Mạng Tháng Tám (hướng Tân Bình)",
+      "type": "cửa ngõ",
+      "x": 250,
+      "y": 185,
+      "has_light": false
+    },
+    {
+      "id": "G02",
+      "name": "Nam Kỳ Khởi Nghĩa (hướng sân bay Tân Sơn Nhất)",
+      "type": "cửa ngõ",
+      "x": 1190,
+      "y": 0,
+      "has_light": false
+    },
+    {
+      "id": "G03",
+      "name": "Hai Bà Trưng (hướng Phú Nhuận)",
+      "type": "cửa ngõ",
+      "x": 1695,
+      "y": 0,
+      "has_light": false
+    },
+    {
+      "id": "G04",
+      "name": "Đinh Tiên Hoàng (hướng cầu Bông)",
+      "type": "cửa ngõ",
+      "x": 2270,
+      "y": 425,
+      "has_light": false
+    },
+    {
+      "id": "G05",
+      "name": "Điện Biên Phủ (hướng Hàng Xanh)",
+      "type": "cửa ngõ",
+      "x": 2520,
+      "y": 675,
+      "has_light": false
+    },
+    {
+      "id": "G06",
+      "name": "Nguyễn Thị Minh Khai (hướng cầu Thị Nghè)",
+      "type": "cửa ngõ",
+      "x": 2835,
+      "y": 1325,
+      "has_light": false
+    },
+    {
+      "id": "G07",
+      "name": "Nguyễn Hữu Cảnh (hướng Bình Thạnh)",
+      "type": "cửa ngõ",
+      "x": 2835,
+      "y": 2045,
+      "has_light": false
+    },
+    {
+      "id": "G08",
+      "name": "Cầu Ba Son (hướng Thủ Thiêm)",
+      "type": "cửa ngõ",
+      "x": 2270,
+      "y": 2695,
+      "has_light": false
+    },
+    {
+      "id": "G09",
+      "name": "Tôn Đức Thắng (hướng bến Bạch Đằng)",
+      "type": "cửa ngõ",
+      "x": 1695,
+      "y": 2695,
+      "has_light": false
+    },
+    {
+      "id": "G10",
+      "name": "Nam Kỳ Khởi Nghĩa (hướng Võ Văn Kiệt)",
+      "type": "cửa ngõ",
+      "x": 1190,
+      "y": 2480,
+      "has_light": false
+    },
+    {
+      "id": "G11",
+      "name": "Lê Lợi (hướng chợ Bến Thành)",
+      "type": "cửa ngõ",
+      "x": 940,
+      "y": 2230,
+      "has_light": false
+    },
+    {
+      "id": "G12",
+      "name": "Cách Mạng Tháng Tám (hướng ngã 6 Phù Đổng)",
+      "type": "cửa ngõ",
+      "x": 250,
+      "y": 2005,
+      "has_light": false
+    },
+    {
+      "id": "G13",
+      "name": "Nguyễn Thị Minh Khai (hướng Quận 5)",
+      "type": "cửa ngõ",
+      "x": 0,
+      "y": 1325,
+      "has_light": false
+    },
+    {
+      "id": "G14",
+      "name": "Điện Biên Phủ (hướng Quận 10)",
+      "type": "cửa ngõ",
+      "x": 0,
+      "y": 675,
+      "has_light": false
+    },
+    {
+      "id": "G15",
+      "name": "3 Tháng 2 (hướng Quận 10)",
+      "type": "cửa ngõ",
+      "x": 0,
+      "y": 435,
       "has_light": false
     }
   ],
   "edges": [
+    {
+      "from": "G01",
+      "to": "N004",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G02",
+      "to": "N002",
+      "street": "Nam Kỳ Khởi Nghĩa",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G03",
+      "to": "N003",
+      "street": "Hai Bà Trưng",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G04",
+      "to": "N018",
+      "street": "Đinh Tiên Hoàng",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G05",
+      "to": "N018",
+      "street": "Điện Biên Phủ",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G06",
+      "to": "N036",
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G07",
+      "to": "N058",
+      "street": "Nguyễn Hữu Cảnh",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G08",
+      "to": "N065",
+      "street": "Cầu Ba Son",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G09",
+      "to": "N063",
+      "street": "Tôn Đức Thắng",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G10",
+      "to": "N059",
+      "street": "Nam Kỳ Khởi Nghĩa",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G11",
+      "to": "N059",
+      "street": "Lê Lợi",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G12",
+      "to": "N043",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G13",
+      "to": "N028",
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G14",
+      "to": "N011",
+      "street": "Điện Biên Phủ",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G15",
+      "to": "N004",
+      "street": "3 Tháng 2",
+      "length": 250,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
     {
       "from": "N001",
       "to": "N002",
@@ -1620,5 +1890,159 @@
       "blocked": false,
       "two_way": true
     }
-  ]
+  ],
+  "landmarks": [
+    {
+      "id": "L01",
+      "name": "Dinh Độc Lập",
+      "type": "di tích",
+      "x": 1015,
+      "y": 1515,
+      "near_node": "N037"
+    },
+    {
+      "id": "L02",
+      "name": "Nhà thờ Đức Bà",
+      "type": "nhà thờ",
+      "x": 1352,
+      "y": 1650,
+      "near_node": "N038"
+    },
+    {
+      "id": "L03",
+      "name": "Bưu điện Thành phố",
+      "type": "di tích",
+      "x": 1605,
+      "y": 1660,
+      "near_node": "N047"
+    },
+    {
+      "id": "L04",
+      "name": "Hồ Con Rùa",
+      "type": "danh lam",
+      "x": 1370,
+      "y": 1170,
+      "near_node": "N023"
+    },
+    {
+      "id": "L05",
+      "name": "Bảo tàng Chứng tích Chiến tranh",
+      "type": "bảo tàng",
+      "x": 920,
+      "y": 1135,
+      "near_node": "N021"
+    },
+    {
+      "id": "L06",
+      "name": "Công viên Tao Đàn",
+      "type": "công viên",
+      "x": 450,
+      "y": 1540,
+      "near_node": "N028"
+    },
+    {
+      "id": "L07",
+      "name": "Công viên 30/4",
+      "type": "công viên",
+      "x": 1352,
+      "y": 1440,
+      "near_node": "N031"
+    },
+    {
+      "id": "L08",
+      "name": "Công viên Lê Văn Tám",
+      "type": "công viên",
+      "x": 1827,
+      "y": 555,
+      "near_node": "N009"
+    },
+    {
+      "id": "L09",
+      "name": "Nhà thờ Tân Định",
+      "type": "nhà thờ",
+      "x": 1590,
+      "y": 345,
+      "near_node": "N009"
+    },
+    {
+      "id": "L10",
+      "name": "Chùa Xá Lợi",
+      "type": "chùa",
+      "x": 450,
+      "y": 815,
+      "near_node": "N011"
+    },
+    {
+      "id": "L11",
+      "name": "UBND Thành phố",
+      "type": "di tích",
+      "x": 1352,
+      "y": 1890,
+      "near_node": "N054"
+    },
+    {
+      "id": "L12",
+      "name": "Nhà hát Thành phố",
+      "type": "di tích",
+      "x": 1605,
+      "y": 2135,
+      "near_node": "N054"
+    },
+    {
+      "id": "L13",
+      "name": "Phố đi bộ Nguyễn Huệ",
+      "type": "danh lam",
+      "x": 1352,
+      "y": 2136,
+      "near_node": "N053"
+    },
+    {
+      "id": "L14",
+      "name": "Chợ Bến Thành",
+      "type": "chợ",
+      "x": 1015,
+      "y": 2120,
+      "near_node": "N059"
+    },
+    {
+      "id": "L15",
+      "name": "Tháp Bitexco",
+      "type": "tòa nhà",
+      "x": 1352,
+      "y": 2440,
+      "near_node": "N062"
+    },
+    {
+      "id": "L16",
+      "name": "Thảo Cầm Viên Sài Gòn",
+      "type": "công viên",
+      "x": 2827,
+      "y": 1686,
+      "near_node": "N042"
+    },
+    {
+      "id": "L17",
+      "name": "Chùa Ngọc Hoàng",
+      "type": "chùa",
+      "x": 2440,
+      "y": 500,
+      "near_node": "N018"
+    },
+    {
+      "id": "L18",
+      "name": "Bến Bạch Đằng",
+      "type": "danh lam",
+      "x": 2030,
+      "y": 2600,
+      "near_node": "N064"
+    }
+  ],
+  "image": {
+    "svg": "web/map_demo.svg",
+    "png": "web/map_demo.png",
+    "x0": -330,
+    "y0": -150,
+    "width": 3560,
+    "height": 3060
+  }
 }
