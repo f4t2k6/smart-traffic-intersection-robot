@@ -1,6 +1,6 @@
 {
   "name": "map_demo",
-  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM, nắn thẳng từ ảnh Google Maps thành lưới vuông góc: bỏ hẻm và đường cụt, mọi nút có ít nhất 2 nhánh. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, max_speed và density là giá trị mặc định.",
+  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM, nắn thẳng từ ảnh Google Maps thành lưới vuông góc: chỉ giữ các trục chính, bỏ hẻm, đường cụt và đường nhỏ sát nhau, mọi nút có ít nhất 2 nhánh. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, max_speed và density là giá trị mặc định.",
   "don_vi": {
     "x_y": "m, gốc góc trên trái, y hướng xuống như màn hình",
     "length": "m",
@@ -26,14 +26,6 @@
     },
     {
       "id": "N003",
-      "name": "Trần Quốc Toản x Pasteur",
-      "type": "ngã 3",
-      "x": 1085,
-      "y": 0,
-      "has_light": true
-    },
-    {
-      "id": "N004",
       "name": "Trần Quốc Toản x Hai Bà Trưng",
       "type": "góc cua",
       "x": 1445,
@@ -41,7 +33,7 @@
       "has_light": false
     },
     {
-      "id": "N005",
+      "id": "N004",
       "name": "Võ Thị Sáu x Cách Mạng Tháng Tám",
       "type": "góc cua",
       "x": 0,
@@ -49,15 +41,7 @@
       "has_light": false
     },
     {
-      "id": "N006",
-      "name": "Võ Thị Sáu x Bà Huyện Thanh Quan",
-      "type": "ngã 3",
-      "x": 215,
-      "y": 185,
-      "has_light": true
-    },
-    {
-      "id": "N007",
+      "id": "N005",
       "name": "Võ Thị Sáu x Trương Định",
       "type": "ngã 3",
       "x": 400,
@@ -65,7 +49,7 @@
       "has_light": true
     },
     {
-      "id": "N008",
+      "id": "N006",
       "name": "Võ Thị Sáu x Trần Quốc Thảo",
       "type": "ngã 4",
       "x": 590,
@@ -73,15 +57,7 @@
       "has_light": true
     },
     {
-      "id": "N009",
-      "name": "Võ Thị Sáu x Lê Quý Đôn",
-      "type": "ngã 3",
-      "x": 780,
-      "y": 185,
-      "has_light": true
-    },
-    {
-      "id": "N010",
+      "id": "N007",
       "name": "Võ Thị Sáu x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -89,15 +65,7 @@
       "has_light": true
     },
     {
-      "id": "N011",
-      "name": "Võ Thị Sáu x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 185,
-      "has_light": true
-    },
-    {
-      "id": "N012",
+      "id": "N008",
       "name": "Võ Thị Sáu x Phạm Ngọc Thạch",
       "type": "ngã 3",
       "x": 1265,
@@ -105,7 +73,7 @@
       "has_light": true
     },
     {
-      "id": "N013",
+      "id": "N009",
       "name": "Võ Thị Sáu x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -113,63 +81,15 @@
       "has_light": true
     },
     {
-      "id": "N014",
+      "id": "N010",
       "name": "Võ Thị Sáu x Phan Liêm",
       "type": "góc cua",
-      "x": 1770,
+      "x": 1710,
       "y": 185,
       "has_light": false
     },
     {
-      "id": "N015",
-      "name": "Tú Xương x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
-      "x": 0,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N016",
-      "name": "Tú Xương x Bà Huyện Thanh Quan",
-      "type": "ngã 4",
-      "x": 215,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N017",
-      "name": "Tú Xương x Trương Định",
-      "type": "ngã 4",
-      "x": 400,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N018",
-      "name": "Tú Xương x Trần Quốc Thảo",
-      "type": "ngã 4",
-      "x": 590,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N019",
-      "name": "Tú Xương x Lê Quý Đôn",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N020",
-      "name": "Tú Xương x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 300,
-      "has_light": true
-    },
-    {
-      "id": "N021",
+      "id": "N011",
       "name": "Điện Biên Phủ x Cách Mạng Tháng Tám",
       "type": "ngã 3",
       "x": 0,
@@ -177,15 +97,7 @@
       "has_light": true
     },
     {
-      "id": "N022",
-      "name": "Điện Biên Phủ x Bà Huyện Thanh Quan",
-      "type": "ngã 4",
-      "x": 215,
-      "y": 425,
-      "has_light": true
-    },
-    {
-      "id": "N023",
+      "id": "N012",
       "name": "Điện Biên Phủ x Trương Định",
       "type": "ngã 4",
       "x": 400,
@@ -193,7 +105,7 @@
       "has_light": true
     },
     {
-      "id": "N024",
+      "id": "N013",
       "name": "Điện Biên Phủ x Trần Quốc Thảo",
       "type": "ngã 4",
       "x": 590,
@@ -201,15 +113,7 @@
       "has_light": true
     },
     {
-      "id": "N025",
-      "name": "Điện Biên Phủ x Lê Quý Đôn",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 425,
-      "has_light": true
-    },
-    {
-      "id": "N026",
+      "id": "N014",
       "name": "Điện Biên Phủ x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -217,15 +121,7 @@
       "has_light": true
     },
     {
-      "id": "N027",
-      "name": "Điện Biên Phủ x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 425,
-      "has_light": true
-    },
-    {
-      "id": "N028",
+      "id": "N015",
       "name": "Điện Biên Phủ x Phạm Ngọc Thạch",
       "type": "ngã 4",
       "x": 1265,
@@ -233,7 +129,7 @@
       "has_light": true
     },
     {
-      "id": "N029",
+      "id": "N016",
       "name": "Điện Biên Phủ x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -241,31 +137,15 @@
       "has_light": true
     },
     {
-      "id": "N030",
-      "name": "Điện Biên Phủ x Phùng Khắc Khoan",
-      "type": "ngã 3",
-      "x": 1580,
-      "y": 425,
-      "has_light": true
-    },
-    {
-      "id": "N031",
-      "name": "Điện Biên Phủ x Mạc Đĩnh Chi",
-      "type": "ngã 3",
+      "id": "N017",
+      "name": "Điện Biên Phủ x Mạc Đĩnh Chi/Phan Liêm",
+      "type": "ngã 4",
       "x": 1710,
       "y": 425,
       "has_light": true
     },
     {
-      "id": "N032",
-      "name": "Điện Biên Phủ x Phan Liêm",
-      "type": "ngã 3",
-      "x": 1770,
-      "y": 425,
-      "has_light": true
-    },
-    {
-      "id": "N033",
+      "id": "N018",
       "name": "Điện Biên Phủ x Đinh Tiên Hoàng",
       "type": "góc cua",
       "x": 2020,
@@ -273,87 +153,7 @@
       "has_light": false
     },
     {
-      "id": "N034",
-      "name": "Ngô Thời Nhiệm x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
-      "x": 0,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N035",
-      "name": "Ngô Thời Nhiệm x Bà Huyện Thanh Quan",
-      "type": "ngã 4",
-      "x": 215,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N036",
-      "name": "Ngô Thời Nhiệm x Trương Định",
-      "type": "ngã 4",
-      "x": 400,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N037",
-      "name": "Ngô Thời Nhiệm x Trần Quốc Thảo",
-      "type": "ngã 4",
-      "x": 590,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N038",
-      "name": "Ngô Thời Nhiệm x Lê Quý Đôn",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N039",
-      "name": "Ngô Thời Nhiệm x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N040",
-      "name": "Nguyễn Văn Thủ x Hai Bà Trưng",
-      "type": "ngã 3",
-      "x": 1445,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N041",
-      "name": "Nguyễn Văn Thủ x Phùng Khắc Khoan",
-      "type": "ngã 4",
-      "x": 1580,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N042",
-      "name": "Nguyễn Văn Thủ x Mạc Đĩnh Chi",
-      "type": "ngã 4",
-      "x": 1710,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N043",
-      "name": "Nguyễn Văn Thủ x Đinh Tiên Hoàng",
-      "type": "ngã 3",
-      "x": 2020,
-      "y": 595,
-      "has_light": true
-    },
-    {
-      "id": "N044",
+      "id": "N019",
       "name": "Nguyễn Đình Chiểu x Cách Mạng Tháng Tám",
       "type": "ngã 3",
       "x": 0,
@@ -361,15 +161,7 @@
       "has_light": true
     },
     {
-      "id": "N045",
-      "name": "Nguyễn Đình Chiểu x Bà Huyện Thanh Quan",
-      "type": "ngã 4",
-      "x": 215,
-      "y": 765,
-      "has_light": true
-    },
-    {
-      "id": "N046",
+      "id": "N020",
       "name": "Nguyễn Đình Chiểu x Trương Định",
       "type": "ngã 4",
       "x": 400,
@@ -377,23 +169,15 @@
       "has_light": true
     },
     {
-      "id": "N047",
+      "id": "N021",
       "name": "Nguyễn Đình Chiểu x Trần Quốc Thảo",
-      "type": "ngã 4",
+      "type": "ngã 3",
       "x": 590,
       "y": 765,
       "has_light": true
     },
     {
-      "id": "N048",
-      "name": "Nguyễn Đình Chiểu x Lê Quý Đôn",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 765,
-      "has_light": true
-    },
-    {
-      "id": "N049",
+      "id": "N022",
       "name": "Nguyễn Đình Chiểu x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -401,15 +185,7 @@
       "has_light": true
     },
     {
-      "id": "N050",
-      "name": "Nguyễn Đình Chiểu x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 765,
-      "has_light": true
-    },
-    {
-      "id": "N051",
+      "id": "N023",
       "name": "Nguyễn Đình Chiểu x Phạm Ngọc Thạch",
       "type": "ngã 4",
       "x": 1265,
@@ -417,7 +193,7 @@
       "has_light": true
     },
     {
-      "id": "N052",
+      "id": "N024",
       "name": "Nguyễn Đình Chiểu x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -425,15 +201,7 @@
       "has_light": true
     },
     {
-      "id": "N053",
-      "name": "Nguyễn Đình Chiểu x Phùng Khắc Khoan",
-      "type": "ngã 4",
-      "x": 1580,
-      "y": 765,
-      "has_light": true
-    },
-    {
-      "id": "N054",
+      "id": "N025",
       "name": "Nguyễn Đình Chiểu x Mạc Đĩnh Chi",
       "type": "ngã 4",
       "x": 1710,
@@ -441,7 +209,7 @@
       "has_light": true
     },
     {
-      "id": "N055",
+      "id": "N026",
       "name": "Nguyễn Đình Chiểu x Đinh Tiên Hoàng",
       "type": "ngã 4",
       "x": 2020,
@@ -449,7 +217,7 @@
       "has_light": true
     },
     {
-      "id": "N056",
+      "id": "N027",
       "name": "Nguyễn Đình Chiểu x Nguyễn Bỉnh Khiêm",
       "type": "góc cua",
       "x": 2335,
@@ -457,95 +225,7 @@
       "has_light": false
     },
     {
-      "id": "N057",
-      "name": "Võ Văn Tần x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
-      "x": 0,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N058",
-      "name": "Võ Văn Tần x Bà Huyện Thanh Quan",
-      "type": "ngã 4",
-      "x": 215,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N059",
-      "name": "Võ Văn Tần x Trương Định",
-      "type": "ngã 4",
-      "x": 400,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N060",
-      "name": "Võ Văn Tần x Trần Quốc Thảo",
-      "type": "ngã 3",
-      "x": 590,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N061",
-      "name": "Võ Văn Tần x Lê Quý Đôn",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N062",
-      "name": "Võ Văn Tần x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 4",
-      "x": 940,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N063",
-      "name": "Võ Văn Tần x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N064",
-      "name": "Hồ Con Rùa (Võ Văn Tần/Trần Cao Vân x Phạm Ngọc Thạch)",
-      "type": "ngã 4",
-      "x": 1265,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N065",
-      "name": "Trần Cao Vân x Hai Bà Trưng",
-      "type": "ngã 4",
-      "x": 1445,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N066",
-      "name": "Trần Cao Vân x Phùng Khắc Khoan",
-      "type": "ngã 4",
-      "x": 1580,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N067",
-      "name": "Trần Cao Vân x Mạc Đĩnh Chi",
-      "type": "ngã 3",
-      "x": 1710,
-      "y": 920,
-      "has_light": true
-    },
-    {
-      "id": "N068",
+      "id": "N028",
       "name": "Nguyễn Thị Minh Khai x Cách Mạng Tháng Tám",
       "type": "ngã 3",
       "x": 0,
@@ -553,15 +233,7 @@
       "has_light": true
     },
     {
-      "id": "N069",
-      "name": "Nguyễn Thị Minh Khai x Bà Huyện Thanh Quan",
-      "type": "ngã 3",
-      "x": 215,
-      "y": 1075,
-      "has_light": true
-    },
-    {
-      "id": "N070",
+      "id": "N029",
       "name": "Nguyễn Thị Minh Khai x Trương Định",
       "type": "ngã 4",
       "x": 400,
@@ -569,7 +241,7 @@
       "has_light": true
     },
     {
-      "id": "N071",
+      "id": "N030",
       "name": "Nguyễn Thị Minh Khai x Huyền Trân Công Chúa",
       "type": "ngã 3",
       "x": 590,
@@ -577,15 +249,7 @@
       "has_light": true
     },
     {
-      "id": "N072",
-      "name": "Nguyễn Thị Minh Khai x Lê Quý Đôn",
-      "type": "ngã 3",
-      "x": 780,
-      "y": 1075,
-      "has_light": true
-    },
-    {
-      "id": "N073",
+      "id": "N031",
       "name": "Nguyễn Thị Minh Khai x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -593,15 +257,7 @@
       "has_light": true
     },
     {
-      "id": "N074",
-      "name": "Nguyễn Thị Minh Khai x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1075,
-      "has_light": true
-    },
-    {
-      "id": "N075",
+      "id": "N032",
       "name": "Nguyễn Thị Minh Khai x Phạm Ngọc Thạch",
       "type": "ngã 4",
       "x": 1265,
@@ -609,7 +265,7 @@
       "has_light": true
     },
     {
-      "id": "N076",
+      "id": "N033",
       "name": "Nguyễn Thị Minh Khai x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -617,15 +273,7 @@
       "has_light": true
     },
     {
-      "id": "N077",
-      "name": "Nguyễn Thị Minh Khai x Phùng Khắc Khoan",
-      "type": "ngã 3",
-      "x": 1580,
-      "y": 1075,
-      "has_light": true
-    },
-    {
-      "id": "N078",
+      "id": "N034",
       "name": "Nguyễn Thị Minh Khai x Mạc Đĩnh Chi",
       "type": "ngã 4",
       "x": 1710,
@@ -633,7 +281,7 @@
       "has_light": true
     },
     {
-      "id": "N079",
+      "id": "N035",
       "name": "Nguyễn Thị Minh Khai x Đinh Tiên Hoàng",
       "type": "ngã 4",
       "x": 2020,
@@ -641,7 +289,7 @@
       "has_light": true
     },
     {
-      "id": "N080",
+      "id": "N036",
       "name": "Nguyễn Thị Minh Khai x Nguyễn Bỉnh Khiêm",
       "type": "ngã 3",
       "x": 2335,
@@ -649,39 +297,7 @@
       "has_light": true
     },
     {
-      "id": "N081",
-      "name": "Alexandre de Rhodes x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 1215,
-      "has_light": true
-    },
-    {
-      "id": "N082",
-      "name": "Alexandre de Rhodes x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1215,
-      "has_light": true
-    },
-    {
-      "id": "N083",
-      "name": "Alexandre de Rhodes/Nguyễn Văn Chiêm x Phạm Ngọc Thạch",
-      "type": "ngã 4",
-      "x": 1265,
-      "y": 1215,
-      "has_light": true
-    },
-    {
-      "id": "N084",
-      "name": "Nguyễn Văn Chiêm x Hai Bà Trưng",
-      "type": "ngã 3",
-      "x": 1445,
-      "y": 1215,
-      "has_light": true
-    },
-    {
-      "id": "N085",
+      "id": "N037",
       "name": "Lê Duẩn x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 3",
       "x": 940,
@@ -689,15 +305,7 @@
       "has_light": true
     },
     {
-      "id": "N086",
-      "name": "Lê Duẩn x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1305,
-      "has_light": true
-    },
-    {
-      "id": "N087",
+      "id": "N038",
       "name": "Lê Duẩn x Công xã Paris/Phạm Ngọc Thạch",
       "type": "ngã 4",
       "x": 1265,
@@ -705,7 +313,7 @@
       "has_light": true
     },
     {
-      "id": "N088",
+      "id": "N039",
       "name": "Lê Duẩn x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -713,7 +321,7 @@
       "has_light": true
     },
     {
-      "id": "N089",
+      "id": "N040",
       "name": "Lê Duẩn x Mạc Đĩnh Chi",
       "type": "ngã 4",
       "x": 1710,
@@ -721,7 +329,7 @@
       "has_light": true
     },
     {
-      "id": "N090",
+      "id": "N041",
       "name": "Lê Duẩn x Tôn Đức Thắng/Đinh Tiên Hoàng",
       "type": "ngã 4",
       "x": 2020,
@@ -729,7 +337,7 @@
       "has_light": true
     },
     {
-      "id": "N091",
+      "id": "N042",
       "name": "Lê Duẩn x Nguyễn Bỉnh Khiêm",
       "type": "ngã 3",
       "x": 2335,
@@ -737,39 +345,15 @@
       "has_light": true
     },
     {
-      "id": "N092",
-      "name": "Hàn Thuyên x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 1390,
-      "has_light": true
-    },
-    {
-      "id": "N093",
-      "name": "Hàn Thuyên x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1390,
-      "has_light": true
-    },
-    {
-      "id": "N094",
-      "name": "Hàn Thuyên x Công xã Paris",
-      "type": "ngã 3",
-      "x": 1265,
-      "y": 1390,
-      "has_light": true
-    },
-    {
-      "id": "N095",
+      "id": "N043",
       "name": "Nguyễn Du x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
+      "type": "góc cua",
       "x": 0,
       "y": 1505,
-      "has_light": true
+      "has_light": false
     },
     {
-      "id": "N096",
+      "id": "N044",
       "name": "Nguyễn Du x Trương Định",
       "type": "ngã 4",
       "x": 400,
@@ -777,7 +361,7 @@
       "has_light": true
     },
     {
-      "id": "N097",
+      "id": "N045",
       "name": "Nguyễn Du x Huyền Trân Công Chúa/Thủ Khoa Huân",
       "type": "ngã 4",
       "x": 590,
@@ -785,15 +369,7 @@
       "has_light": true
     },
     {
-      "id": "N098",
-      "name": "Nguyễn Du x Nguyễn Trung Trực",
-      "type": "ngã 3",
-      "x": 780,
-      "y": 1505,
-      "has_light": true
-    },
-    {
-      "id": "N099",
+      "id": "N046",
       "name": "Nguyễn Du x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -801,15 +377,7 @@
       "has_light": true
     },
     {
-      "id": "N100",
-      "name": "Nguyễn Du x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1505,
-      "has_light": true
-    },
-    {
-      "id": "N101",
+      "id": "N047",
       "name": "Nguyễn Du x Công xã Paris/Đồng Khởi",
       "type": "ngã 4",
       "x": 1265,
@@ -817,7 +385,7 @@
       "has_light": true
     },
     {
-      "id": "N102",
+      "id": "N048",
       "name": "Nguyễn Du x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -825,7 +393,7 @@
       "has_light": true
     },
     {
-      "id": "N103",
+      "id": "N049",
       "name": "Nguyễn Du x Mạc Đĩnh Chi",
       "type": "ngã 3",
       "x": 1710,
@@ -833,7 +401,7 @@
       "has_light": true
     },
     {
-      "id": "N104",
+      "id": "N050",
       "name": "Nguyễn Du x Tôn Đức Thắng",
       "type": "ngã 3",
       "x": 2020,
@@ -841,87 +409,7 @@
       "has_light": true
     },
     {
-      "id": "N105",
-      "name": "Lý Tự Trọng x Cách Mạng Tháng Tám",
-      "type": "góc cua",
-      "x": 0,
-      "y": 1685,
-      "has_light": false
-    },
-    {
-      "id": "N106",
-      "name": "Lý Tự Trọng x Trương Định",
-      "type": "ngã 4",
-      "x": 400,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N107",
-      "name": "Lý Tự Trọng x Thủ Khoa Huân",
-      "type": "ngã 4",
-      "x": 590,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N108",
-      "name": "Lý Tự Trọng x Nguyễn Trung Trực",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N109",
-      "name": "Lý Tự Trọng x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 4",
-      "x": 940,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N110",
-      "name": "Lý Tự Trọng x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N111",
-      "name": "Lý Tự Trọng x Đồng Khởi",
-      "type": "ngã 4",
-      "x": 1265,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N112",
-      "name": "Lý Tự Trọng x Hai Bà Trưng",
-      "type": "ngã 4",
-      "x": 1445,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N113",
-      "name": "Lý Tự Trọng x Thái Văn Lung",
-      "type": "ngã 3",
-      "x": 1655,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N114",
-      "name": "Lý Tự Trọng x Tôn Đức Thắng",
-      "type": "ngã 3",
-      "x": 2020,
-      "y": 1685,
-      "has_light": true
-    },
-    {
-      "id": "N115",
+      "id": "N051",
       "name": "Lê Thánh Tôn x Trương Định",
       "type": "góc cua",
       "x": 400,
@@ -929,7 +417,7 @@
       "has_light": false
     },
     {
-      "id": "N116",
+      "id": "N052",
       "name": "Lê Thánh Tôn x Thủ Khoa Huân",
       "type": "ngã 3",
       "x": 590,
@@ -937,15 +425,7 @@
       "has_light": true
     },
     {
-      "id": "N117",
-      "name": "Lê Thánh Tôn x Nguyễn Trung Trực",
-      "type": "ngã 4",
-      "x": 780,
-      "y": 1795,
-      "has_light": true
-    },
-    {
-      "id": "N118",
+      "id": "N053",
       "name": "Lê Thánh Tôn x Nam Kỳ Khởi Nghĩa",
       "type": "ngã 4",
       "x": 940,
@@ -953,23 +433,7 @@
       "has_light": true
     },
     {
-      "id": "N119",
-      "name": "Lê Thánh Tôn x Pasteur",
-      "type": "ngã 4",
-      "x": 1085,
-      "y": 1795,
-      "has_light": true
-    },
-    {
-      "id": "N120",
-      "name": "Lê Thánh Tôn x Nguyễn Huệ",
-      "type": "ngã 3",
-      "x": 1150,
-      "y": 1795,
-      "has_light": true
-    },
-    {
-      "id": "N121",
+      "id": "N054",
       "name": "Lê Thánh Tôn x Đồng Khởi",
       "type": "ngã 4",
       "x": 1265,
@@ -977,7 +441,7 @@
       "has_light": true
     },
     {
-      "id": "N122",
+      "id": "N055",
       "name": "Lê Thánh Tôn x Hai Bà Trưng",
       "type": "ngã 4",
       "x": 1445,
@@ -985,23 +449,15 @@
       "has_light": true
     },
     {
-      "id": "N123",
-      "name": "Lê Thánh Tôn x Thi Sách",
-      "type": "ngã 3",
-      "x": 1565,
-      "y": 1795,
-      "has_light": true
-    },
-    {
-      "id": "N124",
+      "id": "N056",
       "name": "Lê Thánh Tôn x Thái Văn Lung",
-      "type": "ngã 4",
+      "type": "ngã 3",
       "x": 1655,
       "y": 1795,
       "has_light": true
     },
     {
-      "id": "N125",
+      "id": "N057",
       "name": "Lê Thánh Tôn/Nguyễn Hữu Cảnh x Tôn Đức Thắng",
       "type": "ngã 4",
       "x": 2020,
@@ -1009,7 +465,7 @@
       "has_light": true
     },
     {
-      "id": "N126",
+      "id": "N058",
       "name": "Nguyễn Hữu Cảnh x Nguyễn Bỉnh Khiêm",
       "type": "góc cua",
       "x": 2335,
@@ -1017,39 +473,15 @@
       "has_light": false
     },
     {
-      "id": "N127",
-      "name": "Lê Lợi x Nguyễn Trung Trực",
+      "id": "N059",
+      "name": "Lê Lợi x Nam Kỳ Khởi Nghĩa",
       "type": "góc cua",
-      "x": 780,
+      "x": 940,
       "y": 1980,
       "has_light": false
     },
     {
-      "id": "N128",
-      "name": "Lê Lợi x Nam Kỳ Khởi Nghĩa",
-      "type": "ngã 3",
-      "x": 940,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N129",
-      "name": "Lê Lợi x Pasteur",
-      "type": "ngã 3",
-      "x": 1085,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N130",
-      "name": "Lê Lợi x Nguyễn Huệ",
-      "type": "ngã 4",
-      "x": 1150,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N131",
+      "id": "N060",
       "name": "Công trường Lam Sơn/Lê Lợi x Đồng Khởi",
       "type": "ngã 4",
       "x": 1265,
@@ -1057,55 +489,23 @@
       "has_light": true
     },
     {
-      "id": "N132",
+      "id": "N061",
       "name": "Công trường Lam Sơn x Hai Bà Trưng",
-      "type": "ngã 4",
+      "type": "ngã 3",
       "x": 1445,
       "y": 1980,
       "has_light": true
     },
     {
-      "id": "N133",
-      "name": "Thi Sách",
-      "type": "ngã 4",
-      "x": 1565,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N134",
-      "name": "Thái Văn Lung",
-      "type": "ngã 3",
-      "x": 1655,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N135",
-      "name": "Tôn Đức Thắng",
-      "type": "ngã 3",
-      "x": 2020,
-      "y": 1980,
-      "has_light": true
-    },
-    {
-      "id": "N136",
-      "name": "Mạc Thị Bưởi x Nguyễn Huệ",
+      "id": "N062",
+      "name": "Mạc Thị Bưởi x Đồng Khởi",
       "type": "góc cua",
-      "x": 1150,
+      "x": 1265,
       "y": 2195,
       "has_light": false
     },
     {
-      "id": "N137",
-      "name": "Mạc Thị Bưởi x Đồng Khởi",
-      "type": "ngã 3",
-      "x": 1265,
-      "y": 2195,
-      "has_light": true
-    },
-    {
-      "id": "N138",
+      "id": "N063",
       "name": "Mạc Thị Bưởi/Tôn Đức Thắng x Hai Bà Trưng",
       "type": "ngã 3",
       "x": 1445,
@@ -1113,15 +513,15 @@
       "has_light": true
     },
     {
-      "id": "N139",
-      "name": "Tôn Đức Thắng x Thi Sách",
+      "id": "N064",
+      "name": "Tôn Đức Thắng x Thái Văn Lung",
       "type": "ngã 3",
-      "x": 1565,
+      "x": 1655,
       "y": 2195,
       "has_light": true
     },
     {
-      "id": "N140",
+      "id": "N065",
       "name": "Tôn Đức Thắng (góc bờ sông)",
       "type": "góc cua",
       "x": 2020,
@@ -1142,7 +542,7 @@
     },
     {
       "from": "N001",
-      "to": "N008",
+      "to": "N006",
       "street": "Trần Quốc Thảo",
       "length": 185,
       "max_speed": 40,
@@ -1154,7 +554,7 @@
       "from": "N002",
       "to": "N003",
       "street": "Trần Quốc Toản",
-      "length": 145,
+      "length": 505,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1162,7 +562,7 @@
     },
     {
       "from": "N002",
-      "to": "N010",
+      "to": "N007",
       "street": "Nam Kỳ Khởi Nghĩa",
       "length": 185,
       "max_speed": 40,
@@ -1172,18 +572,8 @@
     },
     {
       "from": "N003",
-      "to": "N004",
-      "street": "Trần Quốc Toản",
-      "length": 360,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N003",
-      "to": "N011",
-      "street": "Pasteur",
+      "to": "N009",
+      "street": "Hai Bà Trưng",
       "length": 185,
       "max_speed": 40,
       "density": 0.4,
@@ -1192,9 +582,19 @@
     },
     {
       "from": "N004",
-      "to": "N013",
-      "street": "Hai Bà Trưng",
-      "length": 185,
+      "to": "N005",
+      "street": "Võ Thị Sáu",
+      "length": 400,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N004",
+      "to": "N011",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 240,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1204,7 +604,7 @@
       "from": "N005",
       "to": "N006",
       "street": "Võ Thị Sáu",
-      "length": 215,
+      "length": 190,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1212,9 +612,9 @@
     },
     {
       "from": "N005",
-      "to": "N015",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 115,
+      "to": "N012",
+      "street": "Trương Định",
+      "length": 240,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1224,7 +624,7 @@
       "from": "N006",
       "to": "N007",
       "street": "Võ Thị Sáu",
-      "length": 185,
+      "length": 350,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1232,9 +632,9 @@
     },
     {
       "from": "N006",
-      "to": "N016",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 115,
+      "to": "N013",
+      "street": "Trần Quốc Thảo",
+      "length": 240,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1244,7 +644,7 @@
       "from": "N007",
       "to": "N008",
       "street": "Võ Thị Sáu",
-      "length": 190,
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1252,9 +652,9 @@
     },
     {
       "from": "N007",
-      "to": "N017",
-      "street": "Trương Định",
-      "length": 115,
+      "to": "N014",
+      "street": "Nam Kỳ Khởi Nghĩa",
+      "length": 240,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1264,7 +664,7 @@
       "from": "N008",
       "to": "N009",
       "street": "Võ Thị Sáu",
-      "length": 190,
+      "length": 180,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1272,9 +672,9 @@
     },
     {
       "from": "N008",
-      "to": "N018",
-      "street": "Trần Quốc Thảo",
-      "length": 115,
+      "to": "N015",
+      "street": "Phạm Ngọc Thạch",
+      "length": 240,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1284,7 +684,7 @@
       "from": "N009",
       "to": "N010",
       "street": "Võ Thị Sáu",
-      "length": 160,
+      "length": 265,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1292,87 +692,7 @@
     },
     {
       "from": "N009",
-      "to": "N019",
-      "street": "Lê Quý Đôn",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N010",
-      "to": "N011",
-      "street": "Võ Thị Sáu",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N010",
-      "to": "N020",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N011",
-      "to": "N012",
-      "street": "Võ Thị Sáu",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N011",
-      "to": "N027",
-      "street": "Pasteur",
-      "length": 240,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N012",
-      "to": "N013",
-      "street": "Võ Thị Sáu",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N012",
-      "to": "N028",
-      "street": "Phạm Ngọc Thạch",
-      "length": 240,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N013",
-      "to": "N014",
-      "street": "Võ Thị Sáu",
-      "length": 325,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N013",
-      "to": "N029",
+      "to": "N016",
       "street": "Hai Bà Trưng",
       "length": 240,
       "max_speed": 40,
@@ -1381,8 +701,8 @@
       "two_way": true
     },
     {
-      "from": "N014",
-      "to": "N032",
+      "from": "N010",
+      "to": "N017",
       "street": "Phan Liêm",
       "length": 240,
       "max_speed": 40,
@@ -1391,10 +711,80 @@
       "two_way": true
     },
     {
-      "from": "N015",
-      "to": "N016",
-      "street": "Tú Xương",
-      "length": 215,
+      "from": "N011",
+      "to": "N012",
+      "street": "Điện Biên Phủ",
+      "length": 400,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N011",
+      "to": "N019",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 340,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N012",
+      "to": "N013",
+      "street": "Điện Biên Phủ",
+      "length": 190,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N012",
+      "to": "N020",
+      "street": "Trương Định",
+      "length": 340,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N013",
+      "to": "N014",
+      "street": "Điện Biên Phủ",
+      "length": 350,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N013",
+      "to": "N021",
+      "street": "Trần Quốc Thảo",
+      "length": 340,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N014",
+      "to": "N015",
+      "street": "Điện Biên Phủ",
+      "length": 325,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N014",
+      "to": "N022",
+      "street": "Nam Kỳ Khởi Nghĩa",
+      "length": 340,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1402,9 +792,19 @@
     },
     {
       "from": "N015",
-      "to": "N021",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 125,
+      "to": "N016",
+      "street": "Điện Biên Phủ",
+      "length": 180,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N015",
+      "to": "N023",
+      "street": "Phạm Ngọc Thạch",
+      "length": 340,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1413,8 +813,8 @@
     {
       "from": "N016",
       "to": "N017",
-      "street": "Tú Xương",
-      "length": 185,
+      "street": "Điện Biên Phủ",
+      "length": 265,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1422,9 +822,9 @@
     },
     {
       "from": "N016",
-      "to": "N022",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 125,
+      "to": "N024",
+      "street": "Hai Bà Trưng",
+      "length": 340,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1433,8 +833,8 @@
     {
       "from": "N017",
       "to": "N018",
-      "street": "Tú Xương",
-      "length": 190,
+      "street": "Điện Biên Phủ",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1442,9 +842,9 @@
     },
     {
       "from": "N017",
-      "to": "N023",
-      "street": "Trương Định",
-      "length": 125,
+      "to": "N025",
+      "street": "Mạc Đĩnh Chi",
+      "length": 340,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1452,19 +852,9 @@
     },
     {
       "from": "N018",
-      "to": "N019",
-      "street": "Tú Xương",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N018",
-      "to": "N024",
-      "street": "Trần Quốc Thảo",
-      "length": 125,
+      "to": "N026",
+      "street": "Đinh Tiên Hoàng",
+      "length": 340,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1473,8 +863,8 @@
     {
       "from": "N019",
       "to": "N020",
-      "street": "Tú Xương",
-      "length": 160,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 400,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1482,9 +872,9 @@
     },
     {
       "from": "N019",
-      "to": "N025",
-      "street": "Lê Quý Đôn",
-      "length": 125,
+      "to": "N028",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1492,9 +882,19 @@
     },
     {
       "from": "N020",
-      "to": "N026",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 125,
+      "to": "N021",
+      "street": "Nguyễn Đình Chiểu",
+      "length": 190,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N020",
+      "to": "N029",
+      "street": "Trương Định",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1503,18 +903,8 @@
     {
       "from": "N021",
       "to": "N022",
-      "street": "Điện Biên Phủ",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N021",
-      "to": "N034",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 170,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 350,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1523,8 +913,8 @@
     {
       "from": "N022",
       "to": "N023",
-      "street": "Điện Biên Phủ",
-      "length": 185,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1532,9 +922,9 @@
     },
     {
       "from": "N022",
-      "to": "N035",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 170,
+      "to": "N031",
+      "street": "Nam Kỳ Khởi Nghĩa",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1543,8 +933,8 @@
     {
       "from": "N023",
       "to": "N024",
-      "street": "Điện Biên Phủ",
-      "length": 190,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 180,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1552,9 +942,9 @@
     },
     {
       "from": "N023",
-      "to": "N036",
-      "street": "Trương Định",
-      "length": 170,
+      "to": "N032",
+      "street": "Phạm Ngọc Thạch",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1563,8 +953,8 @@
     {
       "from": "N024",
       "to": "N025",
-      "street": "Điện Biên Phủ",
-      "length": 190,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 265,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1572,9 +962,9 @@
     },
     {
       "from": "N024",
-      "to": "N037",
-      "street": "Trần Quốc Thảo",
-      "length": 170,
+      "to": "N033",
+      "street": "Hai Bà Trưng",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1583,8 +973,8 @@
     {
       "from": "N025",
       "to": "N026",
-      "street": "Điện Biên Phủ",
-      "length": 160,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1592,9 +982,9 @@
     },
     {
       "from": "N025",
-      "to": "N038",
-      "street": "Lê Quý Đôn",
-      "length": 170,
+      "to": "N034",
+      "street": "Mạc Đĩnh Chi",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1603,8 +993,8 @@
     {
       "from": "N026",
       "to": "N027",
-      "street": "Điện Biên Phủ",
-      "length": 145,
+      "street": "Nguyễn Đình Chiểu",
+      "length": 315,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1612,9 +1002,9 @@
     },
     {
       "from": "N026",
-      "to": "N039",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 170,
+      "to": "N035",
+      "street": "Đinh Tiên Hoàng",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1622,19 +1012,9 @@
     },
     {
       "from": "N027",
-      "to": "N028",
-      "street": "Điện Biên Phủ",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N027",
-      "to": "N050",
-      "street": "Pasteur",
-      "length": 340,
+      "to": "N036",
+      "street": "Nguyễn Bỉnh Khiêm",
+      "length": 310,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1643,8 +1023,8 @@
     {
       "from": "N028",
       "to": "N029",
-      "street": "Điện Biên Phủ",
-      "length": 180,
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 400,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1652,9 +1032,9 @@
     },
     {
       "from": "N028",
-      "to": "N051",
-      "street": "Phạm Ngọc Thạch",
-      "length": 340,
+      "to": "N043",
+      "street": "Cách Mạng Tháng Tám",
+      "length": 430,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1663,8 +1043,8 @@
     {
       "from": "N029",
       "to": "N030",
-      "street": "Điện Biên Phủ",
-      "length": 135,
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 190,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1672,9 +1052,9 @@
     },
     {
       "from": "N029",
-      "to": "N040",
-      "street": "Hai Bà Trưng",
-      "length": 170,
+      "to": "N044",
+      "street": "Trương Định",
+      "length": 430,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1683,8 +1063,8 @@
     {
       "from": "N030",
       "to": "N031",
-      "street": "Điện Biên Phủ",
-      "length": 130,
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 350,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
@@ -1692,747 +1072,7 @@
     },
     {
       "from": "N030",
-      "to": "N041",
-      "street": "Phùng Khắc Khoan",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N031",
-      "to": "N032",
-      "street": "Điện Biên Phủ",
-      "length": 60,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N031",
-      "to": "N042",
-      "street": "Mạc Đĩnh Chi",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N032",
-      "to": "N033",
-      "street": "Điện Biên Phủ",
-      "length": 250,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N033",
-      "to": "N043",
-      "street": "Đinh Tiên Hoàng",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N034",
-      "to": "N035",
-      "street": "Ngô Thời Nhiệm",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N034",
-      "to": "N044",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N035",
-      "to": "N036",
-      "street": "Ngô Thời Nhiệm",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N035",
       "to": "N045",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N036",
-      "to": "N037",
-      "street": "Ngô Thời Nhiệm",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N036",
-      "to": "N046",
-      "street": "Trương Định",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N037",
-      "to": "N038",
-      "street": "Ngô Thời Nhiệm",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N037",
-      "to": "N047",
-      "street": "Trần Quốc Thảo",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N038",
-      "to": "N039",
-      "street": "Ngô Thời Nhiệm",
-      "length": 160,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N038",
-      "to": "N048",
-      "street": "Lê Quý Đôn",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N039",
-      "to": "N049",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N040",
-      "to": "N041",
-      "street": "Nguyễn Văn Thủ",
-      "length": 135,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N040",
-      "to": "N052",
-      "street": "Hai Bà Trưng",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N041",
-      "to": "N042",
-      "street": "Nguyễn Văn Thủ",
-      "length": 130,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N041",
-      "to": "N053",
-      "street": "Phùng Khắc Khoan",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N042",
-      "to": "N043",
-      "street": "Nguyễn Văn Thủ",
-      "length": 310,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N042",
-      "to": "N054",
-      "street": "Mạc Đĩnh Chi",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N043",
-      "to": "N055",
-      "street": "Đinh Tiên Hoàng",
-      "length": 170,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N044",
-      "to": "N045",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N044",
-      "to": "N057",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N045",
-      "to": "N046",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N045",
-      "to": "N058",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N046",
-      "to": "N047",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N046",
-      "to": "N059",
-      "street": "Trương Định",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N047",
-      "to": "N048",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N047",
-      "to": "N060",
-      "street": "Trần Quốc Thảo",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N048",
-      "to": "N049",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 160,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N048",
-      "to": "N061",
-      "street": "Lê Quý Đôn",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N049",
-      "to": "N050",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N049",
-      "to": "N062",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N050",
-      "to": "N051",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N050",
-      "to": "N063",
-      "street": "Pasteur",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N051",
-      "to": "N052",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N051",
-      "to": "N064",
-      "street": "Phạm Ngọc Thạch",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N052",
-      "to": "N053",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 135,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N052",
-      "to": "N065",
-      "street": "Hai Bà Trưng",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N053",
-      "to": "N054",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 130,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N053",
-      "to": "N066",
-      "street": "Phùng Khắc Khoan",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N054",
-      "to": "N055",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 310,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N054",
-      "to": "N067",
-      "street": "Mạc Đĩnh Chi",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N055",
-      "to": "N056",
-      "street": "Nguyễn Đình Chiểu",
-      "length": 315,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N055",
-      "to": "N079",
-      "street": "Đinh Tiên Hoàng",
-      "length": 310,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N056",
-      "to": "N080",
-      "street": "Nguyễn Bỉnh Khiêm",
-      "length": 310,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N057",
-      "to": "N058",
-      "street": "Võ Văn Tần",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N057",
-      "to": "N068",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N058",
-      "to": "N059",
-      "street": "Võ Văn Tần",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N058",
-      "to": "N069",
-      "street": "Bà Huyện Thanh Quan",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N059",
-      "to": "N060",
-      "street": "Võ Văn Tần",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N059",
-      "to": "N070",
-      "street": "Trương Định",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N060",
-      "to": "N061",
-      "street": "Võ Văn Tần",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N061",
-      "to": "N062",
-      "street": "Võ Văn Tần",
-      "length": 160,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N061",
-      "to": "N072",
-      "street": "Lê Quý Đôn",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N062",
-      "to": "N063",
-      "street": "Võ Văn Tần",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N062",
-      "to": "N073",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N063",
-      "to": "N064",
-      "street": "Võ Văn Tần",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N063",
-      "to": "N074",
-      "street": "Pasteur",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N064",
-      "to": "N065",
-      "street": "Trần Cao Vân",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N064",
-      "to": "N075",
-      "street": "Phạm Ngọc Thạch",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N065",
-      "to": "N066",
-      "street": "Trần Cao Vân",
-      "length": 135,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N065",
-      "to": "N076",
-      "street": "Hai Bà Trưng",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N066",
-      "to": "N067",
-      "street": "Trần Cao Vân",
-      "length": 130,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N066",
-      "to": "N077",
-      "street": "Phùng Khắc Khoan",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N067",
-      "to": "N078",
-      "street": "Mạc Đĩnh Chi",
-      "length": 155,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N068",
-      "to": "N069",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N068",
-      "to": "N095",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 430,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N069",
-      "to": "N070",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N070",
-      "to": "N071",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N070",
-      "to": "N096",
-      "street": "Trương Định",
-      "length": 430,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N071",
-      "to": "N072",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N071",
-      "to": "N097",
       "street": "Huyền Trân Công Chúa",
       "length": 430,
       "max_speed": 40,
@@ -2441,38 +1081,28 @@
       "two_way": true
     },
     {
-      "from": "N072",
-      "to": "N073",
+      "from": "N031",
+      "to": "N032",
       "street": "Nguyễn Thị Minh Khai",
-      "length": 160,
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N073",
-      "to": "N074",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N073",
-      "to": "N081",
+      "from": "N031",
+      "to": "N037",
       "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 140,
+      "length": 230,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N074",
-      "to": "N075",
+      "from": "N032",
+      "to": "N033",
       "street": "Nguyễn Thị Minh Khai",
       "length": 180,
       "max_speed": 40,
@@ -2481,68 +1111,38 @@
       "two_way": true
     },
     {
-      "from": "N074",
-      "to": "N082",
-      "street": "Pasteur",
-      "length": 140,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N075",
-      "to": "N076",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N075",
-      "to": "N083",
+      "from": "N032",
+      "to": "N038",
       "street": "Phạm Ngọc Thạch",
-      "length": 140,
+      "length": 230,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N076",
-      "to": "N077",
+      "from": "N033",
+      "to": "N034",
       "street": "Nguyễn Thị Minh Khai",
-      "length": 135,
+      "length": 265,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N076",
-      "to": "N084",
+      "from": "N033",
+      "to": "N039",
       "street": "Hai Bà Trưng",
-      "length": 140,
+      "length": 230,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N077",
-      "to": "N078",
-      "street": "Nguyễn Thị Minh Khai",
-      "length": 130,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N078",
-      "to": "N079",
+      "from": "N034",
+      "to": "N035",
       "street": "Nguyễn Thị Minh Khai",
       "length": 310,
       "max_speed": 40,
@@ -2551,8 +1151,8 @@
       "two_way": true
     },
     {
-      "from": "N078",
-      "to": "N089",
+      "from": "N034",
+      "to": "N040",
       "street": "Mạc Đĩnh Chi",
       "length": 230,
       "max_speed": 40,
@@ -2561,8 +1161,8 @@
       "two_way": true
     },
     {
-      "from": "N079",
-      "to": "N080",
+      "from": "N035",
+      "to": "N036",
       "street": "Nguyễn Thị Minh Khai",
       "length": 315,
       "max_speed": 40,
@@ -2571,8 +1171,8 @@
       "two_way": true
     },
     {
-      "from": "N079",
-      "to": "N090",
+      "from": "N035",
+      "to": "N041",
       "street": "Đinh Tiên Hoàng",
       "length": 230,
       "max_speed": 40,
@@ -2581,8 +1181,8 @@
       "two_way": true
     },
     {
-      "from": "N080",
-      "to": "N091",
+      "from": "N036",
+      "to": "N042",
       "street": "Nguyễn Bỉnh Khiêm",
       "length": 230,
       "max_speed": 40,
@@ -2591,98 +1191,28 @@
       "two_way": true
     },
     {
-      "from": "N081",
-      "to": "N082",
-      "street": "Alexandre de Rhodes",
-      "length": 145,
+      "from": "N037",
+      "to": "N038",
+      "street": "Lê Duẩn",
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N081",
-      "to": "N085",
+      "from": "N037",
+      "to": "N046",
       "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 90,
+      "length": 200,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N082",
-      "to": "N083",
-      "street": "Alexandre de Rhodes",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N082",
-      "to": "N086",
-      "street": "Pasteur",
-      "length": 90,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N083",
-      "to": "N084",
-      "street": "Nguyễn Văn Chiêm",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N083",
-      "to": "N087",
-      "street": "Phạm Ngọc Thạch",
-      "length": 90,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N084",
-      "to": "N088",
-      "street": "Hai Bà Trưng",
-      "length": 90,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N085",
-      "to": "N086",
-      "street": "Lê Duẩn",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N085",
-      "to": "N092",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 85,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N086",
-      "to": "N087",
+      "from": "N038",
+      "to": "N039",
       "street": "Lê Duẩn",
       "length": 180,
       "max_speed": 40,
@@ -2691,38 +1221,18 @@
       "two_way": true
     },
     {
-      "from": "N086",
-      "to": "N093",
-      "street": "Pasteur",
-      "length": 85,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N087",
-      "to": "N088",
-      "street": "Lê Duẩn",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N087",
-      "to": "N094",
+      "from": "N038",
+      "to": "N047",
       "street": "Công xã Paris",
-      "length": 85,
+      "length": 200,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N088",
-      "to": "N089",
+      "from": "N039",
+      "to": "N040",
       "street": "Lê Duẩn",
       "length": 265,
       "max_speed": 40,
@@ -2731,8 +1241,8 @@
       "two_way": true
     },
     {
-      "from": "N088",
-      "to": "N102",
+      "from": "N039",
+      "to": "N048",
       "street": "Hai Bà Trưng",
       "length": 200,
       "max_speed": 40,
@@ -2741,8 +1251,8 @@
       "two_way": true
     },
     {
-      "from": "N089",
-      "to": "N090",
+      "from": "N040",
+      "to": "N041",
       "street": "Lê Duẩn",
       "length": 310,
       "max_speed": 40,
@@ -2751,8 +1261,8 @@
       "two_way": true
     },
     {
-      "from": "N089",
-      "to": "N103",
+      "from": "N040",
+      "to": "N049",
       "street": "Mạc Đĩnh Chi",
       "length": 200,
       "max_speed": 40,
@@ -2761,8 +1271,8 @@
       "two_way": true
     },
     {
-      "from": "N090",
-      "to": "N091",
+      "from": "N041",
+      "to": "N042",
       "street": "Lê Duẩn",
       "length": 315,
       "max_speed": 40,
@@ -2771,8 +1281,8 @@
       "two_way": true
     },
     {
-      "from": "N090",
-      "to": "N104",
+      "from": "N041",
+      "to": "N050",
       "street": "Tôn Đức Thắng",
       "length": 200,
       "max_speed": 40,
@@ -2781,8 +1291,8 @@
       "two_way": true
     },
     {
-      "from": "N091",
-      "to": "N126",
+      "from": "N042",
+      "to": "N058",
       "street": "Nguyễn Bỉnh Khiêm",
       "length": 490,
       "max_speed": 40,
@@ -2791,58 +1301,8 @@
       "two_way": true
     },
     {
-      "from": "N092",
-      "to": "N093",
-      "street": "Hàn Thuyên",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N092",
-      "to": "N099",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N093",
-      "to": "N094",
-      "street": "Hàn Thuyên",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N093",
-      "to": "N100",
-      "street": "Pasteur",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N094",
-      "to": "N101",
-      "street": "Công xã Paris",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N095",
-      "to": "N096",
+      "from": "N043",
+      "to": "N044",
       "street": "Nguyễn Du",
       "length": 400,
       "max_speed": 40,
@@ -2851,18 +1311,8 @@
       "two_way": true
     },
     {
-      "from": "N095",
-      "to": "N105",
-      "street": "Cách Mạng Tháng Tám",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N096",
-      "to": "N097",
+      "from": "N044",
+      "to": "N045",
       "street": "Nguyễn Du",
       "length": 190,
       "max_speed": 40,
@@ -2871,78 +1321,58 @@
       "two_way": true
     },
     {
-      "from": "N096",
-      "to": "N106",
+      "from": "N044",
+      "to": "N051",
       "street": "Trương Định",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N097",
-      "to": "N098",
+      "from": "N045",
+      "to": "N046",
       "street": "Nguyễn Du",
-      "length": 190,
+      "length": 350,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N097",
-      "to": "N107",
+      "from": "N045",
+      "to": "N052",
       "street": "Thủ Khoa Huân",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N098",
-      "to": "N099",
+      "from": "N046",
+      "to": "N047",
       "street": "Nguyễn Du",
-      "length": 160,
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N098",
-      "to": "N108",
-      "street": "Nguyễn Trung Trực",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N099",
-      "to": "N100",
-      "street": "Nguyễn Du",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N099",
-      "to": "N109",
+      "from": "N046",
+      "to": "N053",
       "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N100",
-      "to": "N101",
+      "from": "N047",
+      "to": "N048",
       "street": "Nguyễn Du",
       "length": 180,
       "max_speed": 40,
@@ -2951,38 +1381,18 @@
       "two_way": true
     },
     {
-      "from": "N100",
-      "to": "N110",
-      "street": "Pasteur",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N101",
-      "to": "N102",
-      "street": "Nguyễn Du",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N101",
-      "to": "N111",
+      "from": "N047",
+      "to": "N054",
       "street": "Đồng Khởi",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N102",
-      "to": "N103",
+      "from": "N048",
+      "to": "N049",
       "street": "Nguyễn Du",
       "length": 265,
       "max_speed": 40,
@@ -2991,18 +1401,18 @@
       "two_way": true
     },
     {
-      "from": "N102",
-      "to": "N112",
+      "from": "N048",
+      "to": "N055",
       "street": "Hai Bà Trưng",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N103",
-      "to": "N104",
+      "from": "N049",
+      "to": "N050",
       "street": "Nguyễn Du",
       "length": 310,
       "max_speed": 40,
@@ -3011,29 +1421,19 @@
       "two_way": true
     },
     {
-      "from": "N104",
-      "to": "N114",
+      "from": "N050",
+      "to": "N057",
       "street": "Tôn Đức Thắng",
-      "length": 180,
+      "length": 290,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N105",
-      "to": "N106",
-      "street": "Lý Tự Trọng",
-      "length": 400,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N106",
-      "to": "N107",
-      "street": "Lý Tự Trọng",
+      "from": "N051",
+      "to": "N052",
+      "street": "Lê Thánh Tôn",
       "length": 190,
       "max_speed": 40,
       "density": 0.4,
@@ -3041,79 +1441,39 @@
       "two_way": true
     },
     {
-      "from": "N106",
-      "to": "N115",
-      "street": "Trương Định",
-      "length": 110,
+      "from": "N052",
+      "to": "N053",
+      "street": "Lê Thánh Tôn",
+      "length": 350,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N107",
-      "to": "N108",
-      "street": "Lý Tự Trọng",
-      "length": 190,
+      "from": "N053",
+      "to": "N054",
+      "street": "Lê Thánh Tôn",
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N107",
-      "to": "N116",
-      "street": "Thủ Khoa Huân",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N108",
-      "to": "N109",
-      "street": "Lý Tự Trọng",
-      "length": 160,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N108",
-      "to": "N117",
-      "street": "Nguyễn Trung Trực",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N109",
-      "to": "N110",
-      "street": "Lý Tự Trọng",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N109",
-      "to": "N118",
+      "from": "N053",
+      "to": "N059",
       "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 110,
+      "length": 185,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N110",
-      "to": "N111",
-      "street": "Lý Tự Trọng",
+      "from": "N054",
+      "to": "N055",
+      "street": "Lê Thánh Tôn",
       "length": 180,
       "max_speed": 40,
       "density": 0.4,
@@ -3121,39 +1481,19 @@
       "two_way": true
     },
     {
-      "from": "N110",
-      "to": "N119",
-      "street": "Pasteur",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N111",
-      "to": "N112",
-      "street": "Lý Tự Trọng",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N111",
-      "to": "N121",
+      "from": "N054",
+      "to": "N060",
       "street": "Đồng Khởi",
-      "length": 110,
+      "length": 185,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N112",
-      "to": "N113",
-      "street": "Lý Tự Trọng",
+      "from": "N055",
+      "to": "N056",
+      "street": "Lê Thánh Tôn",
       "length": 210,
       "max_speed": 40,
       "density": 0.4,
@@ -3161,178 +1501,8 @@
       "two_way": true
     },
     {
-      "from": "N112",
-      "to": "N122",
-      "street": "Hai Bà Trưng",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N113",
-      "to": "N114",
-      "street": "Lý Tự Trọng",
-      "length": 365,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N113",
-      "to": "N124",
-      "street": "Thái Văn Lung",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N114",
-      "to": "N125",
-      "street": "Tôn Đức Thắng",
-      "length": 110,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N115",
-      "to": "N116",
-      "street": "Lê Thánh Tôn",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N116",
-      "to": "N117",
-      "street": "Lê Thánh Tôn",
-      "length": 190,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N117",
-      "to": "N118",
-      "street": "Lê Thánh Tôn",
-      "length": 160,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N117",
-      "to": "N127",
-      "street": "Nguyễn Trung Trực",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N118",
-      "to": "N119",
-      "street": "Lê Thánh Tôn",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N118",
-      "to": "N128",
-      "street": "Nam Kỳ Khởi Nghĩa",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N119",
-      "to": "N120",
-      "street": "Lê Thánh Tôn",
-      "length": 65,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N119",
-      "to": "N129",
-      "street": "Pasteur",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N120",
-      "to": "N121",
-      "street": "Lê Thánh Tôn",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N120",
-      "to": "N130",
-      "street": "Nguyễn Huệ",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N121",
-      "to": "N122",
-      "street": "Lê Thánh Tôn",
-      "length": 180,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N121",
-      "to": "N131",
-      "street": "Đồng Khởi",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N122",
-      "to": "N123",
-      "street": "Lê Thánh Tôn",
-      "length": 120,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N122",
-      "to": "N132",
+      "from": "N055",
+      "to": "N061",
       "street": "Hai Bà Trưng",
       "length": 185,
       "max_speed": 40,
@@ -3341,28 +1511,8 @@
       "two_way": true
     },
     {
-      "from": "N123",
-      "to": "N124",
-      "street": "Lê Thánh Tôn",
-      "length": 90,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N123",
-      "to": "N133",
-      "street": "Thi Sách",
-      "length": 185,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N124",
-      "to": "N125",
+      "from": "N056",
+      "to": "N057",
       "street": "Lê Thánh Tôn",
       "length": 365,
       "max_speed": 40,
@@ -3371,18 +1521,18 @@
       "two_way": true
     },
     {
-      "from": "N124",
-      "to": "N134",
+      "from": "N056",
+      "to": "N064",
       "street": "Thái Văn Lung",
-      "length": 185,
+      "length": 400,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N125",
-      "to": "N126",
+      "from": "N057",
+      "to": "N058",
       "street": "Nguyễn Hữu Cảnh",
       "length": 315,
       "max_speed": 40,
@@ -3391,68 +1541,28 @@
       "two_way": true
     },
     {
-      "from": "N125",
-      "to": "N135",
+      "from": "N057",
+      "to": "N065",
       "street": "Tôn Đức Thắng",
-      "length": 185,
+      "length": 400,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N127",
-      "to": "N128",
+      "from": "N059",
+      "to": "N060",
       "street": "Lê Lợi",
-      "length": 160,
+      "length": 325,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N128",
-      "to": "N129",
-      "street": "Lê Lợi",
-      "length": 145,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N129",
-      "to": "N130",
-      "street": "Lê Lợi",
-      "length": 65,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N130",
-      "to": "N131",
-      "street": "Lê Lợi",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N130",
-      "to": "N136",
-      "street": "Nguyễn Huệ",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N131",
-      "to": "N132",
+      "from": "N060",
+      "to": "N061",
       "street": "Công trường Lam Sơn",
       "length": 180,
       "max_speed": 40,
@@ -3461,8 +1571,8 @@
       "two_way": true
     },
     {
-      "from": "N131",
-      "to": "N137",
+      "from": "N060",
+      "to": "N062",
       "street": "Đồng Khởi",
       "length": 215,
       "max_speed": 40,
@@ -3471,18 +1581,8 @@
       "two_way": true
     },
     {
-      "from": "N132",
-      "to": "N133",
-      "street": null,
-      "length": 120,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N132",
-      "to": "N138",
+      "from": "N061",
+      "to": "N063",
       "street": "Hai Bà Trưng",
       "length": 215,
       "max_speed": 40,
@@ -3491,58 +1591,8 @@
       "two_way": true
     },
     {
-      "from": "N133",
-      "to": "N134",
-      "street": null,
-      "length": 90,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N133",
-      "to": "N139",
-      "street": "Thi Sách",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N134",
-      "to": "N135",
-      "street": null,
-      "length": 365,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N135",
-      "to": "N140",
-      "street": "Tôn Đức Thắng",
-      "length": 215,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N136",
-      "to": "N137",
-      "street": "Mạc Thị Bưởi",
-      "length": 115,
-      "max_speed": 40,
-      "density": 0.4,
-      "blocked": false,
-      "two_way": true
-    },
-    {
-      "from": "N137",
-      "to": "N138",
+      "from": "N062",
+      "to": "N063",
       "street": "Mạc Thị Bưởi",
       "length": 180,
       "max_speed": 40,
@@ -3551,20 +1601,20 @@
       "two_way": true
     },
     {
-      "from": "N138",
-      "to": "N139",
+      "from": "N063",
+      "to": "N064",
       "street": "Tôn Đức Thắng",
-      "length": 120,
+      "length": 210,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
       "two_way": true
     },
     {
-      "from": "N139",
-      "to": "N140",
+      "from": "N064",
+      "to": "N065",
       "street": "Tôn Đức Thắng",
-      "length": 455,
+      "length": 365,
       "max_speed": 40,
       "density": 0.4,
       "blocked": false,
