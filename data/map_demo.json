@@ -1,6 +1,6 @@
 {
   "name": "map_demo",
-  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM, nắn thẳng từ ảnh Google Maps thành lưới vuông góc: chỉ giữ các trục chính, bỏ hẻm, đường cụt và đường nhỏ sát nhau, mọi nút bên trong (N...) có ít nhất 2 nhánh. Các nút G... (type = cửa ngõ) nằm ngoài rìa, là nơi xe đi vào hoặc ra khỏi bản đồ. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, lanes (số làn mỗi chiều), max_speed và density là giá trị giả định theo cấp đường (đường lớn, vừa, nhỏ; gần trung tâm đông hơn), không phải số đo thật. landmarks là địa danh để hiển thị, near_node là nút giao kề bên, dùng làm điểm đến khi tìm đường. image cho biết ảnh nền phủ vùng nào trên bản đồ (m): x từ x0 đến x0+width, y từ y0 đến y0+height.",
+  "mo_ta": "Khu trung tâm Quận 1 - Quận 3, TP.HCM và khu phía tây có bệnh viện, trạm chữa cháy, cơ sở quân đội (Cao Thắng, Cống Quỳnh), nắn thẳng từ ảnh Google Maps thành lưới vuông góc: chỉ giữ các trục chính, bỏ hẻm, đường cụt và đường nhỏ sát nhau, mọi nút bên trong (N...) có ít nhất 2 nhánh. Các nút G... (type = cửa ngõ) nằm ngoài rìa, là nơi xe đi vào hoặc ra khỏi bản đồ. Bản đồ xoay khoảng 47 độ nên phía trên màn hình là hướng Tây Bắc. Khoảng cách là ước lượng (1 pixel ảnh gốc ~ 1.77 m), làm tròn 5 m. Tạm coi mọi đường 2 chiều, lanes (số làn mỗi chiều), max_speed và density là giá trị giả định theo cấp đường (đường lớn, vừa, nhỏ; gần trung tâm đông hơn), không phải số đo thật. landmarks là địa danh để hiển thị, near_node là nút giao kề bên, dùng làm điểm đến khi tìm đường. image cho biết ảnh nền phủ vùng nào trên bản đồ (m): x từ x0 đến x0+width, y từ y0 đến y0+height.",
   "don_vi": {
     "x_y": "m, gốc góc trên trái, y hướng xuống như màn hình",
     "length": "m",
@@ -156,7 +156,7 @@
     {
       "id": "N019",
       "name": "Nguyễn Đình Chiểu x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
+      "type": "ngã 4",
       "x": 250,
       "y": 1015,
       "has_light": true
@@ -348,7 +348,7 @@
     {
       "id": "N043",
       "name": "Nguyễn Du x Cách Mạng Tháng Tám",
-      "type": "ngã 3",
+      "type": "ngã 4",
       "x": 250,
       "y": 1755,
       "has_light": true
@@ -629,7 +629,7 @@
       "id": "G13",
       "name": "Nguyễn Thị Minh Khai (hướng Quận 5)",
       "type": "cửa ngõ",
-      "x": 0,
+      "x": -480,
       "y": 1325,
       "has_light": false
     },
@@ -637,7 +637,7 @@
       "id": "G14",
       "name": "Điện Biên Phủ (hướng Quận 10)",
       "type": "cửa ngõ",
-      "x": 0,
+      "x": -480,
       "y": 675,
       "has_light": false
     },
@@ -645,8 +645,64 @@
       "id": "G15",
       "name": "3 Tháng 2 (hướng Quận 10)",
       "type": "cửa ngõ",
-      "x": 0,
+      "x": -480,
       "y": 435,
+      "has_light": false
+    },
+    {
+      "id": "N066",
+      "name": "3 Tháng 2 x Cao Thắng",
+      "type": "ngã 4",
+      "x": -230,
+      "y": 435,
+      "has_light": true
+    },
+    {
+      "id": "N067",
+      "name": "Điện Biên Phủ x Cao Thắng",
+      "type": "ngã 4",
+      "x": -230,
+      "y": 675,
+      "has_light": true
+    },
+    {
+      "id": "N068",
+      "name": "Nguyễn Đình Chiểu x Cao Thắng",
+      "type": "ngã 3",
+      "x": -230,
+      "y": 1015,
+      "has_light": true
+    },
+    {
+      "id": "N069",
+      "name": "Nguyễn Thị Minh Khai x Cao Thắng x Cống Quỳnh",
+      "type": "ngã 4",
+      "x": -230,
+      "y": 1325,
+      "has_light": true
+    },
+    {
+      "id": "N070",
+      "name": "Bùi Thị Xuân x Cống Quỳnh",
+      "type": "ngã 3",
+      "x": -230,
+      "y": 1755,
+      "has_light": true
+    },
+    {
+      "id": "G16",
+      "name": "Cao Thắng (hướng Quận 10)",
+      "type": "cửa ngõ",
+      "x": -230,
+      "y": 185,
+      "has_light": false
+    },
+    {
+      "id": "G17",
+      "name": "Cống Quỳnh (hướng Nguyễn Trãi)",
+      "type": "cửa ngõ",
+      "x": -230,
+      "y": 2005,
       "has_light": false
     }
   ],
@@ -785,7 +841,7 @@
     },
     {
       "from": "G13",
-      "to": "N028",
+      "to": "N069",
       "street": "Nguyễn Thị Minh Khai",
       "length": 250,
       "lanes": 3,
@@ -796,7 +852,7 @@
     },
     {
       "from": "G14",
-      "to": "N011",
+      "to": "N067",
       "street": "Điện Biên Phủ",
       "length": 250,
       "lanes": 3,
@@ -807,7 +863,7 @@
     },
     {
       "from": "G15",
-      "to": "N004",
+      "to": "N066",
       "street": "3 Tháng 2",
       "length": 250,
       "lanes": 3,
@@ -2014,6 +2070,127 @@
       "density": 0.37,
       "blocked": false,
       "two_way": true
+    },
+    {
+      "from": "N066",
+      "to": "N004",
+      "street": "3 Tháng 2",
+      "length": 480,
+      "lanes": 3,
+      "max_speed": 50,
+      "density": 0.58,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N067",
+      "to": "N011",
+      "street": "Điện Biên Phủ",
+      "length": 480,
+      "lanes": 3,
+      "max_speed": 50,
+      "density": 0.58,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N068",
+      "to": "N019",
+      "street": "Nguyễn Đình Chiểu",
+      "length": 480,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.45,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N069",
+      "to": "N028",
+      "street": "Nguyễn Thị Minh Khai",
+      "length": 480,
+      "lanes": 3,
+      "max_speed": 50,
+      "density": 0.55,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N070",
+      "to": "N043",
+      "street": "Bùi Thị Xuân",
+      "length": 480,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.4,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N066",
+      "to": "N067",
+      "street": "Cao Thắng",
+      "length": 240,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.6,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N067",
+      "to": "N068",
+      "street": "Cao Thắng",
+      "length": 340,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.6,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N068",
+      "to": "N069",
+      "street": "Cao Thắng",
+      "length": 310,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.6,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "N069",
+      "to": "N070",
+      "street": "Cống Quỳnh",
+      "length": 430,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.55,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G16",
+      "to": "N066",
+      "street": "Cao Thắng",
+      "length": 250,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.6,
+      "blocked": false,
+      "two_way": true
+    },
+    {
+      "from": "G17",
+      "to": "N070",
+      "street": "Cống Quỳnh",
+      "length": 250,
+      "lanes": 2,
+      "max_speed": 40,
+      "density": 0.55,
+      "blocked": false,
+      "two_way": true
     }
   ],
   "landmarks": [
@@ -2160,14 +2337,38 @@
       "x": 2030,
       "y": 2600,
       "near_node": "N064"
+    },
+    {
+      "id": "L19",
+      "name": "Bệnh viện Từ Dũ",
+      "type": "bệnh viện",
+      "x": 10,
+      "y": 1540,
+      "near_node": "N069"
+    },
+    {
+      "id": "L20",
+      "name": "Trạm Phòng cháy chữa cháy",
+      "type": "trạm chữa cháy",
+      "x": 10,
+      "y": 845,
+      "near_node": "N067"
+    },
+    {
+      "id": "L21",
+      "name": "Cơ sở quân đội",
+      "type": "quân đội",
+      "x": 10,
+      "y": 1170,
+      "near_node": "N068"
     }
   ],
   "image": {
     "svg": "web/map_demo.svg",
     "png": "web/map_demo.png",
-    "x0": -330,
+    "x0": -810,
     "y0": -150,
-    "width": 3560,
+    "width": 4040,
     "height": 3060
   }
 }

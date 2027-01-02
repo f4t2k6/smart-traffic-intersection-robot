@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot điều phối giao thông</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --chu: #1f2a27; --mo: #55625e; --vien: #dfe5e2; --chinh: #0b6b57; --chinh-nhat: #e0f1ec; --bong: 0 1px 3px #0003, 0 4px 14px #0002;
+  --t: 0px; --p: 0px; --d: 0px; /* phần san khấu bị các bảng che: trái, phải, dưới */
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { color: var(--chu); background: #f3eee2; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1 { font-size: 15px; margin: 0; } h2 { font-size: 16px; margin: 0 0 8px; line-height: 1.35; } h3 { font-size: 13px; margin: 14px 0 5px; }
+p { margin: 8px 0; }
+svg { display: block; }
+.noi { position: fixed; background: #fff; border-radius: 14px; box-shadow: var(--bong); }
+.san-khau { position: fixed; inset: 0; }
+#ban-do { width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#ban-do.keo { cursor: grabbing; }
+#lop-xe { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ban-do .canh, #ban-do .diem { cursor: pointer; }
+#ban-do .canh:hover { stroke: #1f5fbf55; }
+.nut-giao { background: #dfe8e2; overflow: auto; padding: 70px calc(var(--p) + 16px) calc(var(--d) + 16px) calc(var(--t) + 16px); display: flex; }
+.nut-giao > * { margin: auto; }
+.o-nut { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.o-nut > div { background: #fff; border-radius: 14px; box-shadow: var(--bong); padding: 12px; }
+.o-nut h3 { margin-top: 0; }
+.o-nut svg { width: var(--co); height: var(--co); border-radius: 8px; }
+.cho { background: #fff; border-radius: 14px; box-shadow: var(--bong); padding: 20px 26px; text-align: center; max-width: 380px; }
+
+/* thanh chọn chức năng */
+#che-do { position: fixed; top: 14px; left: calc(var(--t) + 16px); right: calc(var(--p) + 4px); display: flex; flex-wrap: wrap; gap: 8px; z-index: 4; padding: 2px 4px 8px; pointer-events: none; scrollbar-width: none; }
+#che-do button { pointer-events: auto; font: inherit; font-weight: 600; white-space: nowrap; border: 0; background: #fff; color: inherit; border-radius: 20px; padding: 8px 15px; box-shadow: var(--bong); cursor: pointer; }
+#che-do button[aria-current] { background: var(--chinh); color: #fff; }
+
+/* nút bật tắt bên phải */
+#bat-tat { top: 14px; right: 14px; z-index: 6; display: flex; flex-direction: column; overflow: hidden; width: 74px; }
+#bat-tat button { border: 0; border-bottom: 1px solid var(--vien); background: #fff; color: var(--mo); font: 600 11px/1.3 inherit; font-family: inherit; padding: 9px 2px 7px; cursor: pointer; display: grid; justify-items: center; gap: 3px; }
+#bat-tat button:last-child { border: 0; }
+#bat-tat button[aria-pressed=true] { background: var(--chinh-nhat); color: #084f40; }
+#bat-tat svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#phong { right: 14px; bottom: calc(var(--d) + 14px); z-index: 3; display: flex; flex-direction: column; width: 40px; overflow: hidden; }
+#phong button { border: 0; border-bottom: 1px solid var(--vien); background: #fff; color: inherit; height: 38px; font-size: 20px; cursor: pointer; display: grid; place-items: center; padding: 0; }
+#phong button[aria-pressed=true] { background: var(--chinh-nhat); color: #084f40; }
+#phong svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+/* các bảng nổi */
+#b-cai-dat { top: 14px; left: 14px; width: 320px; max-height: calc(100dvh - 28px); overflow: auto; padding: 14px 16px 16px; z-index: 5; }
+#b-ket-qua { top: 14px; right: 100px; width: 370px; max-height: calc(100dvh - var(--d) - 28px); overflow: auto; padding: 14px 16px 16px; z-index: 5; }
+#b-buoc { left: calc(var(--t) + 16px); right: 14px; bottom: 14px; padding: 8px 14px 10px; z-index: 5; }
+.dau-bang { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.dong { border: 0; background: none; font-size: 20px; line-height: 1; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; color: var(--mo); flex: none; }
+.dong:hover, #bat-tat button:hover, #phong button:hover { background: #eef3f1; }
+label, legend { display: block; font-weight: 600; font-size: 12.5px; margin: 10px 0 3px; padding: 0; }
+label.ngang { font-weight: 400; display: flex; gap: 7px; align-items: center; font-size: 14px; }
+select, input[type=number] { width: 100%; font: inherit; padding: 7px 8px; border: 1px solid #93a29c; border-radius: 8px; background: #fff; color: inherit; }
+.tuyen { display: grid; grid-template-columns: 14px minmax(0, 1fr) 36px; gap: 7px 8px; align-items: center; background: #f4f7f5; border-radius: 12px; padding: 10px; margin-top: 10px; }
+.tuyen i { width: 12px; height: 12px; border-radius: 50%; background: #0b6b57; } .tuyen i.den { background: #b3261e; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+#d-doi { grid-column: 3; grid-row: 1 / 3; }
+button.nut { font: inherit; padding: 7px 13px; border: 1px solid #93a29c; background: #fff; color: inherit; border-radius: 20px; cursor: pointer; }
+button.nut:hover { background: var(--chinh-nhat); }
+button.nut:disabled { opacity: .55; cursor: wait; }
+button.chinh { background: var(--chinh); border-color: var(--chinh); color: #fff; font-weight: 600; }
+button.chinh:hover { background: #084f40; }
+button.tron { border-radius: 50%; width: 36px; height: 36px; padding: 0; }
+:focus-visible { outline: 3px solid #f0a030; outline-offset: 2px; }
+#bat-tat :focus-visible, #phong :focus-visible { outline-offset: -3px; }
+.hang { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.mo { color: var(--mo); font-size: 12.5px; }
+details.them { margin-top: 12px; border-top: 1px solid var(--vien); padding-top: 8px; } details.them > summary { cursor: pointer; font-weight: 600; }
+#loi { top: 66px; left: 50%; transform: translateX(-50%); background: #7d1711; color: #fff; padding: 10px 16px; z-index: 20; max-width: min(460px, 92vw); }
+#the-nho { z-index: 8; width: 250px; padding: 12px 14px; }
+#the-nho h2 { font-size: 14px; margin: 0; } #the-nho .hang { margin-top: 8px; }
+
+.bang { overflow: auto; border: 1px solid var(--vien); border-radius: 8px; }
+#b-buoc .bang { max-height: min(230px, 32dvh); margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e9eeeb; vertical-align: top; }
+th { background: #f3f6f4; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+tr.dang td { background: #fff0cf; } tr[data-i] { cursor: pointer; }
+.nho td, .nho th { padding: 3px 5px; } .nho input { padding: 3px 5px; }
+.phat select { width: auto; padding: 4px 6px; }
+.hai-nut { display: flex; gap: 6px; margin: 0 0 10px; } .hai-nut .nut[aria-pressed=true] { background: var(--chinh); border-color: var(--chinh); color: #fff; font-weight: 600; }
+.bon-o { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .bon-o label { margin: 0; text-align: center; } .bon-o input { text-align: center; }
+.chuoi-pha { display: flex; flex-wrap: wrap; gap: 8px; } .chuoi-pha > div { border: 1px solid var(--vien); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; min-width: 92px; } .chuoi-pha b { display: inline-block; color: #fff; border-radius: 5px; padding: 1px 8px; margin-bottom: 4px; }
+.phat { display: flex; gap: 8px; align-items: center; } .phat input { flex: 1; min-width: 50px; accent-color: var(--chinh); }
+.phat .nut { padding: 5px 12px; }
+.so { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 8px; } .so div { font-size: 12px; color: var(--mo); } .so b { display: block; font-size: 19px; color: var(--chu); line-height: 1.3; }
+.chu-giai { display: flex; flex-wrap: wrap; gap: 3px 13px; font-size: 12px; color: var(--mo); margin-top: 6px; } .chu-giai i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.chu-giai i.net { width: 20px; height: 0; border-radius: 0; border-top: 4px solid; vertical-align: 3px; }
+.thanh-pha { display: flex; } .thanh-pha div { color: #fff; text-align: center; padding: 3px 0; font-size: 11.5px; line-height: 1.3; border-radius: 5px; flex: none; } .thanh-pha b { display: block; }
+.cay { font-size: 13.5px; max-width: 420px; max-height: 70dvh; overflow: auto; }
+.cay details { margin-left: 16px; border-left: 1px solid var(--vien); padding-left: 7px; } .cay > details { margin-left: 0; border: 0; padding: 0; }
+.cay summary, .cay .la { cursor: pointer; padding: 2px 4px; } .cay .la { margin-left: 24px; cursor: default; }
+.cay .chon { background: var(--chinh-nhat); font-weight: 600; border-radius: 4px; } .cay .tia { color: var(--mo); text-decoration: line-through; }
+.nhan { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 5px; background: #e4eae7; } .MAX { background: #cfe0f7; } .MIN { background: #f8d9c4; } .CHANCE { background: #e6daf3; }
+
+/* điện thoại: thanh nút nằm ngang phía trên, mỗi lần mở một bảng ở phía dưới */
+@media (max-width: 820px) {
+  #che-do { left: 6px; right: 6px; top: 8px; flex-wrap: nowrap; overflow-x: auto; }
+  #bat-tat { top: 58px; right: 8px; width: 64px; }
+  #b-cai-dat, #b-ket-qua { top: auto; left: 8px; right: 8px; width: auto; bottom: calc(var(--buoc) + 8px); max-height: 52dvh; }
+  #b-buoc { left: 8px; right: 8px; bottom: 8px; }
+  #phong { right: 8px; bottom: calc(var(--d) + 10px); } #phong #p-to, #phong #p-nho { display: none; } /* đã có chụm hai ngón */
+  .nut-giao { padding: 60px 76px calc(var(--d) + 12px) 8px; }
+}
+</style>
+</head>
+<body>
+<!-- Hình xe nhìn từ trên xuống, tự vẽ, đầu xe hướng lên, tâm ở (0, 0). Màu thân xe lấy theo thuộc tính color. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="khung-oto">
+    <path d="M-11-10h3v8h-3zM8-10h3v8h-3zM-11 8h3v8h-3zM8 8h3v8h-3z" fill="#1b2022"/>
+    <path d="M-10-4l-3.5 1.6.6 1.6 3-.8zM10-4l3.5 1.6-.6 1.6-3-.8z" fill="#2b3235"/>
+    <path d="M-9.5-13Q-8.5-20 0-20.500Q8.500-20 9.500-13L9.800 13Q9.500 19.500 5 20H-5Q-9.500 19.500-9.800 13Z" fill="currentColor" stroke="#0005" stroke-width=".7"/>
+    <path d="M-8.600-15.500l3.300-3-.6 2.700zM8.600-15.500l-3.300-3 .6 2.700z" fill="#fff6d0"/>
+    <path d="M-8.800 18l3.300 1.200-.4-2.200zM8.800 18l-3.300 1.200.4-2.200z" fill="#e02b20"/>
+  </g>
+  <g id="xe-oto"><use href="#khung-oto"/>
+    <path d="M-8-7Q0-11.500 8-7L6-1Q0-2.800-6-1ZM-6 12Q0 13.300 6 12L7.300 15.500Q0 17.500-7.300 15.500ZM-8.400-4.500l1.800 5v9l-1.800 3zM8.400-4.500l-1.800 5v9l1.800 3z" fill="#173b4f"/>
+    <path d="M-5.500-7.500Q-2-9 1-9L-3.500-2-5.400-1.600Z" fill="#fff3"/>
+  </g>
+  <g id="xe-taxi"><use href="#xe-oto"/><path d="M-6-.8Q0-2.500 6-.8V11.800Q0 13-6 11.800Z" fill="#23282a"/><rect x="-5" y="1" width="10" height="4" rx="1" fill="#fff"/><path d="M-3 3h6" stroke="#23282a" stroke-width="1.400"/></g>
+  <g id="xe-ban-tai"><use href="#khung-oto"/><path d="M-8-8Q0-12 8-8L6.500-3H-6.500Z" fill="#173b4f"/><rect x="-7.500" y="3" width="15" height="14" rx="1" fill="#0006"/><path d="M-4.500 4v12M-1.500 4v12M1.500 4v12M4.500 4v12" stroke="#0007"/></g>
+  <g id="xe-cuu-thuong" color="#fff"><use href="#khung-oto"/><path d="M-8-9Q0-13 8-9L6.800-4H-6.800Z" fill="#173b4f"/><rect x="-7" y="-3" width="6.500" height="3" rx="1" fill="#e02b20"/><rect x=".5" y="-3" width="6.500" height="3" rx="1" fill="#2367d1"/><path d="M0 3v11M-5.500 8.500h11" stroke="#d42118" stroke-width="3.400"/><path d="M-9.400 2v13M9.400 2v13" stroke="#d42118" stroke-width="1.200"/></g>
+  <g id="xe-may">
+    <rect x="-1.500" y="-13" width="3" height="7" rx="1.500" fill="#15191a"/><rect x="-1.700" y="6" width="3.400" height="7" rx="1.600" fill="#15191a"/>
+    <path d="M-2.500-8Q0-11 2.500-8L3 9Q0 11-3 9Z" fill="currentColor"/><path d="M-6-6.500Q0-8.500 6-6.500" fill="none" stroke="#2b3235" stroke-width="1.500" stroke-linecap="round"/>
+    <path d="M-5.300 1.500L-5.800-5.500M5.300 1.500L5.800-5.500" stroke="#e9b98f" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-6 1Q-5-2.500 0-2.500T6 1Q6 6 0 6T-6 1Z" fill="#39444f"/><circle cy="-.3" r="3.300" fill="#f5f6f6" stroke="#0004" stroke-width=".6"/>
+  </g>
+  <g id="xe-giao-hang"><use href="#xe-may"/><rect x="-5" y="4.500" width="10" height="8.500" rx="1" fill="#f6a723" stroke="#0004" stroke-width=".6"/></g>
+</defs></svg>
+
+<main>
+  <div class="san-khau" id="s-duong"><svg id="ban-do" role="group" aria-label="Bản đồ giao thông"></svg><canvas id="lop-xe" aria-hidden="true" hidden></canvas></div>
+  <div class="san-khau nut-giao" id="s-den" hidden><div class="cho">Chọn nút giao rồi bấm “Tối ưu đèn” trong bảng Cài đặt.</div></div>
+  <div class="san-khau nut-giao" id="s-bd" hidden><div class="cho">Lập kế hoạch đèn khi robot không chắc chắn: xe có thể đi chậm, hoặc camera bị hỏng. Bấm “Lập kế hoạch” để bắt đầu.</div></div>
+  <div class="san-khau nut-giao" id="s-csp" hidden><div class="cho">Xếp 8 luồng vào các pha sao cho hai luồng cắt nhau không cùng xanh. Bấm “Xếp pha” để bắt đầu.</div></div>
+  <div class="san-khau nut-giao" id="s-dk" hidden><div class="cho">Robot đoán trước dòng xe rồi mới chọn pha. Bấm “Chọn pha” để bắt đầu.</div></div>
+</main>
+
+<nav id="che-do" aria-label="Chức năng">
+  <button data-cd="duong" aria-current="page">Tìm đường</button><button data-cd="mp">Mô phỏng</button><button data-cd="den">Chu kỳ đèn</button><button data-cd="bd">Bất định</button><button data-cd="csp">Xếp pha (CSP)</button><button data-cd="dk">Đối kháng</button>
+</nav>
+
+<div id="bat-tat" class="noi" role="group" aria-label="Bật tắt các bảng">
+  <button data-bang="cai-dat" aria-pressed="true" aria-controls="b-cai-dat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg>Cài đặt</button>
+  <button data-bang="ket-qua" aria-pressed="false" aria-controls="b-ket-qua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Kết quả</button>
+  <button data-bang="buoc" aria-pressed="false" aria-controls="b-buoc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M8 6l8 5M8 18l8-5"/></svg>Thuật toán</button>
+</div>
+
+<div id="phong" class="noi" role="group" aria-label="Điều khiển bản đồ">
+  <button id="p-md" aria-pressed="false" title="Tô màu theo mật độ xe" aria-label="Tô màu theo mật độ xe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
+  <button id="p-vua" title="Xem toàn bộ" aria-label="Xem toàn bộ bản đồ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="p-to" title="Phóng to" aria-label="Phóng to">+</button>
+  <button id="p-nho" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+</div>
+
+<section id="b-cai-dat" class="noi" aria-label="Cài đặt">
+  <div class="dau-bang"><h1>Robot điều phối giao thông</h1><button class="dong" data-dong="cai-dat" aria-label="Ẩn cài đặt">×</button></div>
+
+  <div id="c-duong">
+    <div class="tuyen">
+      <i></i><select id="d-dau" aria-label="Điểm đi"></select><button class="nut tron" id="d-doi" title="Đổi chiều" aria-label="Đổi điểm đi và điểm đến">⇅</button>
+      <i class="den"></i><select id="d-dich" aria-label="Điểm đến"></select>
+    </div>
+    <label for="d-tt">Thuật toán</label><select id="d-tt"></select>
+    <div id="d-o-chi-phi" hidden><label for="d-chi-phi">Chi phí của UCS</label>
+      <select id="d-chi-phi"><option value="chieu_dai">Chiều dài (m)</option><option value="thoi_gian">Thời gian đi (giây)</option></select></div>
+    <p class="mo" id="d-o-an" hidden>LRTA*: xe không được báo trước đường bị chặn, tới đầu đường mới thấy.</p>
+    <div class="hang"><button class="nut chinh" id="d-chay">Tìm đường</button><button class="nut" id="d-ss">So sánh tất cả</button></div>
+    <p class="mo">Bấm vào một nút giao hoặc một con đường trên bản đồ để chọn điểm, chặn đường hay cho kẹt xe. Kéo để di chuyển, lăn chuột để phóng to.</p>
+    <details class="them"><summary>Bản đồ và sự cố <span id="d-dem" class="mo"></span></summary>
+      <label for="d-ban-do">Bản đồ</label>
+      <select id="d-ban-do"><option value="map_demo">Quận 1 – Quận 3 (87 nút)</option><option value="map_small">Lưới 3×3 (chạy tay)</option></select>
+      <label for="d-canh">Đường gặp sự cố</label><select id="d-canh"></select>
+      <div class="hang"><button class="nut" id="d-nut-chan">Chặn / mở</button><button class="nut" id="d-nut-ket">Kẹt / hết kẹt</button><button class="nut" id="d-xoa">Xóa hết</button></div>
+    </details>
+    <details class="them"><summary>Chú giải</summary>
+      <div class="chu-giai"><span><i style="background:#0b6b57"></i>điểm đi</span><span><i style="background:#b3261e"></i>điểm đến</span><span><i style="background:#f08a24"></i>đang mở rộng</span><span><i style="background:#3b7ddd"></i>trong biên</span><span><i style="background:#8a9a94"></i>đã mở rộng</span><span><i class="net" style="color:#b3261e;border-top-style:dashed"></i>bị chặn</span><span><i class="net" style="color:#f08a24"></i>kẹt xe</span></div>
+    </details>
+  </div>
+
+  <div id="c-mp" hidden>
+    <label for="m-muc">Lượng xe</label><select id="m-muc"><option value="thua">Thưa</option><option value="vua" selected>Vừa</option><option value="dong">Đông</option></select>
+    <label for="m-cach">Robot điều khiển đèn bằng</label><select id="m-cach"><option value="hill_climbing">Hill Climbing (tính lại mỗi chu kỳ)</option><option value="alpha_beta">Alpha-Beta (chọn pha mỗi 10 giây)</option></select>
+    <label for="m-T">Thời gian mô phỏng</label><select id="m-T"><option value="300">5 phút</option><option value="600" selected>10 phút</option><option value="900">15 phút</option></select>
+    <fieldset id="m-th" style="border:0;padding:0;margin:10px 0 0"><legend>Tình huống</legend>
+      <label class="ngang"><input type="checkbox" value="cuu_thuong" checked> Xe cứu thương tới bệnh viện</label>
+      <label class="ngang"><input type="checkbox" value="cuu_hoa" checked> Xe cứu hỏa xuất phát</label>
+      <label class="ngang"><input type="checkbox" value="tai_nan" checked> Tai nạn chặn đường</label>
+      <label class="ngang"><input type="checkbox" value="do_trai_phep"> Xe đỗ trái phép</label>
+      <label class="ngang"><input type="checkbox" value="camera_hong"> Camera một nút bị hỏng</label>
+      <label class="ngang"><input type="checkbox" value="tang_xe"> Lượng xe tăng gấp đôi ở giữa</label></fieldset>
+    <div class="hang"><button class="nut chinh" id="m-chay">Chạy mô phỏng</button></div>
+    <p class="mo">Cùng một dòng xe được chạy hai lần: với đèn cố định và với robot, để so sánh công bằng.</p>
+  </div>
+
+  <div id="c-bd" hidden>
+    <label for="b-tt">Thuật toán</label><select id="b-tt"></select>
+    <label>Số xe đang chờ của mỗi pha (0 đến 5)</label>
+    <div class="bon-o" id="b-hang"></div>
+    <div id="b-o-ao"><label class="ngang"><input type="checkbox" id="b-chet"> Xe có thể chết máy (xả 0 xe)</label>
+      <label class="ngang"><input type="checkbox" id="b-lap"> Cho phép bật lại pha vừa rồi</label></div>
+    <div class="hang"><button class="nut chinh" id="b-chay">Lập kế hoạch</button></div>
+    <p class="mo" id="b-giai"></p>
+  </div>
+
+  <div id="c-den" hidden>
+    <label for="n-tt">Thuật toán</label><select id="n-tt"></select>
+    <label for="n-mau">Nút giao mẫu</label><select id="n-mau" class="chon-mau"></select>
+    <div class="hang"><button class="nut chinh" id="n-chay">Tối ưu đèn</button><button class="nut" id="n-ss">So sánh tất cả</button></div>
+    <h3>Lưu lượng và xe đang chờ</h3>
+    <div class="bang"><table class="nho"><thead><tr><th>Luồng</th><th>Xe/phút</th><th>Đang chờ</th></tr></thead><tbody id="n-luong"></tbody></table></div>
+  </div>
+
+  <div id="c-csp" hidden>
+    <label for="c-tt">Thuật toán</label><select id="c-tt"></select>
+    <label for="c-mau">Nút giao mẫu</label><select id="c-mau" class="chon-mau"></select>
+    <label for="c-pha">Số pha</label><select id="c-pha"><option>3</option><option selected>4</option><option>5</option></select>
+    <label for="c-uu">Luồng có xe cứu thương, cứu hỏa</label><select id="c-uu"></select>
+    <label class="ngang"><input type="checkbox" id="c-ll" checked> Xét lưu lượng xe</label>
+    <label class="ngang" id="c-o-fc"><input type="checkbox" id="c-fc" checked> Dùng Forward Checking</label>
+    <div class="hang"><button class="nut chinh" id="c-chay">Xếp pha</button></div>
+  </div>
+
+  <div id="c-dk" hidden>
+    <label for="k-tt">Thuật toán</label><select id="k-tt"></select>
+    <label for="k-mau">Nút giao mẫu</label><select id="k-mau" class="chon-mau"></select>
+    <label for="k-sau">Độ sâu cây</label><select id="k-sau"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+    <div class="hang"><button class="nut chinh" id="k-chay">Chọn pha</button><button class="nut" id="k-ss">So sánh tất cả</button></div>
+    <p class="mo">MAX là robot, bật xanh một pha trong 10 giây. MIN là dòng xe, dồn 4 xe vào hướng bất lợi nhất. CHANCE là dòng xe ngẫu nhiên. Điểm càng gần 0 thì xe chờ càng ít.</p>
+  </div>
+</section>
+
+<section id="b-ket-qua" class="noi" aria-label="Kết quả" hidden>
+  <div class="dau-bang"><h1>Kết quả</h1><button class="dong" data-dong="ket-qua" aria-label="Ẩn kết quả">×</button></div>
+  <div id="o-ket-qua" aria-live="polite"></div>
+</section>
+
+<section id="b-buoc" class="noi" aria-label="Từng bước thuật toán" hidden><div id="o-phat"></div><div id="o-buoc"></div></section>
+
+<div id="the-nho" class="noi" role="dialog" aria-label="Chọn việc" hidden></div>
+<div id="loi" class="noi" role="alert" hidden></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+
+// ---------- tiện ích ----------
+function tao(ten, thuoc = {}, ...con) {
+  const e = document.createElement(ten);
+  for (const [k, v] of Object.entries(thuoc)) k === "lop" ? e.className = v : e.setAttribute(k, v);
+  e.append(...con.flat().filter(x => x != null));
+  return e;
+}
+function ve(ten, thuoc = {}, chu) {
+  const e = document.createElementNS(SVG, ten);
+  for (const [k, v] of Object.entries(thuoc)) e.setAttribute(k, v);
+  if (chu != null) e.textContent = chu;
+  return e;
+}
+const so = (x, le = 1) => x == null ? "–" : x.toLocaleString("vi-VN", { maximumFractionDigits: le });
+const TEN_HUONG = { Bac: "Bắc", Nam: "Nam", Dong: "Đông", Tay: "Tây" };
+const tenLuong = l => { const [h, k] = l.split("_"); return `${TEN_HUONG[h]} ${k === "thang" ? "đi thẳng" : "rẽ trái"}`; };
+const TEN_COT = { mo_rong: "Mở rộng", sinh: "Sinh", bien: "Biên", ghi_chu: "Ghi chú", gioi_han: "Giới hạn", duong_di: "Đường đang đi",
+  buoc: "Bước", g: "g", chu_ky: "Chu kỳ", thu_tu: "Thứ tự pha", chi_phi: "Chi phí", vong: "Vòng", chum: "Chùm", gan: "Gán",
+  mien: "Miền sau khi cắt", cung: "Cung", xoa: "Xóa", mien_con: "Còn lại", so_bien_xung_dot: "Biến vi phạm", chon: "Đổi biến", tu: "Từ", sang: "Sang",
+  xung_dot_sau: "Vi phạm sau", ngau_nhien: "Ngẫu nhiên", nut: "Nút", loai: "Loại", gia_tri: "Giá trị",
+  h: "h", f: "f", H_cu: "H cũ", H_moi: "H mới", di_toi: "Đi tới", trang_thai: "Xe chờ", pha: "Pha", niem_tin: "Số xe có thể có", so_trang_thai: "Số trạng thái" };
+const TEN_SO = { so_nut_mo_rong: "Nút mở rộng", so_nut_sinh: "Nút sinh", bien_lon_nhat: "Biên lớn nhất", time_ms: "Thời gian chạy (ms)", nho_nhieu_nhat: "Nút nhớ nhiều nhất",
+  gioi_han_cuoi: "Giới hạn cuối", so_buoc: "Số bước", so_lan_danh_gia: "Lần đánh giá", so_lan_nhan_nuoc_xau: "Lần nhận nước xấu", so_vong: "Số vòng", so_lan_gan: "Lần gán",
+  so_lan_quay_lui: "Lần quay lui", so_gia_tri_bi_cat: "Giá trị bị cắt", so_cung_xet: "Cung đã xét", so_gia_tri_bi_xoa: "Giá trị bị xóa", so_nut_duyet: "Nút duyệt", so_la: "Số lá",
+  so_nhanh_tia: "Nhánh bị tỉa", do_sau: "Độ sâu", so_lan_sua_H: "Lần sửa H", so_nut_or: "Nút OR", so_nut_and: "Nút AND",
+  so_lan_that_bai: "Nhánh thất bại", so_trang_thai_trong_ke_hoach: "Trạng thái trong kế hoạch", so_trang_thai_ban_dau: "Trạng thái có thể lúc đầu" };
+
+function chuoi(x) {
+  if (x == null) return "";
+  if (typeof x === "boolean") return x ? "có" : "";
+  if (Array.isArray(x)) return x.map(y => y && typeof y === "object" ? chuoi(y) : String(y)).join(x.some(y => y && typeof y === "object") ? "  |  " : ", ");
+  if (typeof x === "object") return "g" in x && "thu_tu" in x
+    ? `(${x.g.join(", ")}) C=${x.chu_ky}, thứ tự ${x.thu_tu}: ${x.chi_phi}`
+    : Object.entries(x).map(([k, v]) => `${k}: ${chuoi(v)}`).join("; ");
+  return String(x);
+}
+function baoLoi(chu) { $("loi").textContent = chu || ""; $("loi").hidden = !chu; }
+async function goi(url, d) {
+  let r;
+  try {
+    r = await fetch(url, d && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+  } catch { throw new Error("Không kết nối được server. Bạn đã chạy python app.py chưa?"); }
+  const kq = await r.json().catch(() => null);
+  if (!r.ok || !kq) throw new Error(kq?.loi || `Server báo lỗi ${r.status}`);
+  return kq;
+}
+/* Gắn việc vào nút bấm: khóa nút khi đang chạy, hiện lỗi nếu có. */
+function gan(id, viec) {
+  $(id).addEventListener("click", async () => {
+    $(id).disabled = true; baoLoi();
+    try { await viec(); } catch (e) { baoLoi(e.message); } finally { $(id).disabled = false; }
+  });
+}
+function bang(cot, hang) {
+  return tao("div", { lop: "bang", tabindex: 0 }, tao("table", {}, tao("thead", {}, tao("tr", {}, cot.map(c => tao("th", { scope: "col" }, c)))),
+    tao("tbody", {}, hang.map(h => tao("tr", {}, h.map(o => tao("td", {}, o instanceof Node ? o : String(o))))))));
+}
+const cacSo = ds => tao("div", { lop: "so" }, ds.map(([ten, x]) => tao("div", {}, tao("b", {}, String(x)), ten)));
+const cacThongKe = s => cacSo(Object.entries(s).filter(([k]) => TEN_SO[k]).map(([k, v]) => [TEN_SO[k], so(v, 2)]));
+
+/* Bảng từng bước, kèm thanh phát lại. khiDoi(i) được gọi mỗi khi chuyển bước. */
+function bangBuoc(steps, khiDoi, batDau = steps.length - 1) {
+  const cot = [...new Set(steps.flatMap(Object.keys))];
+  const than = tao("tbody", {}, steps.map((s, i) => tao("tr", { "data-i": i }, tao("td", {}, String(i + 1)), cot.map(c => tao("td", {}, chuoi(s[c]))))));
+  const khung = tao("div", { lop: "bang", tabindex: 0 }, tao("table", {}, tao("thead", {}, tao("tr", {}, tao("th", {}, "#"), cot.map(c => tao("th", {}, TEN_COT[c] || c)))), than));
+  const phat = tao("button", { lop: "nut" }, "Phát"), lui = tao("button", { lop: "nut", "aria-label": "Lùi một bước" }, "‹"), toi = tao("button", { lop: "nut", "aria-label": "Tới một bước" }, "›");
+  const thanh = tao("input", { type: "range", min: 0, max: Math.max(0, steps.length - 1), "aria-label": "Bước" }), nhan = tao("span", { lop: "mo" });
+  let hen = null, i = batDau;
+  const dung = () => { clearInterval(hen); hen = null; phat.textContent = "Phát"; };
+  function den(j, cuon = true) {
+    i = Math.max(0, Math.min(steps.length - 1, j));
+    than.querySelector(".dang")?.classList.remove("dang");
+    const h = than.rows[i]; h?.classList.add("dang");
+    if (h && cuon) khung.scrollTop = h.offsetTop - khung.clientHeight / 2;
+    thanh.value = i; nhan.textContent = `${i + 1}/${steps.length}`;
+    khiDoi?.(i);
+    if (i >= steps.length - 1) dung();
+  }
+  phat.onclick = () => {
+    if (hen) return dung();
+    if (i >= steps.length - 1) den(0);
+    phat.textContent = "Dừng";
+    hen = setInterval(() => phat.isConnected ? den(i + 1) : dung(), Math.max(40, Math.min(600, 12000 / steps.length)));
+  };
+  lui.onclick = () => { dung(); den(i - 1); };
+  toi.onclick = () => { dung(); den(i + 1); };
+  thanh.oninput = () => { dung(); den(+thanh.value); };
+  than.onclick = e => { const h = e.target.closest("tr"); if (h) { dung(); den(+h.dataset.i, false); } };
+  const dieuKhien = tao("div", { lop: "phat" }, lui, phat, toi, thanh, nhan);
+  if (steps.length) queueMicrotask(() => den(i));
+  return { dieuKhien, khung, cuon: () => den(i) };
+}
+
+// Khung nhìn: góc trên trái (x, y) theo mét, m = số mét ứng với một điểm ảnh, o = vùng đang canh giữa.
+const KN = { x: 0, y: 0, m: 1, o: null };
+
+// ---------- khung giao diện: chức năng, bảng nổi ----------
+const hepMan = matchMedia("(max-width: 820px)");
+const CHE_DO = Object.fromEntries(["duong", "mp", "den", "bd", "csp", "dk"].map(k => [k, { kq: null, buoc: null }]));
+const mo = { "cai-dat": !hepMan.matches, "ket-qua": false, buoc: false };
+let cheDo = "duong";
+
+function batTat(ten, bat = !mo[ten]) {
+  mo[ten] = bat;
+  // điện thoại hẹp: Cài đặt và Kết quả dùng chung một chỗ
+  if (bat && hepMan.matches && ten !== "buoc") mo[ten === "cai-dat" ? "ket-qua" : "cai-dat"] = false;
+  hienBang();
+}
+function hienBang() {
+  const { kq, buoc } = CHE_DO[cheDo];
+  $("b-cai-dat").hidden = !mo["cai-dat"]; $("b-ket-qua").hidden = !mo["ket-qua"];
+  // thanh phát luôn hiện khi có kết quả; nút Thuật toán bật tắt bảng chi tiết
+  $("b-buoc").hidden = !buoc && !mo.buoc; $("o-buoc").hidden = !mo.buoc;
+  for (const b of document.querySelectorAll("[data-bang]")) b.setAttribute("aria-pressed", mo[b.dataset.bang]);
+  const chua = chu => tao("p", { lop: "mo" }, chu);
+  if (!kq) $("o-ket-qua").replaceChildren(chua("Chưa có kết quả. Bấm nút màu xanh trong Cài đặt để chạy."));
+  else if ($("o-ket-qua").firstChild !== kq) $("o-ket-qua").replaceChildren(kq);
+  if (!buoc) { $("o-phat").replaceChildren(); $("o-buoc").replaceChildren(chua("Chưa có bước nào. Chạy một thuật toán để xem từng bước.")); }
+  else { if ($("o-phat").firstChild !== buoc.dieuKhien) { $("o-phat").replaceChildren(buoc.dieuKhien); $("o-buoc").replaceChildren(buoc.khung); } }
+  tinhVung();
+}
+/* Tính phần sân khấu bị bảng che, để bản đồ và nút giao luôn nằm trong vùng trống. */
+function tinhVung() {
+  const h = id => $(id).hidden ? 0 : $(id).offsetHeight + 10, hep = hepMan.matches, buoc = h("b-buoc");
+  const g = document.documentElement.style;
+  g.setProperty("--t", hep || !mo["cai-dat"] ? "0px" : "334px");
+  g.setProperty("--p", hep ? "0px" : mo["ket-qua"] ? "470px" : "88px");
+  g.setProperty("--buoc", `${buoc}px`);
+  g.setProperty("--d", `${hep ? buoc + Math.max(h("b-cai-dat"), h("b-ket-qua")) : buoc}px`);
+}
+const vung = () => { const c = getComputedStyle(document.documentElement), x = k => parseFloat(c.getPropertyValue(k)) || 0; return { t: x("--t"), p: x("--p"), d: x("--d") }; };
+
+function moCheDo(k) {
+  cheDo = k; dongThe(); baoLoi();
+  for (const b of document.querySelectorAll("[data-cd]")) b.dataset.cd === k ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  for (const x of Object.keys(CHE_DO)) { if (x !== "mp") $("s-" + x).hidden = x !== k; $("c-" + x).hidden = x !== k; }
+  if (k === "mp") $("s-duong").hidden = false;             // mô phỏng dùng chung bản đồ với tìm đường
+  $("lop-xe").hidden = k !== "mp"; $("phong").hidden = k !== "duong" && k !== "mp";
+  cancelAnimationFrame(xeChay); $("ban-do").querySelector("#xe")?.remove();
+  if (BD) k === "mp" ? vaoMoPhong() : k === "duong" && veBanDo();
+  hienBang(); coNut();
+}
+/* Đưa kết quả của một chức năng lên bảng. moRa: tự mở bảng Kết quả. */
+function datKetQua(k, kq, buoc, moRa = true) {
+  CHE_DO[k] = { kq: kq && tao("div", {}, kq), buoc };
+  if (k !== cheDo) return;
+  moRa && kq ? batTat("ket-qua", true) : hienBang();
+}
+/* Cỡ hình nút giao vừa với vùng trống; n là số hình nằm cạnh nhau. */
+let soHinh = {};
+function coNut() {
+  if (cheDo === "duong" || cheDo === "mp") { if (KN.o) vuaKhung(KN.o); return; }
+  const v = vung(), hep = hepMan.matches, rong = innerWidth - (hep ? 84 : v.t + v.p + 32), n = soHinh[cheDo] || 1;
+  const cao = innerHeight - v.d - (hep ? 180 : 200), cot = hep ? 1 : n;
+  $("s-" + cheDo).style.setProperty("--co", `${Math.max(150, Math.min(560, (rong - 16 * (cot - 1)) / cot - 26, hep ? 999 : Math.max(210, cao)))}px`);
+}
+for (const b of document.querySelectorAll("[data-cd]")) b.onclick = () => moCheDo(b.dataset.cd);
+for (const b of document.querySelectorAll("[data-bang]")) b.onclick = () => { batTat(b.dataset.bang); coNut(); if (b.dataset.bang === "buoc" && mo.buoc) CHE_DO[cheDo].buoc?.cuon(); };
+for (const b of document.querySelectorAll("[data-dong]")) b.onclick = () => { batTat(b.dataset.dong, false); coNut(); document.querySelector(`[data-bang=${b.dataset.dong}]`).focus(); };
+
+// ---------- TÌM ĐƯỜNG ----------
+let TT, BD, chan = new Set(), ket = new Set(), xem = null, xeChay = 0, lanTai = 0;
+const khoa = (u, v) => [u, v].sort().join("|");
+const sanSang = nhom => TT.thuat_toan[nhom].filter(t => t.san_sang);
+const canhTheo = kh => BD.edges.find(e => khoa(e.from, e.to) === kh);
+
+function datKhung() {
+  const b = $("ban-do");
+  b.setAttribute("viewBox", `${KN.x} ${KN.y} ${b.clientWidth * KN.m} ${b.clientHeight * KN.m}`);
+  if (cheDo === "mp") veXe();
+}
+/* Cho vùng [x0, y0, x1, y1] (mét) nằm gọn trong phần bản đồ không bị bảng che. */
+function vuaKhung(o) {
+  const [x0, y0, x1, y1] = o; KN.o = o;      // nhớ lại để canh lại khi bật tắt bảng, cho tới khi người dùng tự kéo
+  const b = $("ban-do"), v = vung(), le = hepMan.matches ? { t: 10, p: 74, tr: 60, d: 10 } : { t: 20, p: 20, tr: 64, d: 20 };
+  const w = Math.max(80, b.clientWidth - v.t - v.p - le.t - le.p), h = Math.max(80, b.clientHeight - v.d - le.tr - le.d);
+  KN.m = Math.max((x1 - x0) / w, (y1 - y0) / h);
+  KN.x = (x0 + x1) / 2 - (v.t + le.t + w / 2) * KN.m; KN.y = (y0 + y1) / 2 - (le.tr + h / 2) * KN.m;
+  veBanDo();
+}
+function bienCua(ds, le) {
+  const x = ds.map(n => n.x), y = ds.map(n => n.y);
+  return [Math.min(...x) - le, Math.min(...y) - le, Math.max(...x) + le, Math.max(...y) + le];
+}
+const toanBo = () => vuaKhung(bienCua(BD.nodes, 60));
+function phong(he, px = $("ban-do").clientWidth / 2, py = $("ban-do").clientHeight / 2) {
+  const m = Math.min(12, Math.max(.25, KN.m * he));
+  KN.x += px * (KN.m - m); KN.y += py * (KN.m - m); KN.m = m; KN.o = null;
+  dongThe(); datKhung(); henVe();
+}
+let choVe = 0;
+const henVe = () => { choVe ||= requestAnimationFrame(() => { choVe = 0; veBanDo(); }); };
+
+async function taiBanDo() {
+  const lan = ++lanTai, bd = await goi(`/api/ban-do/${$("d-ban-do").value}`);
+  if (lan !== lanTai) return;
+  BD = bd; BD.viTri = Object.fromEntries(BD.nodes.map(n => [n.id, n]));
+  chan = new Set(BD.edges.filter(e => e.blocked).map(e => khoa(e.from, e.to))); ket = new Set(); xoaKetQua();
+  const luaChon = () => {
+    const nut = BD.nodes.map(n => tao("option", { value: n.id }, n.name ? `${n.id} – ${n.name}` : n.id));
+    return BD.landmarks ? [tao("optgroup", { label: "Địa danh (nút gần nhất)" }, BD.landmarks.map(l => tao("option", { value: l.near_node }, l.name))), tao("optgroup", { label: "Nút giao" }, nut)] : nut;
+  };
+  $("d-dau").replaceChildren(...luaChon()); $("d-dich").replaceChildren(...luaChon());
+  $("d-canh").replaceChildren(...BD.edges.map(e => tao("option", { value: khoa(e.from, e.to) }, `${e.street ? e.street + ": " : ""}${e.from} – ${e.to}`)));
+  const nho = BD.name === "map_small";
+  chonNut("dau", nho ? "A" : "G01"); chonNut("dich", nho ? "I" : "N058");
+  demSuCo(); toanBo();
+}
+function chonNut(o, id) {
+  // ưu tiên dòng mang tên nút giao, không phải dòng địa danh trùng nút
+  const s = $("d-" + o), ds = [...s.options]; s.selectedIndex = ds.findLastIndex(x => x.value === id);
+}
+function xoaKetQua() { xem = null; cancelAnimationFrame(xeChay); datKetQua("duong", null, null); }
+
+function veBanDo() {
+  if (!BD) return;
+  datKhung();
+  const s = $("ban-do"), anh = BD.image, k = KN.m, cu = s.querySelector("#xe");   // k: một điểm ảnh, nên cỡ nét không đổi khi phóng to
+  s.replaceChildren();
+  if (anh) s.append(ve("image", { href: "/" + anh.svg, x: anh.x0, y: anh.y0, width: anh.width, height: anh.height }),
+    ve("path", { d: "M3229 2190H40000V40000H1560V2909H3229Z", fill: "#a5dbf0" }));      // sông kéo dài ra ngoài mép ảnh
+  const mp = cheDo === "mp";            // mô phỏng chỉ cần nền đường, xe và đèn vẽ ở lớp trên
+  const P = id => BD.viTri[id], doan = (u, v, t) => ve("line", { x1: P(u).x, y1: P(u).y, x2: P(v).x, y2: P(v).y, "stroke-linecap": "round", ...t });
+  const mau = d => d < .35 ? "#3f9b54" : d < .55 ? "#e0a516" : "#cf3e2e";
+  const nen = Math.max(5 * k, anh ? 14 : 16);
+  for (const e of BD.edges) {
+    const kh = khoa(e.from, e.to), md = ket.has(kh) && !mp ? 1 : e.density;
+    if (!anh) s.append(doan(e.from, e.to, { stroke: "#cdbfa2", "stroke-width": nen * 1.5 }), doan(e.from, e.to, { stroke: "#fff", "stroke-width": nen * 1.2 }));
+    if ($("p-md").getAttribute("aria-pressed") === "true") s.append(doan(e.from, e.to, { stroke: mau(md), "stroke-width": nen * .8, opacity: .85 }));
+    if (!mp && ket.has(kh)) s.append(doan(e.from, e.to, { stroke: "#f08a24", "stroke-width": nen }));
+    if (!mp && chan.has(kh)) s.append(doan(e.from, e.to, { stroke: "#b3261e", "stroke-width": nen, "stroke-dasharray": `${nen * 1.3} ${nen * 1.5}` }));
+    const c = doan(e.from, e.to, { class: "canh", stroke: "transparent", "stroke-width": Math.max(16 * k, 20), "data-k": kh });
+    c.append(ve("title", {}, e.street || `${e.from} – ${e.to}`));
+    s.append(c);
+  }
+  const dau = mp ? null : $("d-dau").value, dich = mp ? null : $("d-dich").value;
+  const daMo = new Set(), bien = new Set(); let dang = null, duong = null;
+  if (xem && !mp) {
+    const b = xem.steps[xem.i];
+    // IDS bắt đầu lại từ đầu ở mỗi giới hạn, nên chỉ tô các nút của giới hạn hiện tại
+    // RBFS chỉ giữ đường đang đi, nên chỉ tô đường đó
+    if (b?.duong_di && "f" in b) b.duong_di.forEach(x => daMo.add(x));
+    else for (const x of xem.steps.slice(0, xem.i)) if (x.gioi_han === b.gioi_han) daMo.add(x.mo_rong);
+    if (b) { dang = b.mo_rong; b.bien.forEach(x => bien.add(x.split(":")[0])); }
+    if (xem.i >= xem.steps.length - 1) duong = xem.result.duong;
+  }
+  if (duong) for (const [m, r] of [["#fff", 11], ["#1f5fbf", 7]]) s.append(ve("polyline", { points: duong.map(x => `${P(x).x},${P(x).y}`).join(" "), fill: "none", stroke: m, "stroke-width": Math.max(r * k, r * 2), "stroke-linejoin": "round", "stroke-linecap": "round", "pointer-events": "none" }));
+  for (const n of BD.nodes) {
+    const m = n.id === dau ? "#0b6b57" : n.id === dich ? "#b3261e" : n.id === dang ? "#f08a24" : bien.has(n.id) ? "#3b7ddd" : daMo.has(n.id) ? "#8a9a94" : "#fff";
+    const lon = n.id === dau || n.id === dich || n.id === dang, r = (mp ? 3 : anh ? (lon ? 10 : 6) : 18) * k;
+    const c = ve("circle", { class: "diem", cx: n.x, cy: n.y, r, fill: m, stroke: m === "#fff" ? "#55625e" : "#fff", "stroke-width": (mp ? 1 : 2) * k, "data-n": n.id });
+    c.append(ve("title", {}, n.name ? `${n.id}: ${n.name}` : n.id)); s.append(c);
+    if (!anh) s.append(ve("text", { x: n.x, y: n.y, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 16 * k, "font-weight": 700, fill: m === "#fff" ? "#1c2a26" : "#fff", "pointer-events": "none" }, n.id));
+  }
+  if (cu) s.append(cu);
+}
+
+// ----- kéo, phóng to, bấm -----
+const ngonTay = new Map(); let daKeo = false;
+$("ban-do").addEventListener("pointerdown", e => { ngonTay.set(e.pointerId, [e.clientX, e.clientY]); if (ngonTay.size === 1) daKeo = false; });
+addEventListener("pointermove", e => {
+  const cu = ngonTay.get(e.pointerId);
+  if (!cu) return;
+  const moi = [e.clientX, e.clientY];
+  if (ngonTay.size === 1) {
+    if (!daKeo && Math.hypot(moi[0] - cu[0], moi[1] - cu[1]) < 5) return;    // rung tay nhẹ vẫn tính là bấm
+    if (!daKeo) { daKeo = true; KN.o = null; dongThe(); $("ban-do").classList.add("keo"); }
+    KN.x -= (moi[0] - cu[0]) * KN.m; KN.y -= (moi[1] - cu[1]) * KN.m; datKhung();
+  } else if (ngonTay.size === 2) {
+    daKeo = true;
+    const kia = [...ngonTay].find(([id]) => id !== e.pointerId)[1], xa = p => Math.max(20, Math.hypot(p[0] - kia[0], p[1] - kia[1]));
+    phong(xa(cu) / xa(moi), (moi[0] + kia[0]) / 2, (moi[1] + kia[1]) / 2);
+  }
+  ngonTay.set(e.pointerId, moi);
+});
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, e => { ngonTay.delete(e.pointerId); $("ban-do").classList.remove("keo"); });
+$("ban-do").addEventListener("wheel", e => { e.preventDefault(); phong(Math.exp(Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * .004), e.clientX, e.clientY); }, { passive: false });
+$("p-to").onclick = () => phong(1 / 1.4); $("p-nho").onclick = () => phong(1.4); $("p-vua").onclick = () => { dongThe(); toanBo(); };
+$("p-md").onclick = () => { $("p-md").setAttribute("aria-pressed", $("p-md").getAttribute("aria-pressed") !== "true"); veBanDo(); };
+
+function dongThe() { $("the-nho").hidden = true; }
+function moThe(x, y, ...con) {
+  const t = $("the-nho"); t.replaceChildren(...con); t.hidden = false;
+  t.style.left = `${Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, x + 12))}px`; t.style.top = `${Math.max(8, Math.min(innerHeight - t.offsetHeight - 8, y + 12))}px`;
+  t.querySelector("button")?.focus({ preventScroll: true });
+}
+const nutThe = (chu, viec) => { const b = tao("button", { lop: "nut" }, chu); b.onclick = () => { dongThe(); viec(); }; return b; };
+$("ban-do").onclick = e => {
+  if (daKeo) return;
+  const n = e.target.dataset.n, kh = e.target.dataset.k;
+  if (cheDo === "mp") return n ? theNutMoPhong(n, e) : dongThe();
+  if (n) {
+    const x = BD.viTri[n], dat = o => () => { xoaKetQua(); chonNut(o, n); veBanDo(); };
+    moThe(e.clientX, e.clientY, tao("h2", {}, x.name || `Nút ${n}`), tao("div", { lop: "mo" }, `${n}${x.type ? ", " + x.type : ""}${x.has_light ? ", có đèn" : ""}`),
+      tao("div", { lop: "hang" }, nutThe("Đi từ đây", dat("dau")), nutThe("Đến đây", dat("dich"))));
+  } else if (kh) {
+    const c = canhTheo(kh);
+    moThe(e.clientX, e.clientY, tao("h2", {}, c.street || `Đường ${c.from} – ${c.to}`),
+      tao("div", { lop: "mo" }, `${so(c.length)} m, ${c.lanes} làn mỗi chiều, ${c.max_speed} km/h, mật độ ${so(ket.has(kh) ? 1 : c.density, 2)}`),
+      tao("div", { lop: "hang" }, nutThe(chan.has(kh) ? "Mở lại đường" : "Chặn đường", () => suCo("chan", kh)), nutThe(ket.has(kh) ? "Hết kẹt xe" : "Cho kẹt xe", () => suCo("ket", kh))));
+  } else dongThe();
+};
+addEventListener("keydown", e => { if (e.key === "Escape") { dongThe(); baoLoi(); } });
+
+const demSuCo = () => { $("d-dem").textContent = chan.size + ket.size ? `(${chan.size} chặn, ${ket.size} kẹt)` : ""; };
+function suCo(loai, kh) {
+  const t = loai === "chan" ? chan : ket;
+  t.has(kh) ? t.delete(kh) : t.add(kh);
+  xoaKetQua(); $("d-canh").value = kh; demSuCo(); veBanDo();
+}
+$("d-nut-chan").onclick = () => suCo("chan", $("d-canh").value);
+$("d-nut-ket").onclick = () => suCo("ket", $("d-canh").value);
+$("d-xoa").onclick = () => { chan.clear(); ket.clear(); demSuCo(); xoaKetQua(); veBanDo(); };
+$("d-dau").onchange = $("d-dich").onchange = () => { xoaKetQua(); veBanDo(); };
+$("d-doi").onclick = () => { const a = $("d-dau"), b = $("d-dich"), t = a.selectedIndex; a.selectedIndex = b.selectedIndex; b.selectedIndex = t; xoaKetQua(); veBanDo(); };
+$("d-ban-do").onchange = () => taiBanDo().catch(e => baoLoi(e.message));
+$("d-tt").onchange = () => { $("d-o-chi-phi").hidden = $("d-tt").value !== "ucs"; $("d-o-an").hidden = $("d-tt").value !== "lrta_star"; };
+
+const yeuCauDuong = (tt, chiPhi) => ({ ban_do: BD.name, thuat_toan: tt, dau: $("d-dau").value, dich: $("d-dich").value, chi_phi: chiPhi,
+  chan: [...chan].map(k => k.split("|")), mat_do: [...ket].map(k => [...k.split("|"), 1]) });
+
+/* Xe chạy dọc tuyến vừa tìm được, đoạn nào đi lâu thì xe chạy chậm. */
+function choXeChay(duong) {
+  cancelAnimationFrame(xeChay);
+  $("ban-do").querySelector("#xe")?.remove();
+  const xe = ve("g", { id: "xe", "pointer-events": "none" });
+  xe.append(ve("use", { href: "#xe-cuu-thuong" }));
+  const giay = duong.slice(1).map((v, i) => {
+    const kh = khoa(duong[i], v), e = canhTheo(kh);
+    return e.length / (e.max_speed / 3.6) * (1 + (ket.has(kh) ? 1 : e.density));
+  }), tong = giay.reduce((a, b) => a + b, 0), T = 7000;
+  let t0 = null;
+  const buoc = t => {
+    t0 ??= t;
+    let con = Math.min(1, (t - t0) / T) * tong, i = 0;
+    while (i < giay.length - 1 && con > giay[i]) con -= giay[i++];
+    const a = BD.viTri[duong[i]], b = BD.viTri[duong[i + 1]], p = Math.min(1, con / giay[i]);
+    xe.setAttribute("transform", `translate(${a.x + (b.x - a.x) * p} ${a.y + (b.y - a.y) * p}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90}) scale(${1.15 * KN.m})`);
+    if (!xe.isConnected) $("ban-do").append(xe);
+    if (t - t0 < T) xeChay = requestAnimationFrame(buoc);
+  };
+  if (giay.length) xeChay = requestAnimationFrame(buoc);
+}
+gan("d-chay", async () => {
+  dongThe(); xoaKetQua();
+  const kq = await goi("/api/tim-duong", yeuCauDuong($("d-tt").value, $("d-chi-phi").value)), r = kq.result;
+  xem = { ...kq, i: kq.steps.length - 1 };
+  const b = bangBuoc(kq.steps, i => { cancelAnimationFrame(xeChay); $("ban-do").querySelector("#xe")?.remove(); xem.i = i; veBanDo(); });
+  const ten = $("d-tt").selectedOptions[0].text, o = [tao("h2", {}, r.duong ? `Tuyến đường theo ${ten}` : "Không có đường tới đích")];
+  if (r.duong) {
+    const xe = tao("button", { lop: "nut chinh" }, "Cho xe cứu thương chạy");
+    xe.onclick = () => { xem.i = kq.steps.length - 1; veBanDo(); choXeChay(r.duong); };
+    o.push(cacSo([["Số chặng", r.so_chang], ["Chiều dài (m)", so(r.chieu_dai)], ["Thời gian đi (giây)", so(r.thoi_gian)]]), xe, tao("p", {}, r.duong.join(" → ")));
+    if (new Set(r.duong).size < r.duong.length) o.push(tao("p", { lop: "mo" }, "Xe có đi lại đường cũ, vì LRTA* vừa đi vừa học và chỉ thấy các nút kề."));
+  }
+  o.push(tao("h3", {}, `Chỉ số của ${ten}`), cacThongKe(kq.stats));
+  datKetQua("duong", o, kq.steps.length ? b : null);
+  r.duong ? vuaKhung(bienCua(r.duong.map(x => BD.viTri[x]), 150)) : veBanDo();
+});
+gan("d-ss", async () => {
+  const ds = sanSang("tim_duong").flatMap(t => t.id === "ucs" ? [[t.id, "UCS (chiều dài)", "chieu_dai"], [t.id, "UCS (thời gian)", "thoi_gian"]] : [[t.id, t.ten]]);
+  const kq = await Promise.all(ds.map(([id, , c]) => goi("/api/tim-duong", yeuCauDuong(id, c))));
+  xoaKetQua(); veBanDo();
+  datKetQua("duong", [tao("h2", {}, "So sánh các thuật toán"), bang(["Thuật toán", "Chặng", "Mét", "Giây", "Nút mở rộng", "Chạy (ms)"],
+    kq.map(({ result: r, stats: s }, i) => [ds[i][1], r.duong ? r.so_chang : "không có đường", so(r.chieu_dai), so(r.thoi_gian), so(s.so_nut_mo_rong), so(s.time_ms, 2)]))], null);
+});
+let choCo = 0;
+addEventListener("resize", () => { cancelAnimationFrame(choCo); choCo = requestAnimationFrame(() => { hienBang(); coNut(); if (BD && (cheDo === "duong" || cheDo === "mp") && !KN.o) veBanDo(); }); });
+
+// ---------- NÚT GIAO (vẽ và mô phỏng đơn giản) ----------
+const MAT_PHA = 3, XA = 0.5;
+/* Số xe chờ của từng luồng theo từng giây: xe đến đều theo lưu lượng, đèn xanh thì xả 0,5 xe/giây. */
+function moPhong(pa, luuLuong, hangDoi, T = 600) {
+  const moc = []; let t0 = 0;
+  for (const p of pa.thu_tu || Object.keys(pa.pha)) { moc.push([p, t0, t0 + pa.xanh[p]]); t0 += pa.xanh[p] + MAT_PHA; }
+  const C = t0, q = { ...hangDoi }, qua = Object.fromEntries(TT.luong.map(l => [l, 0])), out = [];
+  for (let t = 0; t <= T; t++) {
+    const x = t % C, p = moc.find(m => x >= m[1] && x < m[2])?.[0] ?? null;
+    out.push({ pha: p, q: { ...q }, qua: { ...qua } });
+    for (const l of TT.luong) {
+      const co = (q[l] || 0) + luuLuong[l], di = p && pa.pha[p].includes(l) ? Math.min(co, XA) : 0;
+      q[l] = co - di; qua[l] += di;
+    }
+  }
+  return out;
+}
+const MAU_XE = ["#2f6fd0", "#c9ced2", "#d33a2c", "#33414f", "#7fa6cf", "#c69a6b", "#2f9d68", "#e8872a"];
+const LOAI_XE = ["xe-may", "xe-oto", "xe-may", "xe-taxi", "xe-giao-hang", "xe-oto", "xe-may", "xe-ban-tai", "xe-may", "xe-oto"];
+/* Xe thứ i của luồng l: loại và màu cố định, để xe không đổi hình khi hàng nhích lên. */
+function xeThu(l, i) {
+  const m = i * 7 + TT.luong.indexOf(l) * 3, loai = LOAI_XE[m % LOAI_XE.length];
+  return { loai, mau: loai === "xe-taxi" ? "#ffbf00" : MAU_XE[(i * 5 + TT.luong.indexOf(l)) % MAU_XE.length], ...(loai === "xe-may" || loai === "xe-giao-hang" ? { dai: 35, co: 1.25 } : { dai: 45, co: 1 }) };
+}
+/* Mỗi hướng vào có 4 làn, tính từ tim đường ra lề: rẽ trái (ô tô, xe máy), đi thẳng (ô tô, xe máy). */
+const LAN = { trai: { oto: 13, may: 35, giua: 22 }, thang: { oto: 57, may: 79, giua: 66 } };
+/* q: số xe chờ từng luồng; qua: số xe đã đi qua (để biết xe nào đang đứng đầu hàng). */
+function veNutGiao(xanh, q, qua) {
+  const s = ve("svg", { viewBox: "0 0 640 640", role: "img", "aria-label": "Nút giao, số xe chờ và trạng thái đèn của từng luồng" });
+  s.append(ve("rect", { width: 640, height: 640, fill: "#dfe8e2" }), ve("path", { d: "M232 0h176v640h-176zM0 232h640v176H0z", fill: "#59655f" }));
+  // vẽ một hướng vào (từ phía nam đi lên) rồi xoay cho 4 hướng
+  for (const goc of [0, 90, 180, 270]) {
+    const g = ve("g", { transform: `rotate(${goc} 320 320)` });
+    g.append(ve("path", { d: "M320 414V640", stroke: "#f4d35e", "stroke-width": 3 }), ve("path", { d: "M364 414V640", stroke: "#fffc", "stroke-width": 2 }),
+      ve("path", { d: "M346 414V640M390 414V640", stroke: "#fff8", "stroke-width": 1.5, "stroke-dasharray": "10 10" }), ve("path", { d: "M320 412h88", stroke: "#fff", "stroke-width": 4 }));
+    s.append(g);
+  }
+  const o = { Bac: [a => [320 - a, 232], [0, -1], 180], Nam: [a => [320 + a, 408], [0, 1], 0], Dong: [a => [408, 320 - a], [1, 0], -90], Tay: [a => [232, 320 + a], [-1, 0], 90] };
+  for (const l of TT.luong) {
+    const [h, kieu] = l.split("_"), [goc, [dx, dy], quay] = o[h], lan = LAN[kieu], n = Math.round(q?.[l] || 0);
+    const cuoi = { oto: 9, may: 9 };                 // đuôi hàng hiện tại của từng làn
+    for (let i = 0; i < n; i++) {
+      const xe = xeThu(l, Math.round(qua?.[l] || 0) + i), loai = xe.dai < 40 ? "may" : "oto";
+      if (cuoi[loai] + xe.dai > 206) continue;       // làn đã vẽ đầy, con số ở đầu làn vẫn cho biết đủ
+      const d = cuoi[loai] + xe.dai / 2, [x, y] = goc(lan[loai]);
+      s.append(ve("use", { href: `#${xe.loai}`, style: `color:${xe.mau}`, transform: `translate(${x + dx * d} ${y + dy * d}) rotate(${quay}) scale(${xe.co})` }));
+      cuoi[loai] += xe.dai;
+    }
+    const [x, y] = goc(lan.giua);
+    s.append(ve("circle", { cx: x - dx * 8, cy: y - dy * 8, r: 9, fill: xanh.includes(l) ? "#2fd06a" : "#e5483b", stroke: "#fff", "stroke-width": 2 }));
+    if (q) s.append(ve("text", { x: x + dx * 219, y: y + dy * 219, "text-anchor": "middle", "dominant-baseline": "central", "font-size": 19, "font-weight": 700, fill: "#fff" }, n));
+  }
+  for (const [h, x, y] of [["Bac", 450, 32], ["Nam", 450, 618], ["Dong", 592, 216], ["Tay", 48, 216]]) s.append(ve("text", { x, y, "text-anchor": "middle", "font-size": 23, "font-weight": 600, fill: "#1c2a26" }, TEN_HUONG[h]));
+  return s;
+}
+const MAU_PHA = { P1: "#2b6fb3", P2: "#7a57b0", P3: "#0b7a63", P4: "#a85a12", P5: "#8a3d62" };
+/* Thanh các pha; rong là chu kỳ dài nhất để hai thanh so được với nhau. */
+function thanhPha(pa, rong) {
+  return tao("div", { lop: "thanh-pha" }, (pa.thu_tu || Object.keys(pa.pha)).map(p =>
+    tao("div", { style: `width:${pa.xanh[p] / rong * 100}%;margin-right:${MAT_PHA / rong * 100}%;background:${MAU_PHA[p]}` }, tao("b", {}, p), ` ${Math.round(pa.xanh[p])}s`)));
+}
+/* Biểu đồ đường: day = [{ten, mau, y: [...]}] */
+function bieuDo(day, { nhanX, nhanY, buocX = 1 }) {
+  const W = 330, H = 190, L = 54, R = 10, T = 10, B = 36, n = Math.max(...day.map(d => d.y.length)), lon = Math.max(1, ...day.flatMap(d => d.y));
+  const X = i => L + i / Math.max(1, n - 1) * (W - L - R), Y = v => H - B - v / lon * (H - T - B);
+  const s = ve("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${nhanY} theo ${nhanX}` });
+  for (let i = 0; i <= 4; i++) { const v = lon * i / 4; s.append(ve("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "#dfe6e3" }), ve("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#566460" }, so(v, lon < 10 ? 1 : 0))); }
+  for (let i = 0; i <= 4; i++) { const j = Math.round((n - 1) * i / 4); s.append(ve("text", { x: X(j), y: H - B + 16, "text-anchor": "middle", "font-size": 11, fill: "#566460" }, so(j * buocX, 0))); }
+  s.append(ve("text", { x: (W + L) / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, fill: "#566460" }, nhanX));
+  for (const d of day) s.append(ve("polyline", { points: d.y.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" "), fill: "none", stroke: d.mau, "stroke-width": 2 }));
+  const kim = ve("line", { y1: T, y2: H - B, stroke: "#1c2a26", "stroke-dasharray": "3 3", visibility: "hidden" }); s.append(kim);
+  return { khung: tao("div", {}, tao("div", { lop: "mo" }, nhanY), s, day.length > 1 ? tao("div", { lop: "chu-giai" }, day.map(d => tao("span", {}, tao("i", { style: `background:${d.mau}` }), d.ten))) : null),
+    datKim: i => { kim.setAttribute("x1", X(i)); kim.setAttribute("x2", X(i)); kim.setAttribute("visibility", "visible"); } };
+}
+
+// ---------- CHU KỲ ĐÈN ----------
+function doLuong() {
+  const m = TT.nut_mau[$("n-mau").value];
+  $("n-luong").replaceChildren(...TT.luong.map(l => tao("tr", {}, tao("td", {}, tenLuong(l)),
+    tao("td", {}, tao("input", { type: "number", min: 0, max: 60, step: "any", value: +(m.luu_luong[l] * 60).toFixed(2), "data-ll": l, "aria-label": `Lưu lượng ${tenLuong(l)}, xe mỗi phút` })),
+    tao("td", {}, tao("input", { type: "number", min: 0, max: 200, step: 1, value: m.hang_doi[l], "data-hd": l, "aria-label": `Xe đang chờ ${tenLuong(l)}` })))));
+}
+$("n-mau").onchange = doLuong;
+function docLuong() {
+  const d = { mau: $("n-mau").value, luu_luong: {}, hang_doi: {} };
+  for (const o of $("n-luong").querySelectorAll("input")) {
+    if (o.value === "" || !o.checkValidity()) throw new Error(`${o.getAttribute("aria-label")}: cần nhập số từ ${o.min} đến ${o.max}`);
+    o.dataset.ll ? d.luu_luong[o.dataset.ll] = +o.value / 60 : d.hang_doi[o.dataset.hd] = +o.value;
+  }
+  return d;
+}
+gan("n-chay", async () => {
+  const d = docLuong(), kq = await goi("/api/den", { ...d, thuat_toan: $("n-tt").value }), ten = $("n-tt").selectedOptions[0].text;
+  const pa = { toi: { ...kq.result, pha: kq.pha }, co: { ...kq.co_dinh, pha: kq.pha } };
+  const mp = { toi: moPhong(pa.toi, d.luu_luong, d.hang_doi), co: moPhong(pa.co, d.luu_luong, d.hang_doi) };
+  const rong = Math.max(pa.toi.chu_ky, pa.co.chu_ky), tongXe = a => a.map(x => Object.values(x.q).reduce((m, n) => m + n, 0));
+  const bdXe = bieuDo([{ ten: "Đèn cố định", mau: "#b8500b", y: tongXe(mp.co) }, { ten, mau: "#1f5fbf", y: tongXe(mp.toi) }], { nhanX: "giây", nhanY: "Tổng số xe đang chờ" });
+  const o1 = tao("div"), o2 = tao("div"), nhan = tao("span", { lop: "mo" }), thanh = tao("input", { type: "range", min: 0, max: 600, value: 0, "aria-label": "Thời điểm mô phỏng (giây)" }), phat = tao("button", { lop: "nut chinh" }, "Chạy mô phỏng");
+  let hen = null;
+  const hien = t => {
+    for (const [o, m] of [[o1, mp.co[t]], [o2, mp.toi[t]]]) o.replaceChildren(veNutGiao(m.pha ? kq.pha[m.pha] : [], m.q, m.qua));
+    thanh.value = t; nhan.textContent = `giây ${t}`; bdXe.datKim(t);
+  }, dung = () => { clearInterval(hen); hen = null; phat.textContent = "Chạy mô phỏng"; };
+  phat.onclick = () => {
+    if (hen) return dung();
+    if (+thanh.value >= 600) hien(0);
+    phat.textContent = "Dừng";
+    hen = setInterval(() => { const t = Math.min(600, +thanh.value + 1); if (!phat.isConnected || cheDo !== "den") return dung(); hien(t); if (t >= 600) dung(); }, 50);
+  };
+  thanh.oninput = () => { dung(); hien(+thanh.value); };
+  const chiPhi = kq.steps.map(s => s.chi_phi ?? s.chum[0].chi_phi);
+  const b = bangBuoc(kq.steps, i => bdCp.datKim(i)), bdCp = bieuDo([{ ten, mau: "#1f5fbf", y: chiPhi }], { nhanX: "bước", nhanY: "waiting_time (xe·giây)" });
+  soHinh.den = 2;
+  $("s-den").replaceChildren(tao("div", {}, tao("div", { lop: "o-nut" }, tao("div", {}, tao("h3", {}, "Đèn cố định"), o1), tao("div", {}, tao("h3", {}, ten), o2)),
+    tao("div", { lop: "phat cho", style: "max-width:none;padding:9px 16px;margin-top:12px" }, phat, thanh, nhan)));
+  datKetQua("den", [tao("h2", {}, `Mỗi xe chờ ${so(kq.result.tre_trung_binh)} giây, đèn cố định ${so(kq.co_dinh.tre_trung_binh)} giây`),
+    tao("h3", {}, `Đèn cố định, chu kỳ ${pa.co.chu_ky} giây`), thanhPha(pa.co, rong), tao("h3", {}, `${ten}, chu kỳ ${pa.toi.chu_ky} giây`), thanhPha(pa.toi, rong),
+    tao("p", { lop: "mo" }, Object.entries(kq.pha).map(([p, ds]) => `${p}: ${ds.map(tenLuong).join(", ")}`).join(". ")),
+    tao("h3", {}, "10 phút đầu"), bdXe.khung, tao("h3", {}, `Chỉ số của ${ten}`), cacThongKe(kq.stats), bdCp.khung,
+    tao("p", { lop: "mo" }, "Con số ở đầu mỗi làn là số xe đang chờ; hàng quá dài thì chỉ vẽ các xe đứng trước. Mỗi luồng có làn ô tô (rộng) và làn xe máy (hẹp, phía ngoài).")], b);
+  coNut(); hien(0);
+});
+gan("n-ss", async () => {
+  const d = docLuong(), ds = sanSang("den"), kq = await Promise.all(ds.map(t => goi("/api/den", { ...d, thuat_toan: t.id })));
+  const hang = (ten, r, ms) => [ten, so(r.tre_trung_binh, 2), r.chu_ky, Object.values(r.xanh).map(x => so(x)).join("/"), r.thu_tu.map(p => p[1]).join(""), ms];
+  datKetQua("den", [tao("h2", {}, "So sánh với đèn cố định"), bang(["Phương án", "Chờ (giây/xe)", "Chu kỳ", "Xanh P1–P4", "Thứ tự", "ms"],
+    [hang("Đèn cố định", kq[0].co_dinh, "–"), ...kq.map((k, i) => hang(ds[i].ten, k.result, so(k.stats.time_ms, 2)))])], CHE_DO.den.buoc);
+  coNut();
+});
+
+// ---------- CSP ----------
+$("c-tt").onchange = () => { $("c-o-fc").hidden = $("c-tt").value !== "backtracking_fc"; };
+gan("c-chay", async () => {
+  const tt = $("c-tt").value, uu = $("c-uu").value, tenTT = $("c-tt").selectedOptions[0].text;
+  const kq = await goi("/api/csp", { thuat_toan: tt, mau: $("c-mau").value, so_pha: +$("c-pha").value, uu_tien: uu ? [uu] : [], xet_luu_luong: $("c-ll").checked, use_fc: $("c-fc").checked });
+  const r = kq.result, pa = r.phuong_an, o = [];
+  const ten = x => x.startsWith("xanh_") ? `Xanh ${x.slice(5)}` : tenLuong(x);
+  let san;
+  if (tt === "ac3") {
+    const chu = r.nhat_quan ? "Nhất quán cung, chưa có miền nào rỗng" : "Có miền rỗng, bài toán vô nghiệm";
+    o.push(tao("h2", {}, chu), tao("p", { lop: "mo" }, "AC-3 chỉ thu gọn miền. Muốn có phương án đèn thì chạy thêm Backtracking."));
+    san = tao("div", { lop: "cho", style: "max-width:640px;text-align:left" }, tao("h2", {}, "Miền còn lại sau AC-3"), bang(["Biến", "Miền còn lại"], Object.entries(r.mien).map(([x, m]) => [ten(x), m.join(", ") || "rỗng"])));
+  } else if (pa) {
+    o.push(tao("h2", {}, kq.loi_vi_pham.length ? "Phương án còn vi phạm: " + kq.loi_vi_pham.join("; ") : "Phương án thỏa mọi ràng buộc"), thanhPha(pa, pa.chu_ky),
+      tao("p", {}, `Chu kỳ ${pa.chu_ky} giây.`), bang(["Pha", "Xanh", "Các luồng"], Object.entries(pa.pha).map(([p, ds]) => [p, `${pa.xanh[p]} giây`, ds.map(tenLuong).join(", ") || "không có"])));
+    san = tao("div", { lop: "o-nut" }, Object.entries(pa.pha).map(([p, ds]) => tao("div", {}, tao("h3", {}, `${p}, xanh ${pa.xanh[p]} giây`), tao("div", {}), veNutGiao(ds))));
+  } else {
+    const chu = tt === "min_conflicts" ? "Chưa tìm được phương án trong số bước cho phép" : "Không có phương án nào thỏa mọi ràng buộc";
+    o.push(tao("h2", {}, chu)); san = tao("div", { lop: "cho" }, chu);
+  }
+  o.push(tao("h3", {}, `Chỉ số của ${tenTT}`), cacThongKe(kq.stats));
+  const buoc = kq.steps.map(({ mien, ...s }) => mien ? { gan: s.gan, ghi_chu: s.ghi_chu, mien } : s);
+  soHinh.csp = pa ? 2 : 1;
+  $("s-csp").replaceChildren(san);
+  datKetQua("csp", o, buoc.length ? bangBuoc(buoc, null, 0) : null);
+  coNut();
+  if (pa) $("s-csp").style.setProperty("--co", `${Math.max(150, Math.min(300, parseFloat($("s-csp").style.getPropertyValue("--co"))))}px`);
+});
+
+// ---------- ĐỐI KHÁNG ----------
+function veCay(n, duocChon, goc) {
+  const dau = [tao("span", { lop: `nhan ${n.loai}` }, n.tia ? "TỈA" : n.loai), goc ? "Hiện tại" : (TEN_HUONG[n.ten] ? `dồn xe hướng ${TEN_HUONG[n.ten]}` : `bật ${n.ten}`),
+    n.xac_suat != null ? ` (xác suất ${so(n.xac_suat, 2)})` : "", n.tia ? "" : ` = ${so(n.gia_tri, 2)}`];
+  const lop = n.tia ? "tia" : duocChon ? "chon" : "";
+  if (!n.con.length) return tao("div", { lop: "la" }, tao("span", { lop }, dau));
+  const d = tao("details", {}, tao("summary", {}, tao("span", { lop }, dau))), them = () => { if (d.children.length === 1) d.append(...n.con.map(c => veCay(c, c.ten === n.chon))); };
+  d.addEventListener("toggle", () => d.open && them());      // mở tới đâu vẽ tới đó
+  if (goc) { them(); d.open = true; }
+  return d;
+}
+const dk = tt => goi("/api/doi-khang", { thuat_toan: tt, mau: $("k-mau").value, do_sau: +$("k-sau").value });
+gan("k-chay", async () => {
+  const mau = TT.nut_mau[$("k-mau").value], kq = await dk($("k-tt").value), r = kq.result, ten = $("k-tt").selectedOptions[0].text;
+  soHinh.dk = 2;
+  $("s-dk").replaceChildren(tao("div", { lop: "o-nut" }, tao("div", {}, tao("h3", {}, `Bật xanh ${r.pha}`), veNutGiao(r.luong_xanh, mau.hang_doi)),
+    tao("div", { lop: "cay" }, tao("h3", {}, "Cây tìm kiếm (bấm để mở nhánh)"), veCay(r.cay, false, true))));
+  datKetQua("dk", [tao("h2", {}, `Robot chọn ${r.pha}: ${r.luong_xanh.map(tenLuong).join(", ")}`), bang(["Pha", "Điểm"], Object.entries(r.diem_tung_pha).map(([p, v]) => [p + (p === r.pha ? " (chọn)" : ""), so(v, 2)])),
+    $("k-tt").value === "alpha_beta" ? tao("p", { lop: "mo" }, "Pha không được chọn có thể chỉ là cận, vì Alpha-Beta dừng sớm khi biết chắc nó không tốt hơn.") : null,
+    tao("h3", {}, `Chỉ số của ${ten}`), cacThongKe(kq.stats)], bangBuoc(kq.steps, null, 0));
+  coNut();
+});
+gan("k-ss", async () => {
+  const ds = sanSang("doi_khang"), kq = await Promise.all(ds.map(t => dk(t.id)));
+  datKetQua("dk", [tao("h2", {}, `So sánh ở độ sâu ${$("k-sau").value}`), bang(["Thuật toán", "Chọn", "Điểm", "Nút duyệt", "Nhánh tỉa", "ms"],
+    kq.map((k, i) => [ds[i].ten, k.result.pha, so(k.result.gia_tri, 2), so(k.stats.so_nut_duyet), k.stats.so_nhanh_tia, so(k.stats.time_ms, 2)]))], CHE_DO.dk.buoc);
+  coNut();
+});
+
+// ---------- BẤT ĐỊNH (AND-OR, Sensorless) ----------
+const BON_PHA = ["P1", "P2", "P3", "P4"];
+function doiBatDinh() {
+  const mu = $("b-tt").value === "sensorless";
+  $("b-hang").replaceChildren(...BON_PHA.map((p, i) => tao("label", {}, p, tao("input", { type: "number", min: 0, max: 5, step: 1, placeholder: mu ? "?" : "0", value: mu ? "" : [2, 1, 2, 0][i], "aria-label": `Xe chờ của ${p}` }))));
+  $("b-o-ao").hidden = mu;
+  $("b-giai").textContent = mu ? "Để trống là không biết: camera hỏng, pha đó có thể có 0 đến 4 xe. Mỗi lượt xanh xả tối đa 2 xe."
+    : "Mỗi lượt xanh có thể xả 1 hoặc 2 xe, robot không biết trước. Kế hoạch phải đúng cho mọi trường hợp.";
+}
+$("b-tt").onchange = doiBatDinh;
+const nhanPha = p => tao("b", { style: `background:${MAU_PHA[p]}` }, p);
+function veKeHoach(kh, s, dich, goc) {
+  const chu = `chờ (${s.replaceAll(",", ", ")})`;
+  if (s === dich) return tao("div", { lop: "la" }, tao("span", { lop: "chon" }, "Hết xe, xong"));
+  const b = kh[s], d = tao("details", {}, tao("summary", {}, tao("span", { lop: "nhan MAX" }, "OR"), `${goc ? "Bắt đầu: " : ""}${chu} → bật ${b.pha}`));
+  const them = () => { if (d.children.length === 1) d.append(...b.ke.map(x => veKeHoach(kh, x, dich)), ...(b.lap ? [tao("div", { lop: "la" }, `xe chết máy → bật lại ${b.pha}`)] : [])); };
+  d.addEventListener("toggle", () => d.open && them());
+  if (goc) { them(); d.open = true; }
+  return d;
+}
+gan("b-chay", async () => {
+  const tt = $("b-tt").value, mu = tt === "sensorless", ten = $("b-tt").selectedOptions[0].text;
+  const hang = [...$("b-hang").querySelectorAll("input")].map(o => {
+    if (!o.checkValidity() || (!mu && o.value === "")) throw new Error(`${o.getAttribute("aria-label")}: cần số nguyên từ 0 đến 5`);
+    return o.value === "" ? null : +o.value;
+  });
+  const kq = await goi("/api/bat-dinh", { thuat_toan: tt, hang_doi: hang, chet_may: $("b-chet").checked, cho_lap: $("b-lap").checked }), r = kq.result, o = [];
+  let san;
+  if (mu) {
+    const n = r.chuoi_pha.length, dau = r.dien_bien[0].so_trang_thai;
+    o.push(tao("h2", {}, n ? `Bật lần lượt ${r.chuoi_pha.join(", ")}` : "Không có xe chờ, không cần làm gì"),
+      tao("p", {}, `Lúc đầu có ${so(dau)} trạng thái có thể xảy ra. Sau ${n} lượt xanh, dù thực tế là trạng thái nào thì cũng chắc chắn hết xe.`));
+    san = tao("div", { lop: "cho", style: "max-width:860px;text-align:left" }, tao("h2", {}, "Số xe robot nghĩ có thể còn sau mỗi lượt"),
+      tao("div", { lop: "chuoi-pha" }, r.dien_bien.map((x, i) => tao("div", {}, i ? nhanPha(x.pha) : tao("span", { lop: "nhan" }, "Lúc đầu"), ...BON_PHA.map(p => tao("div", {}, `${p}: ${x.con_lai[p]} xe`)), tao("div", { lop: "mo" }, `${so(x.so_trang_thai)} trạng thái`)))));
+  } else if (r.ke_hoach) {
+    o.push(tao("h2", {}, `Kế hoạch gồm ${Object.keys(r.ke_hoach).length} trường hợp`), tao("p", {}, "Robot bật pha, xem còn bao nhiêu xe rồi tra bảng để biết pha kế tiếp."),
+      bang(["Xe chờ P1, P2, P3, P4", "Bật"], Object.entries(r.ke_hoach).sort(([a], [b]) => b.localeCompare(a)).map(([s, b]) => [s.replaceAll(",", ", "), b.pha + (b.lap ? ", lặp nếu chưa xả được" : "")])));
+    san = tao("div", { lop: "cho", style: "max-width:640px;text-align:left" }, tao("h2", {}, "Kế hoạch có điều kiện (bấm để mở nhánh)"), tao("div", { lop: "cay", style: "max-width:none" }, r.dau === r.dich ? "Không có xe chờ." : veKeHoach(r.ke_hoach, r.dau, r.dich, true)));
+  } else {
+    o.push(tao("h2", {}, "Không có kế hoạch nào chắc chắn thành công"), tao("p", {}, "Xe có thể chết máy mãi nên không kế hoạch hữu hạn nào bảo đảm. Hãy cho phép bật lại pha vừa rồi."));
+    san = tao("div", { lop: "cho" }, "Không có kế hoạch nào chắc chắn thành công.");
+  }
+  o.push(tao("h3", {}, `Chỉ số của ${ten}`), cacThongKe(kq.stats));
+  $("s-bd").replaceChildren(san);
+  datKetQua("bd", o, kq.steps.length ? bangBuoc(kq.steps, null, 0) : null);
+});
+
+// ---------- MÔ PHỎNG CẢ KHU VỰC ----------
+/* Python đã tính sẵn từng xe ở đâu vào lúc nào, trình duyệt chỉ vẽ lại theo thời gian. */
+let MP = null;
+const TEN_LOAI = { cuu_thuong: "Xe cứu thương", cuu_hoa: "Xe cứu hỏa", tai_nan: "Tai nạn", do_trai_phep: "Xe đỗ trái phép", camera_hong: "Camera hỏng" };
+const phutGiay = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const tenNoi = id => BD.viTri[id]?.name ? `${id} (${BD.viTri[id].name})` : id;
+/* Giá trị của lịch sử [[giây, giá trị], ...] tại thời điểm t. */
+function taiLuc(ls, t) { let a = 0, b = ls.length - 1, g = ""; while (a <= b) { const m = (a + b) >> 1; ls[m][0] <= t ? (g = ls[m][1], a = m + 1) : (b = m - 1); } return g; }
+function huongVao(v, u) { const a = BD.viTri[v], b = BD.viTri[u], x = b.x - a.x, y = b.y - a.y; return Math.abs(y) > Math.abs(x) ? (y < 0 ? 0 : 2) : x > 0 ? 4 : 6; }   // vị trí luồng đi thẳng trong TT.luong
+
+async function vaoMoPhong() {
+  try {
+    if (BD.name !== "map_demo") { $("d-ban-do").value = "map_demo"; await taiBanDo(); } else veBanDo();
+  } catch (e) { baoLoi(e.message); }
+}
+/* Chặng mỗi xe đang đi ở giây t, và hàng chờ của từng luồng. */
+function trangThaiXe(t) {
+  const ds = [], hang = {};
+  MP.du[MP.xem].xe.forEach(([loai, chang], i) => {
+    if (chang[0][2] > t) return;
+    let j = MP.viTri[i] || 0;
+    if (chang[j][2] > t) j = 0;
+    while (j < chang.length - 1 && chang[j + 1][2] <= t) j++;
+    MP.viTri[i] = j;
+    const c = chang[j];
+    if (c[4] != null && c[4] <= t) return;      // đã tới nơi
+    const x = { i, loai, c, cho: c[3] <= t }; ds.push(x);
+    if (x.cho) (hang[`${c[0]}|${c[1]}|${c[5]}`] ??= []).push(x);
+  });
+  return { ds, hang };
+}
+const LA_MAY = loai => loai === "xe_may";
+function veXe() {
+  const cv = $("lop-xe"), b = $("ban-do"), dpr = devicePixelRatio || 1, W = b.clientWidth, H = b.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext("2d");
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  if (!MP) return;
+  const k = dpr / KN.m, t = MP.t, P = BD.viTri, du = MP.du[MP.xem];
+  g.setTransform(k, 0, 0, k, -KN.x * k, -KN.y * k);
+  const to = Math.max(1.25, .6 * KN.m);                       // thu nhỏ bản đồ thì xe vẫn đủ lớn để nhìn
+  // đèn: vạch dừng xanh hoặc đỏ ở mỗi hướng vào
+  for (const [v, u] of MP.huongDen) {
+    const a = P[v], h = huongVao(v, u), ma = taiLuc(du.den[v], t), xanh = ma.includes(h) || ma.includes(h + 1);
+    const dx = Math.sign(Math.round(a.x - P[u].x)), dy = Math.sign(Math.round(a.y - P[u].y)), x = a.x - dx * 15, y = a.y - dy * 15;
+    g.lineWidth = Math.max(4, 2.2 * KN.m); g.strokeStyle = xanh ? "#1fae55" : "#dc3a2c";
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - dy * 13, y + dx * 13); g.stroke();
+  }
+  const { ds, hang } = trangThaiXe(t), cach = x => (LA_MAY(x.loai) ? 11 : 17) * to, duoi = {};
+  for (const h of Object.values(hang)) {
+    h.sort((a, b) => laUuTien(b) - laUuTien(a) || a.c[3] - b.c[3]);
+    for (const x of h) { const kl = `${x.c[0]}|${x.c[1]}|${LA_MAY(x.loai)}`; x.lui = duoi[kl] || 0; duoi[kl] = x.lui + cach(x); }   // mỗi làn một hàng
+  }
+  const noi = [];
+  for (const x of ds) {
+    const [u, v, vao, den] = x.c, a = P[u], z = P[v], L = Math.hypot(z.x - a.x, z.y - a.y), dx = (z.x - a.x) / L, dy = (z.y - a.y) / L, cuoi = L - 22;
+    let s = x.cho ? cuoi - x.lui : Math.min((t - vao) / Math.max(1, den - vao) * cuoi, cuoi - (duoi[`${u}|${v}|${LA_MAY(x.loai)}`] || 0));
+    s = Math.max(6, s);
+    const le = LA_MAY(x.loai) ? 9.5 : 4.5;                 // ô tô đi làn trong, xe máy đi làn ngoài
+    const xe = [a.x + dx * s - dy * le, a.y + dy * s + dx * le, Math.atan2(dy, dx), x];
+    laUuTien(x) ? noi.push(xe) : veMotXe(g, xe, to);
+  }
+  for (const s of MP.du.su_kien) {
+    if (t < s.bat_dau || t >= s.ket_thuc) continue;
+    const [a, z] = s.canh.length ? s.canh.map(x => P[x]) : [P[s.nut], P[s.nut]], r = Math.max(13, 10 * KN.m), x = (a.x + z.x) / 2, y = (a.y + z.y) / 2;
+    g.fillStyle = s.loai === "tai_nan" ? "#b3261e" : s.loai === "do_trai_phep" ? "#c77700" : "#4a5560"; g.strokeStyle = "#fff"; g.lineWidth = r * .16;
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = "#fff"; g.font = `700 ${r * 1.25}px sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText({ tai_nan: "!", do_trai_phep: "P", camera_hong: "×" }[s.loai], x, y + r * .06);
+  }
+  for (const xe of noi) {
+    g.beginPath(); g.arc(xe[0], xe[1], 15 * to, 0, 7); g.fillStyle = Math.floor(t * 2) % 2 ? "#e02b2055" : "#2367d155"; g.fill();
+    veMotXe(g, xe, to * 1.45);
+  }
+}
+const laUuTien = x => x.loai === "cuu_thuong" || x.loai === "cuu_hoa";
+function veMotXe(g, [x, y, goc, { loai, i }], to) {
+  g.save(); g.translate(x, y); g.rotate(goc); g.scale(to, to);
+  const o = (a, b, c, d, mau, bo = 0) => { g.fillStyle = mau; g.beginPath(); g.roundRect(a, b, c, d, bo); g.fill(); };
+  if (LA_MAY(loai)) { o(-4.5, -.9, 9, 1.8, "#15191a", .9); o(-2.6, -1.7, 5, 3.4, MAU_XE[i % 8], 1.5); g.fillStyle = "#fff"; g.beginPath(); g.arc(.3, 0, 1.2, 0, 7); g.fill(); }
+  else {
+    const mau = loai === "cuu_thuong" ? "#fff" : loai === "cuu_hoa" ? "#d8261c" : MAU_XE[(i * 5) % 8];
+    o(-7, -3, 14, 6, "#0005", 1.8); o(-6.7, -2.7, 13.4, 5.4, mau, 1.6); o(1.6, -2.2, 2.2, 4.4, "#173b4f", .6);
+    if (loai === "oto") o(-4.8, -2.1, 1.4, 4.2, "#173b4f", .5);
+    if (loai === "cuu_thuong") { o(-4.4, -.6, 4.6, 1.2, "#d42118"); o(-2.700, -2.2, 1.2, 4.4, "#d42118"); }
+    if (loai === "cuu_hoa") { o(-6, -1.300, 7, .6, "#f0f0f0"); o(-6, .7, 7, .6, "#f0f0f0"); for (let j = 0; j < 4; j++) o(-5.5 + j * 1.8, -1.300, .5, 2.6, "#f0f0f0"); }
+  }
+  g.restore();
+}
+function theNutMoPhong(n, e) {
+  const x = BD.viTri[n], con = [tao("h2", {}, x.name || `Nút ${n}`), tao("div", { lop: "mo" }, `${n}, ${x.type}`)];
+  if (MP) {
+    const cho = {}, xanh = x.has_light ? taiLuc(MP.du[MP.xem].den[n], MP.t) : "";
+    for (const [k, h] of Object.entries(trangThaiXe(MP.t).hang)) { const [, v, l] = k.split("|"); if (v === n) cho[l] = (cho[l] || 0) + h.length; }
+    con.push(tao("p", {}, x.has_light ? `Đang xanh: ${[...xanh].map(i => tenLuong(TT.luong[i])).join(", ") || "đang chuyển pha"}` : "Nút này không có đèn"),
+      tao("p", {}, `Xe chờ: ${Object.entries(cho).map(([l, c]) => `${l.endsWith("_phai") ? TEN_HUONG[l.split("_")[0]] + " rẽ phải" : tenLuong(l)} ${c}`).join(", ") || "không có"}`));
+  }
+  moThe(e.clientX, e.clientY, ...con);
+}
+gan("m-chay", async () => {
+  dongThe(); $("m-chay").textContent = "Đang tính…";
+  let du;
+  try { du = await goi("/api/mo-phong", { muc_xe: $("m-muc").value, cach: $("m-cach").value, thoi_gian: +$("m-T").value, tinh_huong: [...$("m-th").querySelectorAll(":checked")].map(x => x.value) }); }
+  finally { $("m-chay").textContent = "Chạy mô phỏng"; }
+  const T = du.T;
+  MP = { du, t: 0, xem: "robot", viTri: {}, huongDen: BD.edges.flatMap(e => [[e.to, e.from], [e.from, e.to]]).filter(([v]) => du.robot.den[v]) };
+  // thanh phát
+  const phat = tao("button", { lop: "nut chinh" }, "Phát"), thanh = tao("input", { type: "range", min: 0, max: T - 1, step: "any", value: 0, "aria-label": "Thời điểm mô phỏng" }), nhan = tao("span", { lop: "mo" });
+  const toc = tao("select", { "aria-label": "Tốc độ" }, [1, 5, 10, 20].map(x => tao("option", { value: x, ...(x === 5 ? { selected: "" } : {}) }, `×${x}`)));
+  const bd = bieuDo([{ ten: "Đèn cố định", mau: "#b8500b", y: du.co_dinh.chuoi }, { ten: "Robot", mau: "#1f5fbf", y: du.robot.chuoi }], { nhanX: "giây", nhanY: "Tổng số xe đang chờ trong khu vực", buocX: 10 });
+  let chay = 0, truoc = null, dong = -1;
+  const nk = du.robot.nhat_ky, than = tao("tbody", {}, nk.map((x, i) => tao("tr", { "data-i": i }, ...[phutGiay(x.t), x.noi.includes("-") ? `đường ${x.noi}` : tenNoi(x.noi), x.tinh_huong, x.thuat_toan, x.hanh_dong.replace(/(Bac|Nam|Dong|Tay)_(thang|trai)/g, tenLuong)].map(c => tao("td", {}, c)))));
+  const khung = tao("div", { lop: "bang", tabindex: 0 }, tao("table", {}, tao("thead", {}, tao("tr", {}, ["Lúc", "Ở đâu", "Robot thấy", "Thuật toán", "Robot làm"].map(c => tao("th", {}, c)))), than));
+  const den = t => {
+    MP.t = Math.min(T - 1, Math.max(0, t)); thanh.value = MP.t; nhan.textContent = `${phutGiay(MP.t)} / ${phutGiay(T)}`; bd.datKim(MP.t / 10);
+    const d = nk.findLastIndex(x => x.t <= MP.t);
+    if (d !== dong) { than.rows[dong]?.classList.remove("dang"); than.rows[dong = d]?.classList.add("dang"); if (than.rows[d]) khung.scrollTop = than.rows[d].offsetTop - khung.clientHeight / 2; }
+    if (cheDo === "mp") veXe();
+  };
+  const dung = () => { cancelAnimationFrame(chay); chay = 0; phat.textContent = "Phát"; };
+  const buoc = luc => {
+    if (!phat.isConnected || cheDo !== "mp") return dung();
+    den(MP.t + Math.min(.1, (luc - (truoc ?? luc)) / 1000) * toc.value); truoc = luc;
+    MP.t >= T - 1 ? dung() : chay = requestAnimationFrame(buoc);
+  };
+  phat.onclick = () => { if (chay) return dung(); if (MP.t >= T - 1) den(0); truoc = null; phat.textContent = "Dừng"; chay = requestAnimationFrame(buoc); };
+  thanh.oninput = () => { const t = +thanh.value; den(t); };
+  than.onclick = e => { const h = e.target.closest("tr"); if (h) den(nk[h.dataset.i].t); };
+  // bảng kết quả
+  const nutXem = [["robot", "Xem robot"], ["co_dinh", "Xem đèn cố định"]].map(([k, chu]) => {
+    const b = tao("button", { lop: "nut", "aria-pressed": k === "robot" }, chu);
+    b.onclick = () => { MP.xem = k; MP.viTri = {}; nutXem.forEach(x => x.setAttribute("aria-pressed", x === b)); veXe(); }; return b;
+  });
+  const a = du.co_dinh.tom_tat, r = du.robot.tom_tat, giam = Math.round((1 - r.cho_trung_binh / a.cho_trung_binh) * 100), uu = x => `chờ ${x.giay_cho} giây, ${x.giay_di == null ? "chưa tới nơi" : `tới sau ${phutGiay(x.giay_di)}`}`;
+  const hang = [["Chờ trung bình mỗi xe (giây)", so(a.cho_trung_binh), so(r.cho_trung_binh)], ["Xe đã tới nơi", `${a.so_xe_toi_noi}/${a.so_xe}`, `${r.so_xe_toi_noi}/${r.so_xe}`],
+    ["Lúc đông nhất có số xe chờ", a.xe_cho_nhieu_nhat, r.xe_cho_nhieu_nhat], ["Nút từng bị ùn tắc", a.so_nut_un_tac, r.so_nut_un_tac], ...a.xe_uu_tien.map((x, i) => [TEN_LOAI[x.loai], uu(x), uu(r.xe_uu_tien[i])])];
+  datKetQua("mp", [tao("div", { lop: "hai-nut" }, nutXem), tao("h2", {}, giam >= 0 ? `Robot giảm ${giam}% thời gian chờ` : `Robot làm tăng ${-giam}% thời gian chờ`), bang(["", "Đèn cố định", "Robot"], hang), bd.khung,
+    du.su_kien.length ? tao("h3", {}, "Sự cố trong kịch bản") : null, ...du.su_kien.map(s => { const p = r.phat_hien.find(x => x.loai === s.loai); return tao("p", {}, `${TEN_LOAI[s.loai]} ở ${s.canh.length ? "đường " + (canhTheo(khoa(...s.canh)).street || s.canh.join("-")) : tenNoi(s.nut)}, từ ${phutGiay(s.bat_dau)} tới ${phutGiay(s.ket_thuc)}${p?.sau != null ? `. Robot phát hiện sau ${p.sau} giây` : ""}.`); }),
+    tao("h3", {}, "Số lần robot gọi từng thuật toán"), cacSo(Object.entries(r.so_lan_goi).map(([k, v]) => [k, so(v)])),
+    tao("p", { lop: "mo" }, "Bấm vào một nút giao để xem đèn và số xe chờ lúc đó. Bấm “Thuật toán” để xem nhật ký robot đã làm gì.")],
+    { dieuKhien: tao("div", { lop: "phat" }, phat, thanh, nhan, toc), khung, cuon: () => { dong = -1; den(MP.t); } }, !hepMan.matches);
+  toanBo(); den(0); phat.click();
+});
+
+// ---------- khởi động ----------
+(async () => {
+  try {
+    hienBang();
+    TT = await goi("/api/thong-tin");
+    for (const [o, nhom] of [["d-tt", "tim_duong"], ["n-tt", "den"], ["b-tt", "bat_dinh"], ["c-tt", "csp"], ["k-tt", "doi_khang"]])
+      $(o).replaceChildren(...TT.thuat_toan[nhom].map(t => { const x = tao("option", { value: t.id }, t.ten + (t.san_sang ? "" : " (chưa có code)")); x.disabled = !t.san_sang; return x; }));
+    const TEN_MAU = { cao_diem: "Giờ cao điểm", deu: "Bốn hướng đều nhau", ket: "Hill Climbing bị kẹt", doi_khang: "Minimax khác Expectimax" };
+    for (const s of document.querySelectorAll(".chon-mau")) s.replaceChildren(...Object.keys(TT.nut_mau).map(k => tao("option", { value: k }, TEN_MAU[k] || k)));
+    $("c-uu").replaceChildren(tao("option", { value: "" }, "Không có"), ...TT.luong.map(l => tao("option", { value: l }, tenLuong(l))));
+    doLuong(); doiBatDinh(); await taiBanDo();
+  } catch (e) { baoLoi(e.message); }
+})();
+</script>
+</body>
+</html>

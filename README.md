@@ -47,10 +47,12 @@ python -m pytest tests   # chạy test
 data/        map_small.json, map_demo.json
 core/        graph.py, traffic_model.py, events.py, simulator.py, agent.py
 algorithms/  mỗi thuật toán một file
-tests/       test case của từng thuật toán, in bảng từng bước
+tests/       test case của từng thuật toán và của phần mô phỏng, in bảng từng bước
 app.py       Flask: /api/... trả JSON
 web/         index.html
 ```
+
+Giao diện có 6 chức năng: Tìm đường (nhóm 1, 2 và LRTA\*), Mô phỏng (cả khu vực, robot so với đèn cố định), Chu kỳ đèn (nhóm 3), Bất định (AND-OR, Sensorless), Xếp pha (nhóm 5), Đối kháng (nhóm 6). Ba nút bên phải bật tắt bảng Cài đặt, Kết quả và Thuật toán (từng bước).
 
 ---
 
@@ -101,15 +103,52 @@ Mọi test case chạy trên `map_small.json` (lưới 3×3) để đối chiế
 | Nhóm | Test case chính | Ca biên |
 | --- | --- | --- |
 | 1. Không thông tin | Tìm tuyến A → I bằng BFS, UCS, IDS; so số nút mở rộng và chi phí | Điểm đầu trùng điểm cuối; chặn hết đường tới I (không có lời giải) |
-| 2. Có thông tin | Tuyến A → I khi cạnh D–E có mật độ cao: A\* và RBFS né, Greedy có thể không | Hai tuyến cùng chi phí, kiểm tra cách phá hòa; chứng minh h admissible |
+| 2. Có thông tin | Tuyến A → I khi các đường vào E có mật độ cao: A\* và RBFS né, Greedy vẫn đi qua E | Hai tuyến cùng chi phí, kiểm tra cách phá hòa; chứng minh h admissible |
 | 3. Cục bộ | Một hướng đông gấp đôi hướng kia, so `waiting_time` của HC, SA, Beam với baseline | Lưu lượng 4 hướng bằng nhau (kết quả gần chia đều); có xe chờ sẵn thì đổi thứ tự pha; điểm xuất phát làm HC kẹt cực trị địa phương |
-| 4. Môi trường phức tạp | AND-OR lập kế hoạch có điều kiện xả hết hàng đợi; Sensorless tìm chuỗi pha xả hết xe dù không quan sát; LRTA\* đổi tuyến khi cạnh E–F bị chặn lúc xe đã tới E | Bị chặn đến mức đích không tới được; ghi bảng H sau mỗi bước LRTA\* |
+| 4. Môi trường phức tạp | AND-OR lập kế hoạch có điều kiện xả hết hàng đợi; Sensorless tìm chuỗi pha xả hết xe dù không quan sát; LRTA\* đổi tuyến khi tới E mới thấy E–F và E–H bị chặn | Bị chặn đến mức đích không tới được; ghi bảng H sau mỗi bước LRTA\* |
 | 5. CSP | Xếp 8 luồng vào 4 pha, ghi miền sau mỗi bước FC; AC-3 trước khi tìm | Chỉ cho 3 pha hoặc lưu lượng quá tải (không có lời giải); xe ưu tiên xuất hiện, Min-conflicts sửa lịch |
 | 6. Đối kháng | Cây sâu 3 tầng, mỗi nút ít nhất 3 nhánh; chỉ ra nhánh bị tỉa | So số nút Minimax và Alpha-Beta; trường hợp Expectimax chọn khác Minimax |
 
 ---
 
-## 5. Phân chia công việc
+Phần mô phỏng (`tests/test_simulator.py`) kiểm tra: không bao giờ có hai luồng cắt nhau cùng xanh, giữa hai pha luôn có 3 giây chuyển, xe chỉ qua khi đèn xanh, không mất xe, chạy lại cho kết quả giống hệt, robot phát hiện tai nạn và xe cứu thương tránh được đường bị chặn.
+
+---
+
+## 5. Mô phỏng và tác tử robot
+
+`core/simulator.py` cho xe chạy trên cả bản đồ theo từng giây. Cùng một dòng xe được chạy hai lần, một lần với đèn cố định và một lần với robot. `core/agent.py` chọn thuật toán theo tình huống:
+
+| Robot thấy | Thuật toán | Robot làm |
+| --- | --- | --- |
+| Bình thường | Hill Climbing, hoặc Alpha-Beta (chọn trên giao diện) | Tính lại thời gian xanh và thứ tự pha sau mỗi chu kỳ, hoặc chọn lại pha mỗi 10 giây |
+| Xe cứu thương, cứu hỏa còn 15 giây nữa tới đèn | Min-conflicts | Xếp luồng của xe ưu tiên vào P1 và bật xanh ngay |
+| Camera hỏng | Sensorless | Bật chuỗi pha chắc chắn xả hết xe dù không đếm được |
+| Xe đứng yên quá 30 giây giữa đường | Luật phân loại, sau đó A\* | Kết luận tai nạn hoặc đỗ trái phép, báo các xe đổi tuyến |
+| Một luồng có từ 12 xe chờ | | Ghi nhận ùn tắc |
+
+Các thuật toán còn lại chạy riêng trên từng tab để so sánh.
+
+Kết quả 10 phút, có xe cứu thương và tai nạn, seed 1 (chạy lại bằng `python tests/test_simulator.py`):
+
+| Lượng xe | Đèn cố định | Robot, Hill Climbing | Robot, Alpha-Beta |
+| --- | --- | --- | --- |
+| Thưa (277 xe) | chờ 104,2 giây/xe | 38,0 | 19,6 |
+| Vừa (600 xe) | 109,7 | 39,1 | 24,3 |
+| Đông (919 xe) | 113,6 | 42,0 | 27,6 |
+
+Giả định của mô phỏng:
+
+- Số làn, tốc độ, mật độ nền và lượng xe là số liệu giả định, không phải đo thực tế.
+- Mỗi luồng xả 0,5 xe/giây khi xanh; rẽ phải đi tự do; xe thường nhường đường nên xe ưu tiên đứng đầu hàng, nhưng vẫn chờ đèn xanh.
+- Xe đã vào đường trước khi có tai nạn thì vẫn đi hết đường đó.
+- Thời gian chờ trung bình tính cả những xe chưa tới nơi khi hết giờ.
+
+Trên bản đồ lớn, IDS và RBFS được nhớ thêm các nút đã tới để không bị bùng nổ số nút (tham số `nho`). `nho=False` là bản đúng như sách, dùng cho bản đồ 3×3.
+
+---
+
+## 6. Phân chia công việc
 
 | | Lê Huy Phát (24110118) | Mai Viết Thành (24110129) | Nguyễn Huỳnh Minh Tuyết (24110144) |
 | --- | --- | --- | --- |

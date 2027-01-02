@@ -57,6 +57,8 @@ def nut_giao_mau(kieu: str = "cao_diem") -> NutGiao:
     if kieu == "ket":          # Hill Climbing kẹt ở cực trị địa phương, SA thoát được
         return NutGiao("ket", dict(zip(LUONG, (0.05, 0.07, 0.03, 0.04, 0.04, 0.23, 0.09, 0.06))),
                        dict(zip(LUONG, (36, 16, 8, 0, 35, 2, 37, 13))))
+    if kieu == "doi_khang":    # Minimax và Expectimax chọn hai pha khác nhau
+        return NutGiao("doi_khang", nut_giao_mau().luu_luong, dict(zip(LUONG, (1, 3, 7, 3, 0, 6, 5, 4))))
     return NutGiao("cao_diem", {
         "Bac_thang": 0.15, "Bac_trai": 0.05, "Nam_thang": 0.13, "Nam_trai": 0.04,
         "Dong_thang": 0.10, "Dong_trai": 0.03, "Tay_thang": 0.08, "Tay_trai": 0.03,
