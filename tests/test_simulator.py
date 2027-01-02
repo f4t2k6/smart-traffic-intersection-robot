@@ -87,6 +87,24 @@ def test_xe_cuu_thuong_tranh_tai_nan_va_duoc_uu_tien():
     assert {"Min-conflicts", "A*"} <= {x["thuat_toan"] for x in kq["robot"]["nhat_ky"]}
 
 
+def test_xe_khac_nhuong_duong_va_den_duoc_chinh_lai():
+    for cach in ("hill_climbing", "alpha_beta"):
+        kq = chay(cach=cach, tinh_huong=("cuu_thuong",))["robot"]
+        assert kq["tom_tat"]["so_xe_nhuong"] > 0
+        xep = [(x["t"], x["noi"]) for x in kq["nhat_ky"] if x["thuat_toan"] == "Min-conflicts"]
+        chinh = [(x["t"], x["noi"]) for x in kq["nhat_ky"] if x["tinh_huong"] == "xe ưu tiên đã qua"]
+        assert chinh and all(any(n == noi and t0 < t for t0, n in xep) for t, noi in chinh)
+
+
+def test_xe_bi_vuot_thi_toi_cham_hon():
+    g = DoThi.doc("map_small")
+    def toi(co_cuu_thuong):
+        xe = [Xe("xe_may", 0, "A", "C")] + ([Xe("cuu_thuong", 2, "A", "C")] if co_cuu_thuong else [])
+        MoPhong(copy.deepcopy(g), DenCoDinh(copy.deepcopy(g)), xe, (), 300).chay()
+        return xe[0].chang[0][3]
+    assert toi(True) == toi(False) + 4
+
+
 def test_camera_hong_dung_sensorless():
     kq = chay(tinh_huong=("camera_hong",))
     assert "Sensorless" in kq["robot"]["tom_tat"]["so_lan_goi"]
@@ -99,6 +117,25 @@ def test_xe_thuong_gap_duong_chan_tu_doi_tuyen():
     tuyen = DenCoDinh(copy.deepcopy(g)).tim_duong("A", "I")
     MoPhong(copy.deepcopy(g), DenCoDinh(copy.deepcopy(g)), [xe], [SuKien("tai_nan", 1, 900, (tuyen[2], tuyen[3]))], 900).chay()
     assert xe.xong is not None and [c[0] for c in xe.chang] != tuyen[:-1]
+
+
+def test_chan_duong_giua_chung():
+    """Chặn lúc giây 120: trước đó không đổi gì, sau đó không xe nào vào đường này cho tới khi mở lại."""
+    thuong = chay()
+    dem = {}
+    for _, chang in thuong["robot"]["xe"]:
+        for c in chang:
+            if c[2] >= 120:
+                dem[c[0], c[1]] = dem.get((c[0], c[1]), 0) + 1
+    u, v = max(sorted(dem), key=dem.get)
+    kq = chay(chan=[(u, v, 120, 180)])
+    for cach in ("co_dinh", "robot"):
+        truoc = lambda k: [c[:4] for _, ch in k[cach]["xe"] for c in ch if c[2] < 120]
+        assert truoc(kq) == truoc(thuong)
+        vao = [c[2] for _, ch in kq[cach]["xe"] for c in ch if {c[0], c[1]} == {u, v}]
+        assert not [t for t in vao if 120 <= t < 180] and [t for t in vao if t >= 180]
+    p = [x for x in kq["robot"]["tom_tat"]["phat_hien"] if x["loai"] == "chan_duong"][0]
+    assert p["sau"] <= 5 and p["so_xe_doi"] > 0
 
 
 def test_robot_bo_qua_pha_khong_co_xe():

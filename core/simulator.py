@@ -1,7 +1,7 @@
 """Mô phỏng cả mạng lưới theo từng giây: xe chạy trên đường, xếp hàng ở nút giao, đi khi đèn xanh.
 
-Giả định: mỗi luồng xả 0,5 xe/giây khi xanh; rẽ phải đi tự do; xe thường nhường đường nên xe ưu tiên
-đứng đầu hàng nhưng vẫn chờ đèn xanh; xe đã vào đường trước khi có tai nạn thì vẫn đi hết đường đó.
+Giả định: mỗi luồng xả 0,5 xe/giây khi xanh; rẽ phải đi tự do; xe thường phải nhường đường: xe đang chạy
+bị xe ưu tiên vượt thì tấp vào lề mất 4 giây, xe đang chờ dạt sang bên để xe ưu tiên lên đầu hàng (vẫn chờ đèn xanh); xe đã vào đường trước khi có tai nạn thì vẫn đi hết đường đó.
 """
 import copy
 import heapq
@@ -15,7 +15,9 @@ from core.traffic_model import DOI_DIEN, LUONG, LUU_LUONG_BAO_HOA, MAT_PHA
 MUC_XE = {"thua": 0.5, "vua": 1.0, "dong": 1.5}     # số xe vào mạng lưới mỗi giây
 TINH_HUONG = ("cuu_thuong", "cuu_hoa", "tai_nan", "do_trai_phep", "camera_hong", "tang_xe")
 BEN_TRAI = {"Bac": "Dong", "Nam": "Tay", "Dong": "Nam", "Tay": "Bac"}    # từ hướng này vào, rẽ trái thì ra hướng nào
+CHAN_HAN = ("tai_nan", "chan_duong")     # sự cố làm đường không đi được nữa
 CHIEU_DAI_XE = 7          # mét đường một xe chiếm khi xếp hàng
+GIAY_NHUONG = 4           # giây một xe mất đi khi tấp vào lề nhường xe ưu tiên
 NHIN_TRUOC = 15           # xe ưu tiên còn 15 giây nữa tới đèn thì robot bắt đầu dọn đường
 SO = {l: str(i) for i, l in enumerate(LUONG)}
 
@@ -42,6 +44,7 @@ class Xe:
         self.loai, self.sinh, self.dau, self.dich = loai, sinh, dau, dich
         self.uu_tien = loai in ("cuu_thuong", "cuu_hoa")
         self.tuyen, self.i = None, 0        # xe đang trên đường tuyen[i] -> tuyen[i + 1]
+        self.da_nhuong = False              # đã từng nhường đường cho xe ưu tiên
         self.chang = []                     # [từ, đến, giây vào, giây tới cuối đường, giây rời đi, luồng]
         self.xong = None
 
@@ -117,6 +120,18 @@ class MoPhong:
         x.chang.append([u, v, t, toi, None, ""])
         self.stt += 1                       # tới cùng giây thì xe vào đường trước xếp hàng trước
         heapq.heappush(self.sap_toi, (toi, self.stt, x))
+        if x.uu_tien:
+            self.nhuong_duong(u, v, toi)
+
+    def nhuong_duong(self, u, v, toi):
+        """Các xe cùng chiều sẽ bị xe ưu tiên vượt thì tấp vào lề, nên tới cuối đường trễ hơn."""
+        for i, (gio, stt, k) in enumerate(self.sap_toi):
+            if k.uu_tien or k.chang[-1][:2] != [u, v] or gio < toi:
+                continue
+            k.chang[-1][3] = gio + GIAY_NHUONG
+            k.da_nhuong = True
+            self.sap_toi[i] = (gio + GIAY_NHUONG, stt, k)
+        heapq.heapify(self.sap_toi)
 
     def roi_duong(self, x, t):
         c = x.chang[-1]
@@ -143,7 +158,12 @@ class MoPhong:
         l = luong_cua(self.that, u, v, x.tuyen[x.i + 2])
         x.chang[-1][5] = l
         h = self.hang[v].setdefault(l, deque())
-        h.appendleft(x) if x.uu_tien else h.append(x)
+        if x.uu_tien:
+            for k in h:
+                k.da_nhuong = True
+            h.appendleft(x)
+        else:
+            h.append(x)
         if v in self.den and l in SO:
             self.dem_den[v][l] += 1
 
@@ -192,14 +212,15 @@ class MoPhong:
             if not s.canh:
                 continue
             if t == s.bat_dau:
-                if s.loai == "tai_nan":
+                if s.loai in CHAN_HAN:
                     self.that.chan(*s.canh)
                 else:
                     self.hep.add(frozenset(s.canh))
                     self.cap_nhat_mat_do(*s.canh)
             elif t == s.ket_thuc:
-                self.that.chan(*s.canh, False)
-                self.robot.ban_do.chan(*s.canh, False)
+                if not any(k.loai in CHAN_HAN and set(k.canh) == set(s.canh) and k.dang_xay_ra(t) for k in self.su_kien):
+                    self.that.chan(*s.canh, False)         # còn sự cố khác trên đường này thì chưa mở
+                    self.robot.ban_do.chan(*s.canh, False)
                 self.hep.discard(frozenset(s.canh))
                 self.cap_nhat_mat_do(*s.canh)
                 self.nho_duong.clear()
@@ -210,16 +231,16 @@ class MoPhong:
         self.nut_un_tac |= {v for v, h in hang.items() if luong_un_tac(h)}
         for loai, canh in self.robot.giam_sat(t, anh, hang):
             for s in self.su_kien:
-                if s.canh == canh:
-                    s.da_biet = t
+                if s.canh == canh and s.dang_xay_ra(t) and not s.da_biet:
+                    s.da_biet, vua_biet = t, s
             self.nho_duong.clear()
-            if loai == "tai_nan":
+            if loai in CHAN_HAN:
                 self.robot.ban_do.chan(*canh)
                 for x in self.xe:           # báo cho các xe sắp đi qua đường này
                     if x.chang and x.xong is None:
                         con = x.tuyen[x.i + 1:]
                         if any({a, b} == set(canh) for a, b in zip(con, con[1:])) and x.chang[-1][3] > t:
-                            self.doi_tuyen(x, t, con[0])
+                            vua_biet.so_xe_doi += self.doi_tuyen(x, t, con[0])
         if self.robot.ten != "co_dinh" and t % 30 == 0:       # robot biết mật độ đo được, đèn cố định thì không
             for (u, v) in self.tren:
                 self.robot.ban_do.dat_mat_do(u, v, self.that.canh(u, v)["density"])
@@ -248,6 +269,8 @@ class MoPhong:
         if x and (x.xong is not None or x.chang[-1][1] != v):      # xe ưu tiên đã qua, trả đèn về bình thường
             d.giu_cho = None
             d.het = min(d.het, t + 2) if d.xanh else d.het
+            d.sap.clear()                                          # kế hoạch cũ không còn hợp, tính lại theo số xe lúc này
+            self.robot.het_uu_tien(v)
         if t < d.het:
             return
         if not d.sap:
@@ -298,10 +321,11 @@ class MoPhong:
                 "so_xe": len(thuong), "so_xe_toi_noi": len(xong),
                 "cho_trung_binh": round(sum(x.cho(T) for x in thuong) / max(1, len(thuong)), 1),
                 "xe_cho_nhieu_nhat": max(self.chuoi), "so_nut_un_tac": len(self.nut_un_tac),
-                "so_lan_goi": self.robot.so_lan_goi,
+                "so_lan_goi": self.robot.so_lan_goi, "so_xe_nhuong": sum(x.da_nhuong for x in self.xe),
                 "xe_uu_tien": [{"loai": x.loai, "dau": x.dau, "dich": x.dich, "xuat_phat": x.sinh, "giay_cho": x.cho(T),
                                 "giay_di": None if x.xong is None else x.xong - x.sinh} for x in self.xe if x.uu_tien],
-                "phat_hien": [{"loai": s.loai, "canh": list(s.canh), "sau": s.da_biet - s.bat_dau if s.da_biet else None}
+                "phat_hien": [{"loai": s.loai, "canh": list(s.canh), "bat_dau": s.bat_dau,
+                               "sau": s.da_biet - s.bat_dau if s.da_biet else None, "so_xe_doi": s.so_xe_doi}
                               for s in self.su_kien if s.canh],
             },
             "xe": [[x.loai, x.chang] for x in self.xe if x.chang],
@@ -348,12 +372,14 @@ def kich_ban(do_thi, diem, T, tinh_huong):
     return xe, su_kien
 
 
-def so_sanh(do_thi, diem, muc_xe="vua", T=600, seed=1, tinh_huong=("cuu_thuong", "tai_nan"), cach="hill_climbing"):
-    """Chạy cùng một kịch bản hai lần: đèn cố định và robot."""
+def so_sanh(do_thi, diem, muc_xe="vua", T=600, seed=1, tinh_huong=("cuu_thuong", "tai_nan"), cach="hill_climbing", chan=()):
+    """Chạy cùng một kịch bản hai lần: đèn cố định và robot.
+    chan: [(u, v, giây chặn, giây mở lại)], đường người dùng chặn giữa chừng. Cùng seed nên mọi thứ trước giây chặn giữ nguyên."""
     ra = {}
     for ten in ("co_dinh", "robot"):
         that, biet = copy.deepcopy(do_thi), copy.deepcopy(do_thi)
         uu_tien, su_kien = kich_ban(do_thi, diem, T, tinh_huong)
+        su_kien += [SuKien("chan_duong", tu, den, (u, v)) for u, v, tu, den in chan]
         bo = DenCoDinh(biet) if ten == "co_dinh" else RobotDieuPhoi(biet, cach)
         ra[ten] = MoPhong(that, bo, tao_xe(do_thi, muc_xe, T, seed, "tang_xe" in tinh_huong) + uu_tien, su_kien, T).chay()
     ra["su_kien"] = [{"loai": s.loai, "bat_dau": s.bat_dau, "ket_thuc": s.ket_thuc, "canh": list(s.canh), "nut": s.nut} for s in su_kien]

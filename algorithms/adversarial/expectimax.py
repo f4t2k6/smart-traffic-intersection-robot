@@ -27,7 +27,7 @@ def expectimax(nut=None, do_sau=3):
             ghi(steps, duong, "MAX", tot, f"chọn {chon}")
             return tot, chon
         tong, phep_tinh = 0, []
-        for ten, moi in nuoc_dong_xe(s):
+        for ten, moi in nuoc_dong_xe(s, nut):
             c = tao_nut(ten, "MAX", moi)
             c["xac_suat"] = round(p[ten], 2)
             n["con"].append(c)

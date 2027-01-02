@@ -23,6 +23,14 @@ def test_luat_choi():
     assert diem((3,) + (0,) * 7) == -(13 + 15 + 17)                      # 3 xe chờ 13, 15, 17 giây
 
 
+def test_nga_ba_khong_don_xe_vao_huong_khong_co():
+    nut = NutGiao("nga_3", {**dict.fromkeys(LUONG, 0.05), "Bac_thang": 0, "Nam_thang": 0, "Nam_trai": 0}, dict.fromkeys(LUONG, 0))
+    nuoc = dict(nuoc_dong_xe((0,) * 8, nut))
+    assert sorted(nuoc) == ["Bac", "Dong", "Tay"] and nuoc["Bac"] == (0, 4, 0, 0, 0, 0, 0, 0)
+    for f in (minimax, alpha_beta, expectimax):
+        assert f(nut, 2)["result"]["pha"] in ("P1", "P2", "P3", "P4")
+
+
 def test_minimax_do_sau_1_la_tham_lam():
     diem_pha = {p: diem(s) for p, s in nuoc_robot(tuple(NUT.hang_doi[l] for l in LUONG))}
     kq = minimax(NUT, 1)["result"]

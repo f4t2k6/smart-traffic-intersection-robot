@@ -32,13 +32,24 @@ def nuoc_robot(s):
     return out
 
 
-def nuoc_dong_xe(s):
-    """(hướng bị dồn xe, trạng thái mới), xếp theo tên hướng."""
+def huong_co_xe(nut):
+    """Các hướng có xe tới. Ngã 3 thiếu một hướng nên không thể dồn xe vào hướng đó."""
+    if nut is None:
+        return sorted(HUONG)
+    return [h for h in sorted(HUONG) if nut.luu_luong[f"{h}_thang"] + nut.luu_luong[f"{h}_trai"] > 0] or sorted(HUONG)
+
+
+def nuoc_dong_xe(s, nut=None):
+    """(hướng bị dồn xe, trạng thái mới), xếp theo tên hướng. Hướng chỉ có một luồng thì cả 4 xe vào luồng đó."""
     out = []
-    for h in sorted(HUONG):
-        moi = list(s)
-        moi[VI_TRI[f"{h}_thang"]] += DON_THANG
-        moi[VI_TRI[f"{h}_trai"]] += DON_TRAI
+    for h in huong_co_xe(nut):
+        moi, thang, trai = list(s), f"{h}_thang", f"{h}_trai"
+        co_thang, co_trai = (True, True) if nut is None else (nut.luu_luong[thang] > 0, nut.luu_luong[trai] > 0)
+        if co_thang == co_trai:
+            moi[VI_TRI[thang]] += DON_THANG
+            moi[VI_TRI[trai]] += DON_TRAI
+        else:
+            moi[VI_TRI[thang if co_thang else trai]] += DON_THANG + DON_TRAI
         out.append((h, tuple(moi)))
     return out
 
@@ -46,7 +57,9 @@ def nuoc_dong_xe(s):
 def xac_suat_huong(nut):
     """Hướng nào đông xe đến hơn thì dễ bị dồn xe hơn (dùng cho Expectimax)."""
     tong = sum(nut.luu_luong.values())
-    return {h: (nut.luu_luong[f"{h}_thang"] + nut.luu_luong[f"{h}_trai"]) / tong for h in sorted(HUONG)}
+    if tong == 0:
+        return {h: 1 / len(HUONG) for h in sorted(HUONG)}
+    return {h: (nut.luu_luong[f"{h}_thang"] + nut.luu_luong[f"{h}_trai"]) / tong for h in huong_co_xe(nut)}
 
 
 def diem(s):

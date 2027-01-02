@@ -22,7 +22,7 @@ PHA_CO_DINH = phuong_an_co_dinh()["pha"]
 XANH_LUOT = 10            # Alpha-Beta và Sensorless quyết định từng lượt 10 giây
 XE_TOI_DA_KHI_MU = 10     # camera hỏng: giả sử mỗi luồng có nhiều nhất 10 xe chờ
 TEN_CACH = {"hill_climbing": "Hill Climbing", "alpha_beta": "Alpha-Beta"}
-TEN_SU_CO = {"tai_nan": "tai nạn", "do_trai_phep": "xe đỗ trái phép"}
+TEN_SU_CO = {"tai_nan": "tai nạn", "do_trai_phep": "xe đỗ trái phép", "chan_duong": "đường bị chặn"}
 
 
 class DenCoDinh:
@@ -41,6 +41,9 @@ class DenCoDinh:
 
     def pha_uu_tien(self, v, t, luong):
         return None
+
+    def het_uu_tien(self, v):
+        pass
 
     def giam_sat(self, t, anh, hang):
         return []
@@ -63,6 +66,7 @@ class RobotDieuPhoi(DenCoDinh):
         self.trang_thai = {}                # nút -> (g, thứ tự pha) của lần tối ưu trước
         self.lan_xanh = {}                  # nút -> {pha: lần cuối được xanh}
         self.dang_un_tac, self.nho_uu_tien = set(), {}
+        self.vua_uu_tien = set()            # nút vừa có xe ưu tiên đi qua, cần chỉnh đèn lại
         self.ghi(0, "mọi nút", "bình thường", TEN_CACH[cach], "đo số xe rồi tính lại đèn sau mỗi chu kỳ" if cach == "hill_climbing"
                  else "cứ 10 giây chọn lại pha cần xanh nhất")
 
@@ -91,8 +95,9 @@ class RobotDieuPhoi(DenCoDinh):
             loai = phan_loai_xe_dung(a)
             if loai:
                 u, v = a["canh"]
-                viec = "báo chặn đường, xe đi qua đây được đổi tuyến" if loai == "tai_nan" else "báo đường hẹp, xe mới tránh đường này"
-                self.ghi(t, f"{u}-{v}", TEN_SU_CO[loai], "A*", f"xe đứng yên {a['giay_dung']} giây: {viec}")
+                viec = "báo đường hẹp, xe mới tránh đường này" if loai == "do_trai_phep" else "báo chặn đường, xe đi qua đây được đổi tuyến"
+                thay = "thấy rào chắn" if loai == "chan_duong" else f"xe đứng yên {a['giay_dung']} giây"
+                self.ghi(t, f"{u}-{v}", TEN_SU_CO[loai], "A*", f"{thay}: {viec}")
                 ra.append((loai, a["canh"]))
         return ra
 
@@ -100,6 +105,7 @@ class RobotDieuPhoi(DenCoDinh):
     def ke_hoach_den(self, v, t, hang, den, co_luong):
         """Trả về [(các luồng xanh, số giây)]. hang = None khi camera hỏng."""
         pha_co = [p for p in PHA if co_luong & set(PHA_CO_DINH[p])]
+        vua, _ = v in self.vua_uu_tien, self.vua_uu_tien.discard(v)
         if hang is None:
             self.dem("Sensorless")
             kq = sensorless(tuple(None if p in pha_co else 0 for p in PHA), XE_TOI_DA_KHI_MU, XANH_LUOT // 2)
@@ -110,14 +116,17 @@ class RobotDieuPhoi(DenCoDinh):
         co_xe = [p for p in pha_co if any(hang[l] or nut.luu_luong[l] > 0.002 for l in PHA_CO_DINH[p])]
         if not co_xe:
             return [(PHA_CO_DINH[pha_co[0]], XANH_LUOT)]
-        if self.ten == "alpha_beta":
+        if self.ten == "alpha_beta" and not vua:
             return self.chon_mot_pha(v, t, nut, co_xe)
         s = self.trang_thai.get(v)
         self.dem("Hill Climbing")
         r = hill_climbing(nut, dau=s, max_buoc=40)["result"]
         self.trang_thai[v] = (tuple(r["xanh"][p] for p in PHA), tuple(r["thu_tu"]))
         ra = [(PHA_CO_DINH[p], r["xanh"][p]) for p in r["thu_tu"] if p in co_xe]
-        if s and self.trang_thai[v] != s and v in self.dang_un_tac:
+        if vua:
+            self.ghi(t, v, "xe ưu tiên đã qua", "Hill Climbing", "chỉnh đèn lại để giải tỏa xe đã nhường: "
+                     + ", ".join(f"{p} {r['xanh'][p]}s" for p in r["thu_tu"] if p in co_xe))
+        elif s and self.trang_thai[v] != s and v in self.dang_un_tac:
             self.ghi(t, v, "mật độ thay đổi", "Hill Climbing",
                      "đèn mới " + ", ".join(f"{p} {r['xanh'][p]}s" for p in r["thu_tu"] if p in co_xe))
         return ra
@@ -136,8 +145,12 @@ class RobotDieuPhoi(DenCoDinh):
         lan[chon] = t + XANH_LUOT
         return [(PHA_CO_DINH[chon], XANH_LUOT)]
 
+    def het_uu_tien(self, v):
+        self.vua_uu_tien.add(v)
+
     def pha_uu_tien(self, v, t, luong):
-        """Các luồng được xanh cùng xe ưu tiên."""
+        """Xe ưu tiên tới gần: CSP xếp pha có luồng của xe này, trả về các luồng được xanh cùng nó.
+        Xe qua rồi thì ke_hoach_den chạy Hill Climbing để chỉnh đèn lại."""
         if luong not in self.nho_uu_tien:
             self.dem("Min-conflicts")
             gan = min_conflicts(4, (luong,))["result"]["phuong_an"]

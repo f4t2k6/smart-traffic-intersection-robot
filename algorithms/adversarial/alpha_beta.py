@@ -15,7 +15,7 @@ def alpha_beta(nut=None, do_sau=3):
             return n["gia_tri"], None
         la_max = n["loai"] == "MAX"
         tot, chon, tia = None, None, []
-        for ten, moi in (nuoc_robot(s) if la_max else nuoc_dong_xe(s)):
+        for ten, moi in (nuoc_robot(s) if la_max else nuoc_dong_xe(s, nut)):
             c = tao_nut(ten, "MIN" if la_max else "MAX", moi)
             n["con"].append(c)
             if alpha >= beta:

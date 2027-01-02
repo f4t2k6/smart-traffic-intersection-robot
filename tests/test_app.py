@@ -58,5 +58,7 @@ def test_mo_phong():
     assert ma == 200 and kq["robot"]["tom_tat"]["so_xe"] == kq["co_dinh"]["tom_tat"]["so_xe"]
     assert goi("/api/mo-phong", tinh_huong=["dong_dat"])[0] == 400
     assert goi("/api/mo-phong", thoi_gian=5000)[0] == 400
+    assert goi("/api/mo-phong", muc_xe="thua", thoi_gian=300, chan=[["N031", "N032", 60, None]])[0] == 200
+    assert goi("/api/mo-phong", chan=[["N031", "khong_co", 60, None]])[0] == 400
     assert goi("/api/bat-dinh", thuat_toan="and_or", hang_doi=[1, 2, None, 0])[0] == 400
     assert goi("/api/bat-dinh", thuat_toan="sensorless", hang_doi=[1, 2, None, 0])[0] == 200

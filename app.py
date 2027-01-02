@@ -222,7 +222,8 @@ def api_bat_dinh():
 
 @app.post("/api/mo-phong")
 def api_mo_phong():
-    """{muc_xe?, thoi_gian?: 300..900 giây, cach?, tinh_huong?: [...], seed?} -> chạy đèn cố định và robot trên cùng kịch bản."""
+    """{muc_xe?, thoi_gian?: 300..900 giây, cach?, tinh_huong?: [...], seed?,
+    chan?: [[u, v, giây chặn, giây mở lại hoặc null]]} -> chạy đèn cố định và robot trên cùng kịch bản."""
     d = doc_json()
     muc, cach, th = d.get("muc_xe", "vua"), d.get("cach", "hill_climbing"), d.get("tinh_huong") or []
     if muc not in MUC_XE or cach not in TEN_CACH:
@@ -230,7 +231,13 @@ def api_mo_phong():
     if not isinstance(th, list) or any(x not in TINH_HUONG for x in th):
         raise LoiDauVao("Tình huống không hợp lệ")
     T, seed = int(doc_so(d.get("thoi_gian", 600), "Thời gian", 300, 900)), int(doc_so(d.get("seed", 1), "Seed", 0, 10 ** 6))
-    return jsonify(so_sanh(DoThi.doc("map_demo"), DIEM_DEMO, muc, T, seed, tuple(th), cach))
+    do_thi, chan = DoThi.doc("map_demo"), []
+    for x in d.get("chan") or []:
+        if not isinstance(x, list) or len(x) != 4 or not isinstance(x[0], str) or x[1] not in do_thi._ke.get(x[0], ()):
+            raise LoiDauVao("Đường bị chặn không hợp lệ")
+        tu = int(doc_so(x[2], "Giây chặn đường", 1, T))
+        chan.append((x[0], x[1], tu, T if x[3] is None else int(doc_so(x[3], "Giây mở lại đường", tu + 1, T))))
+    return jsonify(so_sanh(do_thi, DIEM_DEMO, muc, T, seed, tuple(th), cach, chan))
 
 
 if __name__ == "__main__":

@@ -52,7 +52,7 @@ app.py       Flask: /api/... trả JSON
 web/         index.html
 ```
 
-Giao diện có 6 chức năng: Tìm đường (nhóm 1, 2 và LRTA\*), Mô phỏng (cả khu vực, robot so với đèn cố định), Chu kỳ đèn (nhóm 3), Bất định (AND-OR, Sensorless), Xếp pha (nhóm 5), Đối kháng (nhóm 6). Ba nút bên phải bật tắt bảng Cài đặt, Kết quả và Thuật toán (từng bước).
+Màn hình chính là bản đồ, chọn Tìm đường (nhóm 1, 2 và LRTA\*) hoặc Cho xe chạy (mô phỏng cả khu vực, robot so với đèn cố định). Bấm thẳng vào một ngã tư trên bản đồ để mở nút đó: Chỉnh đèn (nhóm 3), Xếp pha (nhóm 5), Đoán dòng xe (nhóm 6), Thiếu thông tin (AND-OR, Sensorless). Khi xe đang chạy, bấm vào một con đường để chặn nó ngay lúc đó (robot báo các xe đổi đường), hoặc bấm vào ngã tư rồi chọn Xem trực tiếp để thấy ngã tư phóng to chạy cùng giây với bản đồ. Chỗ đang có sự kiện (tai nạn, đường bị chặn, xe ưu tiên, camera hỏng, ùn tắc, đỗ trái phép) có ghim; bấm một dòng nhật ký thì bản đồ tới đúng chỗ đó. Số xe của nút lấy từ mô phỏng nếu đang cho xe chạy, không thì ước lượng từ mật độ và số làn của đường. Ba nút bên phải bật tắt bảng Cài đặt, Kết quả và Thuật toán (từng bước).
 
 ---
 
@@ -111,7 +111,7 @@ Mọi test case chạy trên `map_small.json` (lưới 3×3) để đối chiế
 
 ---
 
-Phần mô phỏng (`tests/test_simulator.py`) kiểm tra: không bao giờ có hai luồng cắt nhau cùng xanh, giữa hai pha luôn có 3 giây chuyển, xe chỉ qua khi đèn xanh, không mất xe, chạy lại cho kết quả giống hệt, robot phát hiện tai nạn và xe cứu thương tránh được đường bị chặn.
+Phần mô phỏng (`tests/test_simulator.py`) kiểm tra: không bao giờ có hai luồng cắt nhau cùng xanh, giữa hai pha luôn có 3 giây chuyển, xe chỉ qua khi đèn xanh, không mất xe, chạy lại cho kết quả giống hệt, robot phát hiện tai nạn và xe cứu thương tránh được đường bị chặn, chặn đường giữa chừng thì không xe nào vào đường đó cho tới khi mở lại và mọi thứ trước lúc chặn giữ nguyên.
 
 ---
 
@@ -122,25 +122,26 @@ Phần mô phỏng (`tests/test_simulator.py`) kiểm tra: không bao giờ có 
 | Robot thấy | Thuật toán | Robot làm |
 | --- | --- | --- |
 | Bình thường | Hill Climbing, hoặc Alpha-Beta (chọn trên giao diện) | Tính lại thời gian xanh và thứ tự pha sau mỗi chu kỳ, hoặc chọn lại pha mỗi 10 giây |
-| Xe cứu thương, cứu hỏa còn 15 giây nữa tới đèn | Min-conflicts | Xếp luồng của xe ưu tiên vào P1 và bật xanh ngay |
+| Xe cứu thương, cứu hỏa còn 15 giây nữa tới đèn | Min-conflicts | Xếp luồng của xe ưu tiên vào P1 và bật xanh ngay, các xe khác dạt sang nhường đường |
+| Xe ưu tiên vừa qua nút | Hill Climbing (kể cả khi đang dùng Alpha-Beta) | Bỏ kế hoạch cũ, chỉnh đèn lại theo số xe lúc đó để giải tỏa các xe đã nhường |
 | Camera hỏng | Sensorless | Bật chuỗi pha chắc chắn xả hết xe dù không đếm được |
 | Xe đứng yên quá 30 giây giữa đường | Luật phân loại, sau đó A\* | Kết luận tai nạn hoặc đỗ trái phép, báo các xe đổi tuyến |
 | Một luồng có từ 12 xe chờ | | Ghi nhận ùn tắc |
 
-Các thuật toán còn lại chạy riêng trên từng tab để so sánh.
+Các thuật toán còn lại chạy riêng khi bấm vào từng nút giao để so sánh.
 
 Kết quả 10 phút, có xe cứu thương và tai nạn, seed 1 (chạy lại bằng `python tests/test_simulator.py`):
 
 | Lượng xe | Đèn cố định | Robot, Hill Climbing | Robot, Alpha-Beta |
 | --- | --- | --- | --- |
-| Thưa (277 xe) | chờ 104,2 giây/xe | 38,0 | 19,6 |
-| Vừa (600 xe) | 109,7 | 39,1 | 24,3 |
-| Đông (919 xe) | 113,6 | 42,0 | 27,6 |
+| Thưa (277 xe) | chờ 104,2 giây/xe | 37,6 | 21,8 |
+| Vừa (600 xe) | 109,6 | 39,4 | 26,1 |
+| Đông (919 xe) | 113,6 | 42,3 | 29,3 |
 
 Giả định của mô phỏng:
 
 - Số làn, tốc độ, mật độ nền và lượng xe là số liệu giả định, không phải đo thực tế.
-- Mỗi luồng xả 0,5 xe/giây khi xanh; rẽ phải đi tự do; xe thường nhường đường nên xe ưu tiên đứng đầu hàng, nhưng vẫn chờ đèn xanh.
+- Mỗi luồng xả 0,5 xe/giây khi xanh; rẽ phải đi tự do; xe thường phải nhường xe ưu tiên: xe đang chạy bị vượt thì tấp vào lề mất 4 giây, xe đang chờ dạt sang bên để xe ưu tiên lên đầu hàng. Xe ưu tiên vẫn chờ đèn xanh.
 - Xe đã vào đường trước khi có tai nạn thì vẫn đi hết đường đó.
 - Thời gian chờ trung bình tính cả những xe chưa tới nơi khi hết giờ.
 
