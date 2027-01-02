@@ -1,19 +1,20 @@
 import time
 from collections import deque
 
-from core.traffic_model import phase_csp
+from core.traffic_model import phase_csp, CHU_KY
 
 
-def ac3(so_pha=4, uu_tien=()):
+def ac3(so_pha=4, uu_tien=(), nut=None, chu_ky=CHU_KY):
+    """Chỉ xét ràng buộc hai ngôi; tổng thời gian xanh (ràng buộc toàn cục) do backtracking kiểm tra."""
     bat_dau = time.perf_counter()
-    bien, mien, lang_gieng = phase_csp(so_pha, uu_tien)
+    bien, mien, lang_gieng, thoa = phase_csp(so_pha, uu_tien, nut, chu_ky)
     mien = {k: list(d) for k, d in mien.items()}
     hang_doi = deque((x, y) for x in bien for y in lang_gieng[x])
     steps, so_cung_xet, so_xoa = [], 0, 0
     while hang_doi:
         x, y = hang_doi.popleft()
         so_cung_xet += 1
-        xoa = [v for v in mien[x] if not any(v != w for w in mien[y])]
+        xoa = [v for v in mien[x] if not any(thoa(x, v, y, w) for w in mien[y])]
         if xoa:
             for v in xoa:
                 mien[x].remove(v)

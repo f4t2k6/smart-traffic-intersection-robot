@@ -29,9 +29,9 @@ Hệ thống robot và thiết bị tự động đặt tại các nút giao th�
 
 **Mô hình chung:**
 
-- Bản đồ là một đồ thị: mỗi nút giao là một đỉnh, mỗi tuyến đường là một cạnh có `length`, `max_speed`, `density`, `blocked`. Có hai bản đồ: `map_small.json` (lưới 3×3, nút A…I, dùng để chạy tay) và `map_demo.json` (một khu vực TP.HCM, dùng để demo).
+- Bản đồ là một đồ thị: mỗi nút giao là một đỉnh, mỗi tuyến đường là một cạnh có `length`, `lanes` (số làn mỗi chiều), `max_speed`, `density`, `blocked`. Có hai bản đồ: `map_small.json` (lưới 3×3, nút A…I, dùng để chạy tay) và `map_demo.json` (một khu vực TP.HCM, dùng để demo).
 - Mỗi nút giao có 4 hướng (Bắc, Nam, Đông, Tây), mỗi hướng 2 luồng (đi thẳng, rẽ trái), tổng 8 luồng; rẽ phải đi tự do.
-- Hàm đánh giá chung `waiting_time(plan)` tính tổng thời gian chờ, dùng cho tìm kiếm cục bộ, CSP và đối kháng.
+- Hàm đánh giá chung `waiting_time(plan)` tính tổng thời gian chờ của xe đang đến và xe đã chờ sẵn, dùng cho tìm kiếm cục bộ, CSP và đối kháng.
 - Mọi thuật toán trả về `{"result": ..., "steps": [...], "stats": {...}}` để giao diện phát lại từng bước.
 - Sinh con và phá hòa theo thứ tự chữ cái, giống nhau giữa code và bản chạy tay.
 
@@ -87,9 +87,9 @@ Nhóm có 3 thành viên nên mỗi nhóm thuật toán cài 3 thuật toán, t�
 | --- | --- | --- | --- |
 | 1. Tìm kiếm không thông tin | BFS, UCS, IDS | Tìm tuyến giữa hai nút giao | BFS qua ít nút giao nhất; UCS ngắn nhất theo chiều dài; IDS cho kết quả như BFS nhưng tốn ít bộ nhớ |
 | 2. Tìm kiếm có thông tin | Greedy, A\*, RBFS | Tìm tuyến nhanh nhất cho xe cứu thương. g = thời gian đi × hệ số mật độ; h = khoảng cách đường chim bay / tốc độ tối đa toàn bản đồ | Greedy nhanh nhưng có thể đi vòng; A\* tối ưu; RBFS tối ưu với bộ nhớ tuyến tính |
-| 3. Tìm kiếm cục bộ | Hill Climbing, Simulated Annealing, Local Beam | Tối ưu thời lượng xanh [g₁..g₄], tổng bằng chu kỳ C, mỗi pha trong [min, max] | Hill Climbing dễ kẹt cực trị địa phương; SA thoát được nhờ nhận nước đi xấu; Beam giữ k trạng thái |
+| 3. Tìm kiếm cục bộ | Hill Climbing, Simulated Annealing, Local Beam | Tối ưu thời lượng xanh [g₁..g₄], chu kỳ C (60–150 giây) và thứ tự bật các pha; mỗi pha xanh 10–60 giây | Hill Climbing có thể kẹt cực trị địa phương; SA thoát được nhờ nhận nước đi xấu; Beam giữ k trạng thái |
 | 4. Môi trường phức tạp | AND-OR search, Sensorless (belief state), LRTA\* | AND-OR: bật xanh có thể cho 1 hoặc 2 xe qua. Sensorless: camera hỏng, không biết luồng nào có xe. LRTA\*: xe đang chạy mới phát hiện đường bị chặn | Ba loại bất định: kết quả hành động, quan sát, bản đồ |
-| 5. Bài toán thỏa mãn ràng buộc | Backtracking + Forward Checking (MRV), AC-3, Min-conflicts | Xếp 8 luồng vào các pha P1..P4: luồng cắt nhau không cùng pha, luồng có xe ưu tiên ở P1 | Số lần quay lui khi có / không có FC; AC-3 thu gọn miền trước khi tìm; Min-conflicts sửa nhanh lịch pha khi có xe ưu tiên |
+| 5. Bài toán thỏa mãn ràng buộc | Backtracking + Forward Checking (MRV), AC-3, Min-conflicts | Xếp 8 luồng vào các pha P1..P4: luồng cắt nhau không cùng pha, luồng có xe ưu tiên ở P1, xanh 10–60 giây, đỏ tối đa 105 giây, đủ xanh cho lưu lượng của từng luồng, tổng bằng chu kỳ | Số lần quay lui khi có / không có FC; AC-3 thu gọn miền trước khi tìm; Min-conflicts sửa nhanh lịch pha khi có xe ưu tiên |
 | 6. Tìm kiếm đối kháng | Minimax, Alpha-Beta, Expectimax | MAX là robot chọn pha; MIN là luồng xe dồn vào hướng xấu nhất; Expectimax coi xe đến ngẫu nhiên | Alpha-Beta cùng kết quả Minimax nhưng duyệt ít nút hơn; Expectimax có thể chọn khác Minimax |
 
 ---
@@ -102,9 +102,9 @@ Mọi test case chạy trên `map_small.json` (lưới 3×3) để đối chiế
 | --- | --- | --- |
 | 1. Không thông tin | Tìm tuyến A → I bằng BFS, UCS, IDS; so số nút mở rộng và chi phí | Điểm đầu trùng điểm cuối; chặn hết đường tới I (không có lời giải) |
 | 2. Có thông tin | Tuyến A → I khi cạnh D–E có mật độ cao: A\* và RBFS né, Greedy có thể không | Hai tuyến cùng chi phí, kiểm tra cách phá hòa; chứng minh h admissible |
-| 3. Cục bộ | Một hướng đông gấp đôi hướng kia, so `waiting_time` của HC, SA, Beam với baseline | Lưu lượng 4 hướng bằng nhau (kết quả gần chia đều); điểm xuất phát làm HC kẹt cực trị địa phương |
+| 3. Cục bộ | Một hướng đông gấp đôi hướng kia, so `waiting_time` của HC, SA, Beam với baseline | Lưu lượng 4 hướng bằng nhau (kết quả gần chia đều); có xe chờ sẵn thì đổi thứ tự pha; điểm xuất phát làm HC kẹt cực trị địa phương |
 | 4. Môi trường phức tạp | AND-OR lập kế hoạch có điều kiện xả hết hàng đợi; Sensorless tìm chuỗi pha xả hết xe dù không quan sát; LRTA\* đổi tuyến khi cạnh E–F bị chặn lúc xe đã tới E | Bị chặn đến mức đích không tới được; ghi bảng H sau mỗi bước LRTA\* |
-| 5. CSP | Xếp 8 luồng vào 4 pha, ghi miền sau mỗi bước FC; AC-3 trước khi tìm | Chỉ cho 3 pha (không có lời giải); xe ưu tiên xuất hiện, Min-conflicts sửa lịch |
+| 5. CSP | Xếp 8 luồng vào 4 pha, ghi miền sau mỗi bước FC; AC-3 trước khi tìm | Chỉ cho 3 pha hoặc lưu lượng quá tải (không có lời giải); xe ưu tiên xuất hiện, Min-conflicts sửa lịch |
 | 6. Đối kháng | Cây sâu 3 tầng, mỗi nút ít nhất 3 nhánh; chỉ ra nhánh bị tỉa | So số nút Minimax và Alpha-Beta; trường hợp Expectimax chọn khác Minimax |
 
 ---
@@ -114,7 +114,7 @@ Mọi test case chạy trên `map_small.json` (lưới 3×3) để đối chiế
 | | Lê Huy Phát (24110118) | Mai Viết Thành (24110129) | Nguyễn Huỳnh Minh Tuyết (24110144) |
 | --- | --- | --- | --- |
 | **Chủ đề** | Tìm đường | Đèn tín hiệu | Tình huống bất thường |
-| **Thuật toán** | Nhóm 1: BFS, UCS, IDS<br>Nhóm 6: Minimax, Alpha-Beta, Expectimax | Nhóm 3: Hill Climbing, SA, Local Beam<br>Nhóm 5: Backtracking + FC, AC-3, Min-conflicts | Nhóm 4: AND-OR, Sensorless, LRTA\*<br>Nhóm 1: Greedy, A\*, RBFS |
+| **Thuật toán** | Nhóm 1: BFS, UCS, IDS<br>Nhóm 6: Minimax, Alpha-Beta, Expectimax | Nhóm 3: Hill Climbing, SA, Local Beam<br>Nhóm 5: Backtracking + FC, AC-3, Min-conflicts | Nhóm 4: AND-OR, Sensorless, LRTA\*<br>Nhóm 2: Greedy, A\*, RBFS |
 | **Phần dùng chung** | `graph.py`, dữ liệu bản đồ, `app.py`, `web/index.html` | `traffic_model.py` (`waiting_time`, baseline đèn cố định) | `events.py`, `simulator.py`, `agent.py` |
 | **Báo cáo** | Tổng quan, kiến trúc hệ thống | Đạo đức AI, chương so sánh kết quả | PEAS và loại môi trường |
 
